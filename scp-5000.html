@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCP-5000 档案 5000-1 · Thome</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+    color: #e7e7ef;
+    background-color: #0f0f16;
+    background-image: url("/pictures/neon-tower-runner-2160.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 9, 14, calc(var(--glass-alpha) * 0.64));
+    pointer-events: none;
+    z-index: 0;
+  }
+    /* 全站液态玻璃统一变量（设置面板滑块实时驱动） */
+  :root {
+    --glass-alpha: 1; /* 亮度：玻璃底色浓淡乘数 0.25~1，作用与历史版本一致 */
+    --glass-opacity: 1; /* 不透明度：0~1。0 时玻璃背景/模糊/边框完全透明可透过后方图片，1 时与默认一致 */
+  }
+  /* 顶部跳转栏 */
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 46px;
+    height: 58px;
+    padding: 0 48px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.62)), rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.30)));
+    backdrop-filter: blur(calc(var(--glass-opacity) * 20px)) saturate(180%);
+    -webkit-backdrop-filter: blur(calc(var(--glass-opacity) * 20px)) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, calc(var(--glass-alpha) * 0.42));
+    box-shadow: 0 8px 28px rgba(0, 0, 0, calc(var(--glass-alpha) * 0.16)), inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-alpha) * 0.55));
+    position: relative;
+    z-index: 10;
+  }
+  .nav a {
+    font-family: SimSun, "宋体", "Songti SC", serif;
+    font-size: 16px;
+    color: #000000;
+    text-decoration: none;
+    line-height: 1;
+  }
+  .nav a:hover { text-decoration: underline; }
+  .nav a.home {
+    font-size: 22px;
+    color: #1a6dff;
+  }
+  .nav-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .nav .nav-setting {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, calc(var(--glass-alpha) * 0.55));
+    border-radius: 50%;
+    background: linear-gradient(145deg, rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.34)), rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.14)));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-alpha) * 0.5));
+    cursor: pointer;
+  }
+  .nav .nav-setting img {
+    width: 18px;
+    height: 18px;
+    display: block;
+    pointer-events: none;
+  }
+  .nav .nav-setting:hover {
+    background: linear-gradient(145deg, rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.50)), rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.24)));
+  }
+  .music-widget .nav-music {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    padding: 2px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff5fa8, #2bd6ff);
+    box-shadow: 0 0 12px rgba(43, 214, 255, calc(var(--glass-alpha) * 0.5)), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+  }
+  .music-widget .nav-music .nm-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2bd6ff, #ff5fa8);
+  }
+  .music-widget .nav-music img {
+    width: 18px;
+    height: 18px;
+    display: block;
+    pointer-events: none;
+  }
+  .music-widget .nav-music:hover {
+    transform: scale(1.06);
+  }
+  .glass-pop {
+    position: absolute;
+    top: 66px;
+    right: 16px;
+    width: 320px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.78)), rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.46)));
+    backdrop-filter: blur(calc(var(--glass-opacity) * 20px)) saturate(180%);
+    -webkit-backdrop-filter: blur(calc(var(--glass-opacity) * 20px)) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, calc(var(--glass-alpha) * 0.42));
+    box-shadow: 0 12px 32px rgba(0, 0, 0, calc(var(--glass-alpha) * 0.24)), inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-alpha) * 0.55));
+    z-index: 999;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    color: #111111;
+  }
+  .glass-pop[hidden] { display: none; }
+  /* 音乐播放器独立浮动组件：默认固定于页面左下角，可鼠标拖动（刷新回默认位） */
+  .music-widget {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 300px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.80)), rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.50)));
+    backdrop-filter: blur(calc(var(--glass-opacity) * 18px)) saturate(180%);
+    -webkit-backdrop-filter: blur(calc(var(--glass-opacity) * 18px)) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, calc(var(--glass-alpha) * 0.45));
+    box-shadow: 0 12px 32px rgba(0, 0, 0, calc(var(--glass-alpha) * 0.22)), inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-alpha) * 0.55));
+    z-index: 998;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    color: #111111;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: move;
+  }
+  .music-widget .mw-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .music-widget .mw-playbtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff5fa8, #2bd6ff);
+    box-shadow: 0 0 8px rgba(43, 214, 255, calc(var(--glass-alpha) * 0.45)), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+  }
+  .music-widget .mw-playbtn[hidden] { display: none; }
+  .music-widget .mw-playbtn img {
+    width: 16px;
+    height: 16px;
+    display: block;
+    pointer-events: none;
+  }
+  .music-widget .mw-playbtn:hover {
+    transform: scale(1.08);
+  }
+  .music-widget .mw-now {
+    flex: 1;
+    font-size: 12px;
+    color: rgba(17, 17, 17, 0.8);
+    min-height: 16px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* 播放旋转：内芯持续旋转，播放时 running / 暂停时 paused（保持角度，平滑过渡） */
+  @keyframes mw-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .music-widget .nav-music .nm-inner {
+    animation: mw-spin 2.4s linear infinite;
+    animation-play-state: paused;
+  }
+  .music-widget .nav-music.mw-playing .nm-inner {
+    animation-play-state: running;
+  }
+  .mw-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .mw-time {
+    font-size: 11px;
+    color: rgba(17, 17, 17, 0.75);
+    min-width: 34px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  #musicSeek {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #ff5fa8, #2bd6ff);
+    outline: none;
+    cursor: pointer;
+  }
+  #musicSeek::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff5fa8, #2bd6ff);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 6px rgba(255, 105, 180, 0.6);
+  }
+  #musicSeek::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff5fa8, #2bd6ff);
+    cursor: pointer;
+  }
+  .mw-list {
+    max-height: 160px;
+    overflow-y: auto;
+  }
+  .music-widget .mw-list[hidden] { display: none; }
+  .mw-note {
+    margin-top: 6px;
+    font-size: 11px;
+    color: rgba(17, 17, 17, 0.6);
+  }
+  .gp-head {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .gp-row {
+    margin-bottom: 12px;
+  }
+  .gp-label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+  .gp-row input[type="range"] {
+    width: 100%;
+    accent-color: #1a6dff;
+    vertical-align: middle;
+  }
+  .gp-val {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 40px;
+  }
+  .gp-bglist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    max-height: 180px;
+    overflow-y: auto;
+  }
+  .bg-opt {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    max-width: 100%;
+    text-align: left;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, calc(var(--glass-alpha) * 0.55));
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(138, 92, 255, 1), rgba(138, 92, 255, 0.3));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-alpha) * 0.5));
+    color: #ffffff;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bg-opt:hover {
+    background: linear-gradient(135deg, rgba(138, 92, 255, 0.9), rgba(138, 92, 255, 0.4));
+  }
+  .bg-opt.active {
+    border-color: rgba(255, 255, 255, calc(var(--glass-alpha) * 0.95));
+    background: linear-gradient(135deg, rgba(138, 92, 255, 1), rgba(138, 92, 255, 0.5));
+    box-shadow: 0 0 14px rgba(138, 92, 255, calc(var(--glass-alpha) * 0.7)), inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-alpha) * 0.5));
+  }
+  .gp-empty {
+    font-size: 13px;
+    color: rgba(17, 17, 17, 0.7);
+    padding: 4px 2px;
+  }
+  .gp-note {
+    font-size: 12px;
+    color: rgba(17, 17, 17, 0.65);
+  }
+  /* 全站自定义光标：m-1 默认箭头（text 目录本地资源，零外链） */
+  body {
+    cursor: url('/text/m-1.png') 0 0, auto;
+  }
+  /* m-2 手型：所有可点击元素（含各页面 .dl-btn/.plot-btn/.seg-btn/tr.row/棋盘等） */
+  a, button, .bg-opt, .nav-setting, .dl-btn, .plot-btn, .seg-btn, tr.row,
+  .board-area canvas, [role="button"], [onclick], select, summary, label,
+  input[type="submit"], input[type="radio"], input[type="checkbox"], input[type="file"] {
+    cursor: url('/text/m-2.png') 0 0, pointer !important;
+  }
+  /* 全站液态玻璃滚动条：轨道玻璃半透明、滑块粉色 100% -> 30% 渐变、圆角+内高光，hover 加深 */
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-track {
+    background: linear-gradient(180deg, rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.30)), rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.12)));
+    border-radius: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(255, 105, 180, 1), rgba(255, 105, 180, 0.3));
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, calc(var(--glass-alpha) * 0.45));
+    box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.35);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(255, 105, 180, 0.95), rgba(255, 105, 180, 0.5));
+  }
+  *::-webkit-scrollbar-corner { background: transparent; }
+
+  .music-widget { display: none !important; }
+  html::-webkit-scrollbar { width: 10px; height: 10px; }
+  html::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); border-radius: 6px; }
+  html::-webkit-scrollbar-thumb { background: linear-gradient(145deg, rgba(255, 105, 180, 0.55), rgba(255, 105, 180, 0.25)); border-radius: 6px; border: 2px solid rgba(8, 9, 14, 0.5); }
+  html::-webkit-scrollbar-thumb:hover { background: linear-gradient(145deg, rgba(255, 105, 180, 0.75), rgba(255, 105, 180, 0.4)); }
+
+  .shelf-main { position: relative; z-index: 1; flex: 1; width: min(1200px, 94vw); margin: 0 auto; padding: 18px 0 40px; }
+  .section-title { margin: 14px 0 4px; text-align: center; font-size: 26px; font-weight: 800; letter-spacing: 5px; color: #fff; text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55); }
+  .section-sub { margin: 0 0 18px; text-align: center; font-size: 13px; color: rgba(255, 255, 255, 0.62); }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+  .card { display: block; border-radius: 16px; overflow: hidden; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); text-decoration: none; color: #eee; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(255, 105, 180, 0.18); border-color: rgba(255, 158, 203, 0.45); }
+  .card-cover { position: relative; aspect-ratio: 3 / 4; background: rgba(255, 255, 255, 0.05); overflow: hidden; }
+  .card-cover.gen { display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(120% 90% at 30% 20%, rgba(255, 140, 200, 0.55), rgba(120, 90, 255, 0.38) 52%, rgba(10, 12, 22, 0.92) 100%); }
+  .card-cover.gen::after { content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 6px); }
+  .gen-char { position: relative; z-index: 1; font-size: 46px; font-weight: 800; color: rgba(255, 255, 255, 0.94); text-shadow: 0 8px 26px rgba(0, 0, 0, 0.45); }
+  .card-badge { position: absolute; top: 8px; right: 8px; z-index: 2; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .card-badge.novel { background: rgba(150, 110, 255, 0.9); color: #fff; }
+  .card-info { padding: 10px 12px; }
+  .card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .card-title { margin: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-count { flex: none; font-size: 11.5px; color: rgba(255, 255, 255, 0.5); }
+  .card-sub { margin-top: 4px; font-size: 12px; color: rgba(255, 255, 255, 0.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .empty-state { text-align: center; padding: 70px 20px; color: rgba(255, 255, 255, 0.65); font-size: 15px; line-height: 2; }
+  .shelf-footer { position: relative; z-index: 1; text-align: center; padding: 14px; font-size: 12px; color: rgba(255, 255, 255, 0.45); }
+  @media (max-width: 640px) {
+    .card-grid { grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)); gap: 12px; }
+    .section-title { font-size: 22px; letter-spacing: 3px; }
+    .gen-char { font-size: 36px; }
+    .shelf-main { padding-bottom: 28px; }
+  }
+</style>
+
+<style>
+  .cassie-main { position: relative; z-index: 1; width: min(1080px, 94vw); margin: 0 auto; padding: 16px 0 44px; }
+  .cassie-hero { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; padding: 22px;
+    border-radius: 20px; background: rgba(255, 255, 255, 0.085); border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35); }
+  .cassie-icon { width: 64px; height: 64px; flex: none; border-radius: 18px; padding: 8px;
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); object-fit: contain; }
+  .cassie-hero-txt { flex: 1; min-width: 240px; }
+  .cassie-hero h1 { margin: 0; font-size: clamp(22px, 4vw, 30px); font-weight: 800; letter-spacing: 1px; color: #fff; }
+  .cassie-hero .sub { margin: 6px 0 0; font-size: 13.5px; color: rgba(255, 255, 255, 0.66); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip { padding: 3px 11px; border-radius: 999px; font-size: 12px; color: #ffd9ea;
+    background: rgba(255, 130, 195, 0.16); border: 1px solid rgba(255, 158, 203, 0.35); }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px;
+    font-size: 14px; font-weight: 600; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { color: #1a0d16; background: linear-gradient(135deg, #ffa9d3, #ff7ab8); box-shadow: 0 10px 26px rgba(255, 105, 180, 0.32); }
+  .btn-ghost { color: #fbe3ef; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); }
+  .cassie-sec { margin-top: 16px; padding: 20px 22px; border-radius: 18px; background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12); }
+  .cassie-sec h2 { margin: 0 0 12px; font-size: 17px; color: #fff; display: flex; align-items: center; gap: 10px; }
+  .cassie-sec h2::before { content: ""; width: 4px; height: 16px; border-radius: 3px; background: linear-gradient(#ff9fcd, #b18cff); }
+  .cassie-sec p { margin: 0 0 10px; font-size: 14px; line-height: 1.95; color: rgba(255, 255, 255, 0.76); }
+  .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .feat { padding: 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.09); }
+  .feat strong { display: block; font-size: 14px; color: #ffd7ea; margin-bottom: 6px; }
+  .feat span { font-size: 13px; line-height: 1.8; color: rgba(255, 255, 255, 0.68); }
+  .param-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .param-table th, .param-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.09); }
+  .param-table th { color: rgba(255, 255, 255, 0.55); font-weight: 600; font-size: 12.5px; letter-spacing: .5px; }
+  .param-table td { color: rgba(255, 255, 255, 0.82); }
+  .param-table td:first-child { color: #ffd7ea; white-space: nowrap; }
+  .steps { margin: 0; padding-left: 20px; color: rgba(255, 255, 255, 0.78); font-size: 14px; line-height: 2.05; }
+  .steps li::marker { color: #ff9fcd; font-weight: 700; }
+  .dl-card { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    padding: 16px; border-radius: 14px; background: rgba(255, 130, 195, 0.1); border: 1px solid rgba(255, 158, 203, 0.3); }
+  .dl-card .meta { font-size: 12.5px; color: rgba(255, 255, 255, 0.55); margin-top: 4px; }
+  .note { font-size: 12.5px; line-height: 1.9; color: rgba(255, 255, 255, 0.5); }
+  .cassie-footer { position: relative; z-index: 1; text-align: center; padding: 14px; font-size: 12px; color: rgba(255, 255, 255, 0.45); }
+  @media (max-width: 640px) {
+    .cassie-hero { padding: 16px; gap: 12px; }
+    .cassie-icon { width: 54px; height: 54px; }
+    .cassie-sec { padding: 16px; border-radius: 16px; }
+    .param-table th, .param-table td { padding: 8px; font-size: 12.5px; }
+    .btn { min-height: 42px; padding: 0 14px; font-size: 13px; }
+  }
+</style>
+<style>/* music-player-off */
+.music-widget{display:none !important;visibility:hidden !important;pointer-events:none !important;}
+</style>
+<style>
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+.scp5k-paper{
+  margin:0;background:#e7e2d6;color:#191817;
+  font-family:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","STSong","SimSun",Georgia,serif;
+  font-size:18px;line-height:1.75;
+  background-image:radial-gradient(120% 80% at 50% 0%,#f0ebe0 0%,#e7e2d6 55%,#ded7c8 100%);
+}
+.sheet{max-width:1240px;margin:0 auto;padding:0 24px 96px}
+.frame{display:grid;grid-template-columns:212px minmax(0,1fr);gap:44px;align-items:start}
+@media(max-width:1080px){.frame{grid-template-columns:minmax(0,1fr)}.rail{display:none}}
+
+/* ---------- 页眉 ---------- */
+.masthead{padding:44px 0 0}
+.brandrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  border-bottom:1px solid #b9b0a0;padding-bottom:10px;flex-wrap:wrap}
+.brand{font-family:"Sarasa Mono SC","Cascadia Mono",Consolas,"Noto Sans Mono CJK SC",Menlo,monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#4a453d}
+.brand b{color:#191817;font-weight:700;letter-spacing:.34em;white-space:nowrap}
+.brand .dot{color:#8c2b23;padding:0 8px}
+.brand .motto{letter-spacing:.2em;font-size:11px;color:#6d675d}
+.titleblock{margin:34px 0 30px}
+.kicker{font-family:"Sarasa Mono SC","Cascadia Mono",Consolas,"Noto Sans Mono CJK SC",Menlo,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8c2b23;margin-bottom:14px}
+h1.title{font-size:clamp(58px,10vw,104px);line-height:.92;letter-spacing:-.02em;margin:0;font-weight:600}
+h1.title .n{color:#191817}
+.rating{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.rate-label{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:11px;letter-spacing:.2em;color:#6d675d}
+.rate-val{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:13px;padding:4px 10px;border:1px solid #b9b0a0;background:#f3eee3}
+.rate-val b{color:#2b6b3f}
+.rate-val i{color:#8c2b23;font-style:normal}
+
+/* 元信息 */
+.metagrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid #191817;border-bottom:1px solid #b9b0a0;margin-bottom:38px}
+@media(max-width:720px){.metagrid{grid-template-columns:minmax(0,1fr)}.brand{font-size:10.5px;letter-spacing:.16em}.brand b{letter-spacing:.2em}}
+.metacell{padding:16px 18px 18px;border-right:1px solid #cfc6b5}
+.metacell:last-child{border-right:0}
+@media(max-width:720px){.metacell{border-right:0;border-bottom:1px solid #cfc6b5}}
+.mlabel{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6d675d;display:block;margin-bottom:8px}
+.mval{font-size:17px;letter-spacing:.02em}
+.mval.mono{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:15px}
+.stamp{display:inline-block;border:2px solid #8c2b23;color:#8c2b23;padding:2px 10px;
+  font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-weight:700;letter-spacing:.22em;font-size:14px;
+  transform:rotate(-1.6deg);background:rgba(140,43,35,.05)}
+
+/* ---------- 左侧索引 ---------- */
+.rail{position:sticky;top:22px;padding-top:6px}
+.rail h2{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6d675d;margin:0 0 14px;font-weight:400;border-bottom:1px solid #cfc6b5;padding-bottom:8px}
+.railnav{display:flex;flex-direction:column;gap:2px}
+.navitem{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#4a453d;padding:3px 0 3px 10px;border-left:2px solid transparent;font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:12px}
+.navitem:hover{border-left-color:#8c2b23;color:#191817;background:rgba(140,43,35,.04)}
+.nid{letter-spacing:.06em}
+.nseq{color:#a09889;font-size:10px}
+.ntype{font-size:10px;color:#8a8377;letter-spacing:.1em}
+.navitem.nav-recorded .nid{color:#3c5c73}
+.navitem.nav-file .nid{color:#5b4a34}
+
+/* ---------- 正文 ---------- */
+.document{padding-top:34px}
+.clause{margin:0 0 30px}
+.clause h2{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8c2b23;font-weight:700;margin:0 0 12px;display:flex;align-items:center;gap:12px}
+.clause h2::after{content:"";flex:1;height:1px;background:#cfc6b5}
+.clause p{margin:0 0 14px;text-align:justify;hyphens:auto}
+
+.archive-bar{display:flex;align-items:center;gap:14px;margin:46px 0 26px;padding:12px 0 10px;border-top:2px solid #191817;border-bottom:1px solid #b9b0a0;flex-wrap:wrap}
+.archive-bar .ab-label{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.archive-bar .ab-note{font-size:13px;color:#6d675d;font-style:italic}
+
+.entry{background:#f5f1e7;border:1px solid #cdc4b3;border-left:3px solid #191817;padding:22px 26px 24px;margin:0 0 18px;box-shadow:0 1px 0 rgba(25,24,23,.06);scroll-margin-top:20px}
+.entry-recorded{border-left-color:#3c5c73;background:#f2f2ee}
+.entry-file{border-left-color:#5b4a34}
+.entry-head{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding-bottom:10px;border-bottom:1px dotted #c3b9a6}
+.etype{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#6d675d}
+.eid{margin-left:auto;font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:13px;letter-spacing:.08em;color:#8c2b23;font-variant-numeric:tabular-nums}
+.entry p{margin:0 0 14px;text-align:justify;hyphens:auto}
+.entry p:last-child{margin-bottom:0}
+.entry .ctx{font-size:14.5px;color:#4a453d;border-left:2px solid #b9b0a0;padding-left:14px;font-style:italic;text-align:left}
+.ctx-label{display:block;font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-style:normal;font-size:9.5px;letter-spacing:.22em;color:#8c2b23;margin-bottom:5px}
+.notes{font-size:14.5px;color:#4a453d;background:#eae4d6;padding:10px 14px;border:1px dashed #b9b0a0;font-style:italic;text-align:left}
+
+.deleted{margin:22px 0;padding:9px 0;border-top:1px dashed #8c2b23;border-bottom:1px dashed #8c2b23;text-align:center;
+  font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:10.5px;letter-spacing:.3em;color:#8c2b23}
+.lifesign{margin:26px 0 6px;padding:14px;text-align:center;background:#191817;color:#e9e3d4;
+  font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:15px;letter-spacing:.4em}
+
+/* 涂黑 */
+.redact{display:inline-block;height:.86em;background:#191817;border-radius:1px;vertical-align:-.08em;margin:0 .06em}
+
+/* 日志块 */
+.log{margin:20px 0;background:#17181a;color:#ded8c9;border-radius:2px;padding:0;overflow:hidden;
+  box-shadow:inset 0 0 0 1px #2b2c2f}
+.logctx{padding:12px 18px;background:#222327;color:#a9a294;font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:12px;letter-spacing:.02em}
+.loghead,.logfoot{display:flex;justify-content:space-between;padding:7px 18px;background:#101113;
+  font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:10px;letter-spacing:.24em;color:#6f7b86;border-bottom:1px solid #2b2c2f}
+.logfoot{border-bottom:0;border-top:1px solid #2b2c2f}
+.log.scp5k-paper{padding:18px 20px 8px}
+.logbody p{font-family:"Sarasa Mono SC","Cascadia Mono",Consolas,"Noto Sans Mono CJK SC",Menlo,monospace;font-size:13.5px;line-height:1.75;
+  color:#d5cfc0;margin:0 0 10px;text-align:left}
+.logbody p:last-child{margin-bottom:6px}
+.log .redact{background:#d5cfc0}
+
+/* 表格 */
+.anom{width:100%;border-collapse:collapse;margin:20px 0 18px;font-size:15.5px}
+.anom caption{caption-side:top;text-align:left;font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:10px;
+  letter-spacing:.16em;text-transform:uppercase;color:#6d675d;padding-bottom:8px}
+.anom th,.anom td{border-top:1px solid #cfc6b5;padding:11px 14px 11px 0;vertical-align:top;text-align:left}
+.anom th{width:132px;font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-weight:400;font-size:13px;color:#8c2b23;white-space:nowrap}
+.anom td p{margin:0;font-size:15.5px;text-align:left}
+
+/* 时间轴 */
+.timeline{list-style:none;margin:20px 0;padding:0;border-left:2px solid #191817}
+.timeline li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;padding:12px 0 12px 18px;border-bottom:1px dotted #c3b9a6}
+.timeline li::before{content:"";position:absolute;margin-left:-25px;margin-top:6px;width:7px;height:7px;background:#8c2b23}
+.timeline{position:relative}
+.timeline li:last-child{border-bottom:0}
+.timeline time{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:12.5px;letter-spacing:.06em;color:#5b4a34}
+.timeline div p{margin:0;font-size:16px;text-align:left}
+@media(max-width:640px){.timeline li{grid-template-columns:minmax(0,1fr);gap:6px}.timeline li::before{display:none}}
+
+/* 脚注 */
+.footnotes{margin-top:56px;border-top:2px solid #191817;padding-top:22px}
+.footnotes h2{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#6d675d;margin:0 0 16px;font-weight:400}
+.footnotes ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.footnotes li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:15px;color:#3e3a34}
+.fnum{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:11px;color:#8c2b23;padding-top:2px}
+.fn{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:.62em;line-height:0;vertical-align:.55em;margin-left:.05em}
+.fn a{color:#8c2b23;text-decoration:none;border-bottom:1px dotted #8c2b23}
+.footnotes li:target{background:#efe5d2;outline:1px dotted #b9b0a0}
+
+/* 页脚 */
+.colophon{margin-top:48px;padding-top:16px;border-top:1px solid #b9b0a0;display:flex;justify-content:space-between;
+  font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:10px;letter-spacing:.16em;color:#6d675d;flex-wrap:wrap;gap:10px}
+
+@media print{
+  .scp5k-paper{background:#fff;color:#000;font-size:11pt}
+  .rail,.colophon{display:none}
+  .entry{break-inside:auto;box-shadow:none;background:#fff}
+  .log{background:#f2f2f2;color:#111;box-shadow:none}
+  .logbody p{color:#111}
+  .redact{background:#000}
+  .lifesign{background:#000;color:#fff}
+  .entry-head{break-after:avoid}
+}
+
+/* ---------- 中文排版 ---------- */
+.scp5k-paper{font-size:17px;line-height:1.95;letter-spacing:.02em}
+.entry p,.clause p,.anom td p,.timeline div p{text-justify:inter-ideograph}
+.clause h2,.brand,.kicker,.rate-label,.mlabel,.entry .etype,.footnotes h2,.colophon,.lifesign,.deleted,.archive-bar .ab-label{letter-spacing:.12em}
+.entry .ctx,.notes{font-size:14px}
+.metagrid .mval{font-size:16px}
+.anom th{width:120px;letter-spacing:.04em}
+.timeline li{grid-template-columns:104px minmax(0,1fr)}
+.timeline time{letter-spacing:.02em;font-size:13px}
+.log .ctx-label{color:#d99a7e;letter-spacing:.14em}
+.loghead span,.logfoot span{color:#93a4b2}
+.logctx{font-size:13px}
+.logbody p{font-size:13.6px;line-height:1.95;letter-spacing:.01em}
+.lifesign{letter-spacing:.3em}
+@media(max-width:560px){.brandrow>.brand:last-child{display:none}.brandrow{padding-bottom:12px}}
+</style>
+
+<style>
+.scp5k-wrap { position: relative; z-index: 1; max-width: 1360px; margin: 0 auto;
+  padding: 14px clamp(8px, 2vw, 20px) 46px; font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+.scp5k-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  padding: 10px 16px; border-radius: 14px 14px 0 0; color: #d8d5cf; font-size: 13px;
+  background: rgba(10, 11, 15, 0.86); border: 1px solid rgba(255, 255, 255, 0.12); border-bottom: 0;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.scp5k-bar a { color: #ffd9ea; text-decoration: none; }
+.scp5k-bar a:hover { text-decoration: underline; }
+.scp5k-bar .sep { color: #5d5a56; }
+.scp5k-bar .spacer { margin-left: auto; }
+.scp5k-paper { border-radius: 0 0 16px 16px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4); }
+.scp5k-paper .sheet { padding: 8px clamp(4px, 2vw, 20px) 60px; }
+@media (max-width: 720px) {
+  .scp5k-west { padding-left: 6px; padding-right: 6px; }
+  .scp5k-bar { font-size: 12px; padding: 9px 12px; }
+  .scp5k-paper .sheet { padding-left: 2px; padding-right: 2px; padding-bottom: 40px; }
+}
+</style>
+</head>
+<body>
+    <style id="site-sync">
+  /* ===== 移动端适配：游戏画布缩放、触摸板、播放器收起、页面布局（同步 ghpages） ===== */
+  .touch-pad { display: none; }
+  .mw-toggle { display: none; }
+  @media (max-width: 820px) {
+    .nav { height: 52px; padding: 0 16px; gap: 18px; }
+    .nav a { font-size: 14px; }
+    .nav a.home { font-size: 18px; }
+    .nav .nav-setting { width: 30px; height: 30px; }
+    .nav .nav-setting img { width: 16px; height: 16px; }
+    body { background-attachment: scroll; }
+    #game, #goban, #abCan, #boardCan { max-width: 100%; height: auto; }
+    .glass-pop { width: auto; max-width: none; left: 16px; right: 16px; }
+    .music-widget { width: calc(100vw - 24px); max-width: 300px; left: 12px; bottom: 12px; }
+    .music-widget.mw-collapsed { position: fixed; top: 58px; left: 12px; bottom: auto;
+                                 width: auto; min-width: 0; max-width: none; padding: 6px 8px; }
+    .music-widget.mw-collapsed .mw-progress,
+    .music-widget.mw-collapsed .mw-note,
+    .music-widget.mw-collapsed .mw-list,
+    .music-widget.mw-collapsed .mw-now,
+    .music-widget.mw-collapsed .mw-playbtn { display: none; }
+    .mw-toggle { display: flex; align-items: center; justify-content: center; flex: none;
+                 width: 24px; height: 24px; padding: 0; border: none; border-radius: 50%;
+                 background: rgba(0,0,0,.14); color: #111; font-size: 13px; cursor: pointer; }
+    .stage { flex-direction: column; align-items: center; justify-content: flex-start;
+             padding: 26px 16px 110px; overflow: visible; gap: 26px; }
+    .column { width: 100%; max-width: 350px; }
+    .card-bili, .card-dl, .card-fn { width: 100%; height: auto; min-height: 280px; }
+    .wrap { padding: 26px 14px 90px; }
+    .games { gap: 12px; }
+    .game-card { width: calc(50% - 6px); height: auto; min-height: 132px; padding: 14px 8px; }
+    .wrap .panel { padding: 18px 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { min-width: 460px; font-size: 13px; }
+    .col-size { width: 92px; }
+    .col-time { width: 110px; }
+    .game-shell { flex-direction: column; align-items: center; gap: 18px; padding: 20px 14px; }
+    .game-shell .panel { width: 100%; max-width: 540px; }
+    .board-area { margin-left: 0; width: 100%; }
+    .t-wrap { flex-direction: column; align-items: center; gap: 14px; padding: 14px 10px 40px; }
+    .t-side { width: 100%; max-width: 320px; min-width: 0; flex-direction: row;
+              flex-wrap: wrap; justify-content: center; }
+    .t-side .t-panel { flex: 1 1 140px; }
+    #abCan { touch-action: none; }
+    .ab-move { max-width: 360px; }
+    .touch-pad { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+                 position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+                 margin: 0; width: auto; max-width: none;
+                 padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+                 background: rgba(10, 11, 17, 0.92);
+                 border-top: 1px solid rgba(255, 255, 255, 0.12);
+                 backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .tbtn { flex: 1 1 40px; min-width: 52px; padding: 14px 0; font-size: 18px;
+            border-radius: 12px; border: 1px solid rgba(255,255,255,.25); color: #fff;
+            background: rgba(255,255,255,.12); touch-action: manipulation; user-select: none;
+            -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+    .tbtn:active { background: rgba(56,189,248,.55); }
+  }
+  @media (max-width: 380px) { .game-card { width: 100%; } }
+
+  /* ===== 隐藏彩蛋：隐秘入口 + 模拟下载中心（同步 ghpages） ===== */
+  #eggOverlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  #eggOverlay.on{display:flex}
+  #eggGlass{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,255,255,.55));backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.5);border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.6);padding:28px 30px;width:340px;max-width:88vw;text-align:center;color:#111;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+  #eggGlass h3{margin:0 0 6px;font-weight:600;font-size:18px}
+  #eggGlass .egg-hint{font-size:12px;color:#666;margin-bottom:16px}
+  #eggGlass input{width:100%;padding:10px 12px;border:1px solid rgba(17,17,17,.15);border-radius:10px;background:rgba(255,255,255,.6);font-size:14px;box-sizing:border-box;outline:none;color:#111}
+  #eggGlass input:focus{border-color:#8a5cff;box-shadow:0 0 0 3px rgba(138,92,255,.18)}
+  #eggGlass .egg-err{color:#e53935;font-size:12px;min-height:16px;margin-top:6px}
+  #eggGlass .egg-btn{margin-top:14px;width:100%;padding:10px;border:none;border-radius:10px;background:linear-gradient(135deg,#8a5cff,#6a3fd8);color:#fff;font-size:14px;cursor:pointer;font-family:inherit}
+  #eggGlass .egg-btn:hover{filter:brightness(1.08)}
+  #eggDlOverlay{position:fixed;inset:0;z-index:99998;display:none;flex-direction:column;background:rgba(20,24,34,.62);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);color:#fff;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+  #eggDlOverlay.on{display:flex}
+  #eggDlHead{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid rgba(255,255,255,.15);background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.05))}
+  #eggDlHead h2{margin:0;font-size:18px;font-weight:600}
+  #eggDlBack{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:9px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+  #eggDlBack:hover{background:rgba(255,255,255,.26)}
+  #eggDlBody{flex:1;overflow:auto;padding:18px 22px}
+  #eggDlTable{width:100%;border-collapse:collapse;font-size:14px}
+  #eggDlTable th,#eggDlTable td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:middle}
+  #eggDlTable th{color:#cfd6e4;font-weight:500;position:sticky;top:0;background:rgba(30,34,46,.9)}
+  #eggDlEmpty{color:#9aa7bd;font-size:13px;padding:30px;text-align:center;display:none}
+  .egg-name{word-break:break-all}
+  .egg-dl-btn{background:linear-gradient(135deg,#8a5cff,#6a3fd8);border:none;color:#fff;border-radius:8px;padding:6px 14px;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
+  .egg-dl-btn:hover{filter:brightness(1.08)}
+  @media (max-width:820px){
+    #eggDlHead{padding:12px 14px}
+    #eggDlBody{padding:12px 10px}
+    #eggDlTable{font-size:13px}
+    #eggDlTable th,#eggDlTable td{padding:8px 8px}
+  }
+
+  /* ===== 导航栏搜索框 v3（同步 ghpages） ===== */
+  .eggsearch{ display:flex; align-items:center; margin-right:8px; }
+  .eggsearch-btn{
+    flex:none; display:flex; align-items:center; justify-content:center;
+    width:34px; height:34px; padding:0;
+    border:1px solid rgba(255,255,255, calc(var(--glass-alpha,1)*0.55)); border-radius:50%;
+    background:linear-gradient(145deg, rgba(255,255,255, calc(var(--glass-alpha,1)*var(--glass-opacity,1)*0.34)), rgba(255,255,255, calc(var(--glass-alpha,1)*var(--glass-opacity,1)*0.14)));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.5); cursor:pointer;
+    transition:transform .4s cubic-bezier(.4,0,.2,1);
+  }
+  .eggsearch-btn:hover{ background:linear-gradient(145deg,rgba(255,255,255,0.5),rgba(255,255,255,0.24)); }
+  .eggsearch-btn svg{ width:18px; height:18px; display:block; pointer-events:none; }
+  .eggsearch-input{
+    width:0; height:34px; padding:0; box-sizing:border-box;
+    border:1px solid transparent; border-radius:18px; background:rgba(255,255,255,0.78);
+    font-size:14px; color:#111; outline:none; opacity:0; overflow:hidden;
+    transition:width .4s cubic-bezier(.4,0,.2,1), opacity .2s, padding .4s, border-color .2s;
+  }
+  .eggsearch.active .eggsearch-btn{ transform:translateX(-12px); }
+  .eggsearch.active .eggsearch-input{ width:200px; padding:0 12px; opacity:1; border-color:rgba(17,17,17,0.2); }
+  .eggsearch.active .eggsearch-input:focus{ border-color:#8a5cff; box-shadow:0 0 0 3px rgba(138,92,255,0.18); }
+  #eggSearchWrap{
+    position:fixed; top:66px; right:16px; width:360px; max-width:calc(100vw - 32px);
+    z-index:99990; padding:10px;
+    background:linear-gradient(145deg,rgba(255,255,255,0.9),rgba(255,255,255,0.62));
+    backdrop-filter:blur(18px) saturate(180%); -webkit-backdrop-filter:blur(18px) saturate(180%);
+    border:1px solid rgba(255,255,255,0.5); border-radius:14px;
+    box-shadow:0 16px 40px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.6);
+    color:#111; font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; box-sizing:border-box;
+  }
+  #eggSearchWrap[hidden]{ display:none; }
+  #eggSearchResults{ max-height:280px; overflow:auto; }
+  #eggSearchResults a{ display:block; padding:8px 10px; border-radius:8px; text-decoration:none; color:#111; font-size:13px; }
+  #eggSearchResults a:hover{ background:rgba(138,92,255,0.15); }
+  #eggSearchResults a .eggsearch-path{ color:#666; font-size:12px; margin-left:6px; }
+  #eggSearchResults .eggsearch-none{ padding:8px 10px; color:#888; font-size:13px; }
+  #eggSearchEdge{ margin-top:6px; border-top:1px solid rgba(17,17,17,0.12); padding:8px 4px 2px; color:#1a6dff; font-size:13px; cursor:pointer; }
+  #eggSearchEdge:hover{ text-decoration:underline; }
+  @media (max-width:820px){
+    .eggsearch.active .eggsearch-btn{ transform:translateX(-8px); }
+    .eggsearch.active .eggsearch-input{ width:130px; padding:0 10px; }
+    #eggSearchWrap{ top:58px; right:16px; left:auto; width:360px; max-width:calc(100vw - 32px); }
+  }
+
+  /* ===== 全站动效升级（同步 ghpages fx-polish） ===== */
+  .nav a { position: relative; padding: 8px 16px; border-radius: 999px; text-decoration: none;
+    transition: color .2s ease, background-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+  .nav a:hover { text-decoration: none; color: #0b57d0; background: rgba(26, 109, 255, .12);
+    transform: translateY(-1px); box-shadow: 0 6px 18px rgba(26, 109, 255, .16); }
+  .nav a.home:hover { color: #0b57d0; background: rgba(26, 109, 255, .16); }
+  .nav a:active { transform: translateY(0) scale(.97); }
+  .nav .nav-setting { border-radius: 50%; transition: transform .25s ease, background-color .25s ease, box-shadow .25s ease; }
+  .nav .nav-setting:hover { transform: rotate(18deg) scale(1.08); background: rgba(26, 109, 255, .12);
+    box-shadow: 0 6px 16px rgba(26, 109, 255, .2); }
+  .nav .nav-setting img { transition: transform .25s ease; }
+  .nav .nav-setting:hover img { transform: scale(1.08); }
+  .go-btn, .dl-btn, .fn-btn { position: relative; overflow: hidden;
+    transition: transform .26s cubic-bezier(.2, .8, .3, 1.15), box-shadow .26s ease, filter .26s ease,
+                color .26s ease, letter-spacing .26s ease; }
+  .go-btn:hover, .dl-btn:hover, .fn-btn:hover { transform: translateY(-4px) scale(1.045);
+    filter: brightness(1.07) saturate(1.12); color: #0b57d0; letter-spacing: 2px;
+    box-shadow: 0 16px 38px rgba(26, 109, 255, .32), 0 0 0 1px rgba(26, 109, 255, .4) inset,
+                0 0 24px rgba(43, 214, 255, .35); }
+  .go-btn::before, .dl-btn::before, .fn-btn::before { content: ""; position: absolute; top: 0; left: -60%;
+    width: 40%; height: 100%; pointer-events: none; transform: skewX(-20deg);
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .85), transparent);
+    transition: left .5s ease; }
+  .go-btn:hover::before, .dl-btn:hover::before, .fn-btn:hover::before { left: 120%; }
+  .go-btn:active, .dl-btn:active, .fn-btn:active { transform: translateY(-1px) scale(.99); }
+  #eggSearchWrap:not([hidden]) { animation: fxPop .2s cubic-bezier(.18, .9, .3, 1.25);
+    transform-origin: top center; }
+  #glassPop:not([hidden]) { animation: fxPopR .22s cubic-bezier(.18, .9, .3, 1.25);
+    transform-origin: top right; }
+  .eggsearch-btn:focus { outline: none; }
+  .eggsearch-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(26, 109, 255, .28); }
+  #eggSearchBox:focus-within { box-shadow: none; }
+  .music-widget { transition: box-shadow .3s ease, transform .3s ease, width .3s ease; }
+  .music-widget:hover { box-shadow: 0 12px 34px rgba(0, 0, 0, .35), 0 0 22px rgba(43, 214, 255, .18); }
+  #musicList:not([hidden]) { animation: fxUnfold .3s cubic-bezier(.18, .9, .3, 1.1); transform-origin: top center; }
+  .fx-closing { animation: fxClose .2s ease forwards !important; pointer-events: none !important; }
+  #glassPop.fx-closing { transform-origin: top right; }
+  @keyframes fxClose { from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translateY(-8px) scale(.95); } }
+  #fxGlitch { position: fixed; inset: 0; z-index: 100000; display: none; background: #04060a; overflow: hidden; }
+  #fxGlitch.on { display: block; }
+  #fxGlitch .fx-scan { position: absolute; inset: -20%;
+    background: repeating-linear-gradient(0deg, rgba(0, 255, 180, .10) 0 1px, transparent 1px 3px);
+    animation: fxScan .45s linear infinite; }
+  #fxGlitch .fx-rgb { position: absolute; inset: 0; mix-blend-mode: screen;
+    background: linear-gradient(90deg, rgba(255, 0, 80, .16), transparent 35%, transparent 65%, rgba(0, 200, 255, .16));
+    animation: fxShift .22s steps(2) infinite; }
+  #fxGlitch .fx-code { position: absolute; inset: 0; padding: 3vh 3vw; font: 12px/1.35 Consolas, monospace;
+    color: #39ffb0; opacity: .8; white-space: pre-wrap; word-break: break-all;
+    text-shadow: 0 0 6px rgba(57, 255, 176, .6); }
+  #fxGlitch .fx-title { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    font: 700 clamp(28px, 7vw, 64px)/1.1 "Microsoft YaHei", sans-serif; letter-spacing: .18em;
+    color: #ff2d75; text-shadow: 3px 0 #00e5ff, -3px 0 #00ff9d; opacity: .92;
+    animation: fxTitle .18s steps(2) infinite; white-space: nowrap; }
+  @keyframes fxPop { from { opacity: 0; transform: translateY(-8px) scale(.94); } to { opacity: 1; transform: none; } }
+  @keyframes fxPopR { from { opacity: 0; transform: translateY(-10px) scale(.92); } to { opacity: 1; transform: none; } }
+  @keyframes fxUnfold { from { opacity: 0; transform: scaleY(.6) translateY(-8px); max-height: 0; }
+    to { opacity: 1; transform: none; max-height: 160px; } }
+  @keyframes fxScan { from { transform: translateY(0); } to { transform: translateY(40px); } }
+  @keyframes fxShift { 0% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 100% { transform: translateX(-2px); } }
+  @keyframes fxTitle { 0% { transform: translate(-50%, -50%) skewX(0); }
+    50% { transform: translate(calc(-50% + 3px), -50%) skewX(-3deg); }
+    100% { transform: translate(-50%, -50%) skewX(2deg); } }
+  body.fx-hide-egg #eggOverlay, body.fx-hide-dl #eggDlOverlay { opacity: 0 !important; pointer-events: none !important; }
+  #eggOverlay, #eggDlOverlay { transition: opacity .2s ease; }
+  @media (prefers-reduced-motion: reduce) {
+    #fxGlitch .fx-scan, #fxGlitch .fx-rgb, #fxGlitch .fx-title { animation: none; }
+  }
+  </style>
+  <nav class="nav">
+    <a class="home" href="/">主页</a>
+    <a href="/scp.html">SCP</a>
+    <a href="/cassie.html">C.A.S.S.I.E</a>
+    <a href="/download">下载中心</a>
+    <a href="/rice.html">Rice++</a>
+    <a href="/games.html">小游戏中心</a>
+    <a href="/experiment.html">实验性功能</a>
+    <div class="nav-actions">
+      <div class="eggsearch" id="eggSearchBox">
+        <button type="button" class="eggsearch-btn" id="eggSearchBtn" title="搜索">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <input class="eggsearch-input" id="eggSearchInput" type="text" placeholder="搜索站内页面…" autocomplete="off">
+      </div>
+      <button type="button" class="nav-setting" id="navSettingBtn" title="设置">
+        <img src="/text/setting.png" alt="设置">
+      </button>
+    </div>
+  </nav>
+  <div class="music-widget" id="musicWidget" title="可拖动，刷新回到默认位置">
+    <div class="mw-head">
+      <button type="button" class="nav-music" id="navMusicBtn" title="展开/收起曲目列表" aria-label="音乐播放器">
+        <span class="nm-inner"><img src="/text/music.png" alt="音乐"></span>
+      </button>
+      <div class="mw-now" id="musicNow">未播放</div>
+      <button type="button" class="mw-playbtn" id="musicPlayBtn" title="播放/暂停" aria-label="播放/暂停" hidden>
+        <img id="musicPlayImg" src="/text/play.png" alt="播放/暂停">
+      </button>
+    </div>
+    <div class="mw-progress">
+      <span class="mw-time" id="musicCur">0:00</span>
+      <input type="range" id="musicSeek" min="0" max="1000" value="0" step="1" aria-label="播放进度">
+      <span class="mw-time" id="musicDur">0:00</span>
+    </div>
+    <div class="gp-bglist mw-list" id="musicList" hidden>
+      
+    </div>
+    <div class="mw-note">点击曲目播放，再次点击同一曲目暂停/继续；拖动进度条可跳转</div>
+  </div>
+  <div class="glass-pop" id="glassPop" hidden>
+    <div class="gp-head">站点设置</div>
+    <div class="gp-row">
+      <span class="gp-label">亮度</span>
+      <input type="range" id="glassAlpha" min="25" max="100" value="100" step="1">
+      <span class="gp-val" id="glassAlphaVal">100%</span>
+    </div>
+    <div class="gp-row">
+      <span class="gp-label">不透明度</span>
+      <input type="range" id="glassOpacity" min="0" max="100" value="100" step="1">
+      <span class="gp-val" id="glassOpacityVal">100%</span>
+    </div>
+    <div class="gp-row">
+      <span class="gp-label">背景图片（C:\Thome\Pictures）</span>
+      <div class="gp-bglist" id="bgList">
+        <button type="button" class="bg-opt" data-bg="/pictures/fragmented-pink-haired-pilot-2160.png">fragmented-pink-haired-pilot-2160.png</button>
+<button type="button" class="bg-opt" data-bg="/pictures/holiday-morning-glow-2160.png">holiday-morning-glow-2160.png</button>
+<button type="button" class="bg-opt" data-bg="/pictures/neon-grid-descent-2160.png">neon-grid-descent-2160.png</button>
+<button type="button" class="bg-opt" data-bg="/pictures/neon-tower-runner-2160.png">neon-tower-runner-2160.png</button>
+<button type="button" class="bg-opt" data-bg="/pictures/pastel-dessert-table-2160.png">pastel-dessert-table-2160.png</button>
+<button type="button" class="bg-opt" data-bg="/pictures/pink-haired-girl-and-plushies-2160.jpg">pink-haired-girl-and-plushies-2160.jpg</button>
+<button type="button" class="bg-opt" data-bg="/pictures/starlight-idol-celebration-2160.jpg">starlight-idol-celebration-2160.jpg</button>
+<button type="button" class="bg-opt" data-bg="/pictures/starlight-reverie-2160.jpg">starlight-reverie-2160.jpg</button>
+      </div>
+    </div>
+    <div class="gp-note">改动实时生效，自动保存在本机浏览器</div>
+  </div>
+  <script>
+  (function () {
+    var pop = document.getElementById('glassPop');
+    var btn = document.getElementById('navSettingBtn');
+    var alpha = document.getElementById('glassAlpha');
+    var alphaVal = document.getElementById('glassAlphaVal');
+    var opacity = document.getElementById('glassOpacity');
+    var opacityVal = document.getElementById('glassOpacityVal');
+    var bgList = document.getElementById('bgList');
+    var musicBtn = document.getElementById('navMusicBtn');
+    var musicWidget = document.getElementById('musicWidget');
+    var musicList = document.getElementById('musicList');
+    var musicNow = document.getElementById('musicNow');
+    var musicSeek = document.getElementById('musicSeek');
+    var musicCur = document.getElementById('musicCur');
+    var musicDur = document.getElementById('musicDur');
+    var musicPlayBtn = document.getElementById('musicPlayBtn');
+    var musicPlayImg = document.getElementById('musicPlayImg');
+    var audio = null;
+    var currentMp3 = '';
+    var currentLabel = '';
+    var KEY_ALPHA = 'thome-glass-alpha';
+    var KEY_OPACITY = 'thome-glass-opacity';
+    var KEY_BG = 'thome-bg';
+
+    function setVar(name, v) {
+      document.documentElement.style.setProperty(name, String(v));
+    }
+    function applyAlpha(v) {
+      setVar('--glass-alpha', v / 100);
+      try { localStorage.setItem(KEY_ALPHA, String(v)); } catch (e) {}
+    }
+    function applyOpacity(v) {
+      setVar('--glass-opacity', v / 100);
+      try { localStorage.setItem(KEY_OPACITY, String(v)); } catch (e) {}
+    }
+    alpha.addEventListener('input', function () {
+      alphaVal.textContent = alpha.value + '%';
+      applyAlpha(alpha.value);
+    });
+    opacity.addEventListener('input', function () {
+      opacityVal.textContent = opacity.value + '%';
+      applyOpacity(opacity.value);
+    });
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      pop.hidden = !pop.hidden;
+    });
+    musicBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      musicList.hidden = !musicList.hidden;
+    });
+    document.addEventListener('click', function (e) {
+      if (!pop.hidden && !(pop.contains(e.target) || btn.contains(e.target))) {
+        pop.hidden = true;
+      }
+      if (!musicList.hidden && !musicWidget.contains(e.target)) {
+        musicList.hidden = true;
+      }
+    });
+    function applyBg(url) {
+      if (url) {
+        document.body.style.backgroundImage = 'url("' + url + '")';
+      } else {
+        document.body.style.backgroundImage = '';
+      }
+    }
+    function markActive(url) {
+      var opts = bgList.querySelectorAll('.bg-opt');
+      for (var i = 0; i < opts.length; i++) {
+        opts[i].classList.toggle('active', opts[i].getAttribute('data-bg') === url);
+      }
+    }
+    bgList.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== bgList && !(t.getAttribute && t.getAttribute('data-bg'))) t = t.parentNode;
+      var url = t && t.getAttribute ? t.getAttribute('data-bg') : null;
+      if (!url) return;
+      applyBg(url);
+      try { localStorage.setItem(KEY_BG, url); } catch (e) {}
+      markActive(url);
+    });
+    function setMusicNow(text) {
+      musicNow.textContent = text;
+    }
+    function markMusicActive(url) {
+      var opts = musicList.querySelectorAll('.music-opt');
+      for (var i = 0; i < opts.length; i++) {
+        opts[i].classList.toggle('active', opts[i].getAttribute('data-mp3') === url);
+      }
+    }
+    function stopAudio() {
+      if (audio) {
+        audio.pause();
+        audio = null;
+      }
+      currentMp3 = '';
+      currentLabel = '';
+      musicBtn.classList.remove('mw-playing');
+      musicSeek.value = 0;
+      musicCur.textContent = '0:00';
+      musicDur.textContent = '0:00';
+      syncPlayBtn();
+    }
+    /* 播放控制按钮图标联动：有曲目时显示，播放=stop 样式，暂停=play 样式 */
+    function syncPlayBtn() {
+      if (audio && currentMp3) {
+        musicPlayBtn.hidden = false;
+        musicPlayImg.src = audio.paused ? '/text/play.png' : '/text/stop.png';
+      } else {
+        musicPlayBtn.hidden = true;
+      }
+    }
+    musicPlayBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (!audio || !currentMp3) return;
+      if (audio.paused) {
+        audio.play();
+        musicBtn.classList.add('mw-playing');
+        setMusicNow('正在播放：' + currentLabel);
+        syncPlayBtn();
+      } else {
+        audio.pause();
+        musicBtn.classList.remove('mw-playing');
+        setMusicNow('已暂停：' + currentLabel);
+        syncPlayBtn();
+      }
+    });
+    function fmtTime(t) {
+      t = Math.floor(t || 0);
+      var m = Math.floor(t / 60);
+      var s = t % 60;
+      return m + ':' + (s < 10 ? '0' + s : '' + s);
+    }
+    function updateProgress() {
+      if (audio && audio.duration && isFinite(audio.duration) && audio.duration > 0) {
+        musicSeek.value = Math.round(audio.currentTime / audio.duration * 1000);
+        musicCur.textContent = fmtTime(audio.currentTime);
+        musicDur.textContent = fmtTime(audio.duration);
+      }
+    }
+    musicList.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== musicList && !(t.getAttribute && t.getAttribute('data-mp3'))) t = t.parentNode;
+      var url = t && t.getAttribute ? t.getAttribute('data-mp3') : null;
+      var label = t && t.textContent ? t.textContent : url;
+      if (!url) return;
+      if (currentMp3 === url) {
+        if (audio && !audio.paused) {
+          audio.pause();
+          musicBtn.classList.remove('mw-playing');
+          setMusicNow('已暂停：' + label);
+          syncPlayBtn();
+        } else if (audio) {
+          audio.play();
+          musicBtn.classList.add('mw-playing');
+          setMusicNow('正在播放：' + label);
+          syncPlayBtn();
+        }
+        return;
+      }
+      stopAudio();
+      currentMp3 = url;
+      currentLabel = label;
+      audio = new Audio(url);
+      audio.addEventListener('loadedmetadata', updateProgress);
+      audio.addEventListener('timeupdate', updateProgress);
+      audio.addEventListener('ended', function () {
+        musicBtn.classList.remove('mw-playing');
+        currentMp3 = '';
+        currentLabel = '';
+        setMusicNow('播放结束：' + label);
+        markMusicActive('');
+        syncPlayBtn();
+      });
+      audio.play();
+      musicBtn.classList.add('mw-playing');
+      setMusicNow('正在播放：' + label);
+      markMusicActive(url);
+      syncPlayBtn();
+    });
+    /* 进度条拖动 seek：拖动不中断音频流 */
+    musicSeek.addEventListener('input', function () {
+      if (audio && audio.duration && isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = audio.duration * musicSeek.value / 1000;
+        musicCur.textContent = fmtTime(audio.currentTime);
+      }
+    });
+    /* 组件拖动：mousedown/mousemove/mouseup，限制在视口内，避开按钮与进度条 */
+    var mwDrag = null;
+    musicWidget.addEventListener('mousedown', function (e) {
+      if (e.target.closest('button') || e.target.closest('input')) return;
+      e.preventDefault();
+      var rect = musicWidget.getBoundingClientRect();
+      musicWidget.style.left = rect.left + 'px';
+      musicWidget.style.top = rect.top + 'px';
+      musicWidget.style.bottom = 'auto';
+      musicWidget.style.right = 'auto';
+      mwDrag = { dx: e.clientX - rect.left, dy: e.clientY - rect.top };
+    });
+    document.addEventListener('mousemove', function (e) {
+      if (!mwDrag) return;
+      var x = e.clientX - mwDrag.dx;
+      var y = e.clientY - mwDrag.dy;
+      x = Math.max(0, Math.min(x, window.innerWidth - musicWidget.offsetWidth));
+      y = Math.max(0, Math.min(y, window.innerHeight - musicWidget.offsetHeight));
+      musicWidget.style.left = x + 'px';
+      musicWidget.style.top = y + 'px';
+    });
+    document.addEventListener('mouseup', function () {
+      mwDrag = null;
+    });
+    /* 页面加载时恢复已保存设置 */
+    try {
+      var a = localStorage.getItem(KEY_ALPHA);
+      if (a !== null) {
+        alpha.value = a;
+        alphaVal.textContent = a + '%';
+        setVar('--glass-alpha', Number(a) / 100);
+      }
+      var o = localStorage.getItem(KEY_OPACITY);
+      if (o !== null) {
+        opacity.value = o;
+        opacityVal.textContent = o + '%';
+        setVar('--glass-opacity', Number(o) / 100);
+      }
+      var b = localStorage.getItem(KEY_BG);
+      if (b) {
+        var url = b;
+        try {
+          var obj = JSON.parse(b);
+          if (obj && obj.type === 'upload' && obj.data) url = obj.data;
+        } catch (e) {}
+        if (url) {
+          applyBg(url);
+          markActive(url);
+        }
+      }
+    } catch (e) {}
+    syncPlayBtn();
+  })();
+  </script>
+
+  <!-- ===== 隐藏彩蛋：隐秘入口 + 模拟下载中心（同步 ghpages） ===== -->
+  <div id="eggOverlay">
+    <div id="eggGlass">
+      <h3>隐秘入口</h3>
+      <div class="egg-hint">请输入通行口令</div>
+      <input id="eggPwd" type="password" placeholder="••••••••" autocomplete="off">
+      <div class="egg-err" id="eggErr"></div>
+      <button class="egg-btn" id="eggOk">进入</button>
+    </div>
+  </div>
+  <div id="eggDlOverlay">
+    <div id="eggDlHead">
+      <h2>模拟下载中心</h2>
+      <button id="eggDlBack">返回</button>
+    </div>
+    <div id="eggDlBody">
+      <table id="eggDlTable">
+        <thead><tr><th>名称</th><th>大小</th><th>操作</th></tr></thead>
+        <tbody id="eggDlTbody"></tbody>
+      </table>
+      <div id="eggDlEmpty">暂无文件</div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    var PWD = 'xx xxx';
+    var SEQ = 'wwssaaddqe';
+    var keys = '';
+    var ov = document.getElementById('eggOverlay');
+    var dl = document.getElementById('eggDlOverlay');
+    var pwd = document.getElementById('eggPwd');
+    var err = document.getElementById('eggErr');
+    var tbody = document.getElementById('eggDlTbody');
+    var empty = document.getElementById('eggDlEmpty');
+    var DLBASE = '/text/' + encodeURIComponent('download？？？') + '/';
+
+    function fmt(n) {
+      if (n >= 1073741824) return (n / 1073741824).toFixed(2) + ' GB';
+      if (n >= 1048576) return (n / 1048576).toFixed(2) + ' MB';
+      if (n >= 1024) return (n / 1024).toFixed(2) + ' KB';
+      return (n || 0) + ' B';
+    }
+    function showPwd() { keys = ''; ov.classList.add('on'); pwd.value = ''; err.textContent = ''; setTimeout(function () { pwd.focus(); }, 30); }
+    function hidePwd() { ov.classList.remove('on'); }
+    function hideDl() { dl.classList.remove('on'); }
+    function loadDl() {
+      fetch(DLBASE + 'files.json').then(function (r) { return r.json(); }).then(function (list) {
+        tbody.innerHTML = '';
+        var arr = Array.isArray(list) ? list : [];
+        empty.style.display = arr.length ? 'none' : 'block';
+        empty.textContent = '暂无文件';
+        arr.forEach(function (it) {
+          var tr = document.createElement('tr');
+          var td1 = document.createElement('td'); td1.className = 'egg-name'; td1.textContent = it.name;
+          var td2 = document.createElement('td'); td2.textContent = fmt(it.size);
+          var td3 = document.createElement('td');
+          var a = document.createElement('a'); a.className = 'egg-dl-btn'; a.textContent = '下载';
+          a.href = DLBASE + encodeURIComponent(it.name); a.target = '_blank'; a.rel = 'noopener';
+          td3.appendChild(a);
+          tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+          tbody.appendChild(tr);
+        });
+      }).catch(function () {
+        tbody.innerHTML = '';
+        empty.style.display = 'block';
+        empty.textContent = '加载失败';
+      });
+    }
+    function openDl() { hidePwd(); dl.classList.add('on'); loadDl(); }
+    function enter() {
+      if (pwd.value === PWD) { openDl(); }
+      else { err.textContent = '口令不正确'; pwd.select(); }
+    }
+    document.addEventListener('keydown', function (e) {
+      if (dl.classList.contains('on')) return;
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) {
+        if (t.id !== 'eggPwd') keys = '';
+        return;
+      }
+      if (e.key && e.key.length === 1) {
+        keys = (keys + e.key.toLowerCase());
+        if (keys.length > SEQ.length) keys = keys.slice(-SEQ.length);
+        if (keys === SEQ) showPwd();
+      }
+    });
+    document.getElementById('eggOk').addEventListener('click', enter);
+    pwd.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') enter(); });
+    ov.addEventListener('click', function (e) { if (e.target === ov) hidePwd(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { if (!dl.classList.contains('on')) hidePwd(); }
+    });
+    document.getElementById('eggDlBack').addEventListener('click', hideDl);
+  })();
+  </script>
+
+  <!-- ===== 导航栏搜索下拉（同步 ghpages） ===== -->
+  <div id="eggSearchWrap" hidden>
+    <div id="eggSearchResults"></div>
+    <div id="eggSearchEdge" hidden></div>
+  </div>
+
+  <script>
+  (function () {
+    var box = document.getElementById('eggSearchBox');
+    var btn = document.getElementById('eggSearchBtn');
+    var inp = document.getElementById('eggSearchInput');
+    var wrap = document.getElementById('eggSearchWrap');
+    var res = document.getElementById('eggSearchResults');
+    var edge = document.getElementById('eggSearchEdge');
+    var INDEX_URL = '/search-index.json';
+    var indexData = null;
+    if (!box || !btn) return;
+
+    function isOpen() { return box.classList.contains('active'); }
+    function open() {
+      box.classList.add('active');
+      setTimeout(function () { inp.focus(); }, 200);
+    }
+    function close() {
+      box.classList.remove('active');
+      wrap.hidden = true;
+    }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (isOpen()) { close(); } else { open(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!isOpen()) return;
+      if (box.contains(e.target)) return;
+      close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen()) close();
+    });
+    function loadIndex(cb) {
+      if (indexData) return cb(indexData);
+      fetch(INDEX_URL).then(function (r) { return r.json(); }).then(function (d) {
+        indexData = d || []; cb(indexData);
+      }).catch(function () { cb(null); });
+    }
+    function run() {
+      var kw = inp.value.trim();
+      res.innerHTML = '';
+      if (!kw) { wrap.hidden = true; return; }
+      wrap.hidden = false;
+      edge.hidden = false;
+      edge.textContent = '在 Edge 里搜索「' + kw + '」';
+      loadIndex(function (data) {
+        if (!data) {
+          res.innerHTML = '<div class="eggsearch-none">索引加载失败</div>';
+          return;
+        }
+        var k = kw.toLowerCase();
+        var m = data.filter(function (it) {
+          return (it.title && it.title.toLowerCase().indexOf(k) >= 0) ||
+                 (it.kw && it.kw.toLowerCase().indexOf(k) >= 0);
+        });
+        if (!m.length) {
+          res.innerHTML = '<div class="eggsearch-none">未找到相关页面</div>';
+          return;
+        }
+        m.forEach(function (it) {
+          var a = document.createElement('a');
+          a.href = it.path;
+          var s = document.createElement('span'); s.textContent = it.title;
+          var p = document.createElement('span'); p.className = 'eggsearch-path'; p.textContent = it.path;
+          a.appendChild(s); a.appendChild(p);
+          res.appendChild(a);
+        });
+      });
+    }
+    inp.addEventListener('input', run);
+    edge.addEventListener('click', function () {
+      var kw = inp.value.trim();
+      if (!kw) return;
+      window.open('https://www.bing.com/search?q=' + encodeURIComponent(kw), '_blank');
+    });
+  })();
+  </script>
+
+  <script>
+  (function () {
+    function init() {
+    function makePad(buttons) {
+      var el = document.createElement("div");
+      el.className = "touch-pad";
+      document.body.style.paddingBottom = "96px";
+      buttons.forEach(function (b) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tbtn";
+        btn.textContent = b.label;
+        if (b.hold) {
+          var timer = null;
+          function start(e) { e.preventDefault(); b.fire(); if (b.repeat) {
+            timer = setInterval(b.fire, 90); } }
+          function end(e) { e.preventDefault(); if (timer) { clearInterval(timer); timer = null; }
+            if (b.release) { b.release(); } }
+          btn.addEventListener("touchstart", start, { passive: false });
+          btn.addEventListener("touchend", end, { passive: false });
+          btn.addEventListener("touchcancel", end, { passive: false });
+          btn.addEventListener("mousedown", start);
+          btn.addEventListener("mouseup", end);
+          btn.addEventListener("mouseleave", end);
+        } else {
+          function tap(e) { e.preventDefault(); b.fire(); }
+          btn.addEventListener("touchstart", tap, { passive: false });
+          btn.addEventListener("click", tap);
+        }
+        el.appendChild(btn);
+      });
+      return el;
+    }
+    function docKey(code, type) {
+      document.dispatchEvent(new KeyboardEvent(type || "keydown", { code: code, bubbles: true, cancelable: true }));
+    }
+    function winKey(key, type) {
+      window.dispatchEvent(new KeyboardEvent(type || "keydown", { key: key, bubbles: true, cancelable: true }));
+    }
+
+    /* 音乐播放器：手机端默认收起为小条，独立 toggle，不遮挡底部按键 */
+    var widget = document.getElementById("musicWidget");
+    if (widget) {
+      var mq = window.matchMedia("(max-width: 820px)");
+      var head = widget.querySelector(".mw-head");
+      var toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "mw-toggle";
+      toggle.title = "收起/展开播放器";
+      function setCollapsed(on) {
+        widget.classList.toggle("mw-collapsed", on);
+        toggle.textContent = on ? "展" : "收";
+      }
+      toggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        setCollapsed(!widget.classList.contains("mw-collapsed"));
+      });
+      head.appendChild(toggle);
+      if (mq.matches) { setCollapsed(true); }
+      mq.addEventListener("change", function () {
+        setCollapsed(mq.matches);
+      });
+    }
+
+    var dino = document.getElementById("game");
+    if (dino) {
+      dino.addEventListener("touchstart", function (e) {
+        e.preventDefault(); docKey("Space");
+      }, { passive: false });
+      var shell = document.querySelector(".game-shell") || dino.parentNode;
+      var pad = makePad([
+        { label: "跳", fire: function () { docKey("Space"); } },
+        { label: "蹲", hold: true, repeat: false,
+          fire: function () { docKey("ArrowDown"); },
+          release: function () { docKey("ArrowDown", "keyup"); } }
+      ]);
+      shell.appendChild(pad);
+    }
+
+    var tetris = document.getElementById("boardCan");
+    if (tetris) {
+      document.querySelector(".t-wrap").appendChild(makePad([
+        { label: "←", fire: function () { winKey("ArrowLeft"); } },
+        { label: "→", fire: function () { winKey("ArrowRight"); } },
+        { label: "旋", fire: function () { winKey("ArrowUp"); } },
+        { label: "降", hold: true, repeat: true,
+          fire: function () { winKey("ArrowDown"); } },
+        { label: "落", fire: function () { winKey(" "); } }
+      ]));
+    }
+
+    /* 暗渊回廊：方向键移动（按住持续、松开停止），点画布朝触摸点攻击 */
+    var abCan = document.getElementById("abCan");
+    if (abCan) {
+      function moveBtn(label, key) {
+        return { label: label, hold: true, repeat: false,
+                 fire: function () { winKey(key); },
+                 release: function () { winKey(key, "keyup"); } };
+      }
+      var movePad = makePad([
+        moveBtn("↑", "ArrowUp"), moveBtn("↓", "ArrowDown"),
+        moveBtn("←", "ArrowLeft"), moveBtn("→", "ArrowRight")
+      ]);
+      movePad.classList.add("ab-move");
+      var gameBox = document.querySelector(".game-box");
+      gameBox.parentNode.insertBefore(movePad, gameBox.nextSibling);
+
+      function tp(e) { return e.touches[0] || e.changedTouches[0]; }
+      function toCan(type, t) {
+        abCan.dispatchEvent(new MouseEvent(type,
+          { clientX: t.clientX, clientY: t.clientY, button: 0, bubbles: true, cancelable: true }));
+      }
+      abCan.addEventListener("touchstart", function (e) {
+        e.preventDefault(); toCan("mousedown", tp(e));
+      }, { passive: false });
+      abCan.addEventListener("touchmove", function (e) {
+        e.preventDefault(); toCan("mousemove", tp(e));
+      }, { passive: false });
+      function endAtk(e) {
+        e.preventDefault();
+        window.dispatchEvent(new MouseEvent("mouseup", { button: 0 }));
+      }
+      abCan.addEventListener("touchend", endAtk, { passive: false });
+      abCan.addEventListener("touchcancel", endAtk, { passive: false });
+    }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  })();
+  </script>
+
+  <script id="fx-polish-js">
+  (function () {
+    "use strict";
+    var ov = document.getElementById("eggOverlay");
+    var dl = document.getElementById("eggDlOverlay");
+    if (!ov && !dl) return;
+
+    var gl = document.createElement("div");
+    gl.id = "fxGlitch";
+    gl.innerHTML = '<div class="fx-scan"></div><div class="fx-rgb"></div>' +
+                   '<div class="fx-code"></div><div class="fx-title">SYSTEM BREACH</div>';
+    document.body.appendChild(gl);
+    var codeEl = gl.querySelector(".fx-code");
+    var timer = null;
+    var busy = false;
+
+    function randCode() {
+      var chars = "01ABCDEF#$%&@!?<>/|=+*{}[]";
+      var out = "";
+      for (var i = 0; i < 1400; i++) {
+        out += chars.charAt(Math.floor(Math.random() * chars.length));
+        if (i % 72 === 71) { out += "
+"; }
+      }
+      return out;
+    }
+    function paint() { codeEl.textContent = randCode(); }
+
+    function glitch(ms, done) {
+      paint();
+      gl.classList.add("on");
+      timer = setInterval(paint, 70);
+      setTimeout(function () {
+        clearInterval(timer);
+        timer = null;
+        gl.classList.remove("on");
+        if (done) { done(); }
+      }, ms);
+    }
+
+    function watch(el, hideClass, ms) {
+      if (!el) { return; }
+      new MutationObserver(function () {
+        if (busy || !el.classList.contains("on")) { return; }
+        busy = true;
+        document.body.classList.add(hideClass);
+        glitch(ms, function () {
+          document.body.classList.remove(hideClass);
+          busy = false;
+        });
+      }).observe(el, { attributes: true, attributeFilter: ["class"] });
+    }
+    watch(ov, "fx-hide-egg", 1100);
+    watch(dl, "fx-hide-dl", 1300);
+
+    /* 搜索 / 设置：收起动画 */
+    function watchHide(el) {
+      if (!el) { return; }
+      var closing = false;
+      new MutationObserver(function () {
+        if (closing || !el.hidden) { return; }
+        closing = true;
+        el.hidden = false;
+        el.classList.add("fx-closing");
+        setTimeout(function () {
+          el.hidden = true;
+          el.classList.remove("fx-closing");
+          setTimeout(function () { closing = false; }, 0);
+        }, 190);
+      }).observe(el, { attributes: true, attributeFilter: ["hidden"] });
+    }
+    watchHide(document.getElementById("eggSearchWrap"));
+    watchHide(document.getElementById("glassPop"));
+
+    /* 音乐列表：展开后若超出屏幕底部，把整个播放器上移，背景随之包住列表 */
+    var mw = document.getElementById("musicWidget");
+    var ml = document.getElementById("musicList");
+    var mb = document.getElementById("navMusicBtn");
+    if (mw && ml && mb) {
+      function place() {
+        if (ml.hidden) { return; }
+        var r = mw.getBoundingClientRect();
+        var over = r.bottom - (window.innerHeight - 12);
+        if (over > 0) {
+          var top = parseFloat(window.getComputedStyle(mw).top);
+          if (!isFinite(top)) { top = r.top; }
+          mw.style.top = Math.max(8, top - over) + "px";
+          mw.style.bottom = "auto";
+        }
+      }
+      mb.addEventListener("click", function () { setTimeout(place, 0); });
+      window.addEventListener("resize", function () { if (!ml.hidden) { place(); } });
+    }
+  })();
+  </script>
+
+  <main class="scp5k-wrap">
+<div class="scp5k-bar">
+  <a href="/scp.html">← SCP 档案馆</a>
+  <span class="sep">/</span>
+  <span>SCP-5000 · 档案 5000-1</span>
+  <span class="spacer"></span>
+  <a href="https://scp-wiki-cn.wikidot.com/scp-5000" target="_blank" rel="noopener">原文</a>
+  <a href="#top" id="scp5kTop">↑ 顶部</a>
+</div>
+<div class="scp5k-paper">
+
+<div class="sheet">
+<header class="masthead">
+<div class="brandrow">
+<div class="brand"><b>SCP 基金会</b><span class="dot">·</span><span class="motto">控制 · 收容 · 保护</span></div>
+<div class="brand" style="letter-spacing:.18em">档案 / 5000-1</div>
+</div>
+<div class="titleblock">
+<div class="kicker">异常项目档案 · 回收记录</div>
+<h1 class="title"><span class="n">SCP-5000</span></h1>
+<div class="rating">
+<span class="rate-label">评分</span>
+<span class="rate-val"><b>+4411</b> <i>−X</i></span>
+</div>
+</div>
+<div class="metagrid">
+<div class="metacell"><span class="mlabel">项目编号</span><span class="mval mono">SCP-5000</span></div>
+<div class="metacell"><span class="mlabel">项目等级</span><span class="stamp">安全</span></div>
+<div class="metacell"><span class="mlabel">归档</span><span class="mval">5000-1 · 共 30 份记录</span></div>
+</div>
+</header>
+<div class="frame">
+<aside class="rail">
+<h2>目录</h2>
+<nav class="railnav">
+<a class="navitem" href="#brief"><span class="nid">00</span><span class="ntype">文档总述</span></a>
+<a class="navitem nav-journal" href="#e0001-1"><span class="nseq">01</span><span class="nid">0001-1</span><span class="ntype">手记</span></a><a class="navitem nav-journal" href="#e0001-2"><span class="nseq">02</span><span class="nid">0001-2</span><span class="ntype">手记</span></a><a class="navitem nav-journal" href="#e0001-3"><span class="nseq">03</span><span class="nid">0001-3</span><span class="ntype">手记</span></a><a class="navitem nav-journal" href="#e0001-4"><span class="nseq">04</span><span class="nid">0001-4</span><span class="ntype">手记</span></a><a class="navitem nav-file" href="#e0001-1-2"><span class="nseq">05</span><span class="nid">0001-1</span><span class="ntype">下载</span></a><a class="navitem nav-file" href="#e0001-1-3"><span class="nseq">06</span><span class="nid">0001-1</span><span class="ntype">汇编</span></a><a class="navitem nav-file" href="#e0001-2-2"><span class="nseq">07</span><span class="nid">0001-2</span><span class="ntype">下载</span></a><a class="navitem nav-journal" href="#e0001-5"><span class="nseq">08</span><span class="nid">0001-5</span><span class="ntype">手记</span></a><a class="navitem nav-recorded" href="#e0001-1-4"><span class="nseq">09</span><span class="nid">0001-1</span><span class="ntype">录音</span></a><a class="navitem nav-recorded" href="#e0001-2-3"><span class="nseq">10</span><span class="nid">0001-2</span><span class="ntype">录音</span></a><a class="navitem nav-journal" href="#e0001-6"><span class="nseq">11</span><span class="nid">0001-6</span><span class="ntype">手记</span></a><a class="navitem nav-file" href="#e0001-2-4"><span class="nseq">12</span><span class="nid">0001-2</span><span class="ntype">汇编</span></a><a class="navitem nav-journal" href="#e0001-7"><span class="nseq">13</span><span class="nid">0001-7</span><span class="ntype">手记</span></a><a class="navitem nav-journal" href="#e0001-8"><span class="nseq">14</span><span class="nid">0001-8</span><span class="ntype">手记</span></a><a class="navitem nav-file" href="#e0001-3-2"><span class="nseq">15</span><span class="nid">0001-3</span><span class="ntype">汇编</span></a><a class="navitem nav-journal" href="#e0001-9"><span class="nseq">16</span><span class="nid">0001-9</span><span class="ntype">手记</span></a><a class="navitem nav-file" href="#e0001-3-3"><span class="nseq">17</span><span class="nid">0001-3</span><span class="ntype">下载</span></a><a class="navitem nav-journal" href="#e0001-10"><span class="nseq">18</span><span class="nid">0001-10</span><span class="ntype">手记</span></a><a class="navitem nav-file" href="#e0001-4-2"><span class="nseq">19</span><span class="nid">0001-4</span><span class="ntype">汇编</span></a><a class="navitem nav-journal" href="#e0001-11"><span class="nseq">20</span><span class="nid">0001-11</span><span class="ntype">手记</span></a><a class="navitem nav-journal" href="#e0001-12"><span class="nseq">21</span><span class="nid">0001-12</span><span class="ntype">手记</span></a><a class="navitem nav-file" href="#e0001-4-3"><span class="nseq">22</span><span class="nid">0001-4</span><span class="ntype">汇编</span></a><a class="navitem nav-recorded" href="#e0001-3-4"><span class="nseq">23</span><span class="nid">0001-3</span><span class="ntype">录音</span></a><a class="navitem nav-journal" href="#e0001-13"><span class="nseq">24</span><span class="nid">0001-13</span><span class="ntype">手记</span></a><a class="navitem nav-journal" href="#e0001-14"><span class="nseq">25</span><span class="nid">0001-14</span><span class="ntype">手记</span></a><a class="navitem nav-recorded" href="#e0001-4-4"><span class="nseq">26</span><span class="nid">0001-4</span><span class="ntype">录音</span></a><a class="navitem nav-journal" href="#e0001-15"><span class="nseq">27</span><span class="nid">0001-15</span><span class="ntype">手记</span></a><a class="navitem nav-journal" href="#e0001-16"><span class="nseq">28</span><span class="nid">0001-16</span><span class="ntype">手记</span></a><a class="navitem nav-journal" href="#e0001-17"><span class="nseq">29</span><span class="nid">0001-17</span><span class="ntype">手记</span></a><a class="navitem nav-journal" href="#e0001-18"><span class="nseq">30</span><span class="nid">0001-18</span><span class="ntype">手记</span></a>
+</nav>
+</aside>
+<main class="document">
+<section class="brief" id="brief">
+<div class="clause"><h2>特殊收容措施</h2><p>SCP-5000 应以非激活状态存放于 22 号站点的一间标准储存单元内。所有自 SCP-5000 中取回的文件与情报，均须存放在安全服务器上，档案部可应请求提供备份。</p></div><div class="clause"><h2>描述</h2><p>SCP-5000 是一套已无法运作的机械装具，其内部结构图将其标注为由 SCP 基金会设计制造的“绝对斥外护具”。据信 SCP-5000 曾具备多项旨在保护并惠及穿戴者的异常功能，但由于过去所受的损伤，它目前只能进行基础的文件存储。有关回收时 SCP-5000 内所存文件的记录，请参见档案 5000-1。</p><p>2020 年 12 月 4 日，SCP-5000 在一道闪光中出现在 62C 号站点内 SCP-579 的收容间里，其中装着一具尸体<sup class="fn"><a href="#fn1">1</a></sup> ，其基因与基金会员工皮特罗·威尔逊完全一致。皮特罗·威尔逊目前就职于 062 号特外站点；经记忆删除治疗确认，他对 SCP-5000 以及档案中所记的事件一无所知。</p></div>
+</section>
+<div class="archive-bar">
+<span class="ab-label">档案 5000-1</span>
+<span class="ab-note">自 SCP-5000 储存单元中回收的文件</span>
+</div>
+<article class="entry entry-journal" id="e0001-1"><header class="entry-head"><span class="etype">手记</span><span class="eid">0001-1</span></header><p>我叫皮特罗·威尔逊。我不知道出了什么事。我想，我可能是唯一活下来的人。</p><p>日期是……呃，零二零一，二零二零（抱歉，我觉得转录挺难的（抱歉，这事我还不熟，呃））。日期是 2020 年 2 月 1 日。我刚。我刚从 06 号特外站点逃出来。我想……我不确定，但我想其他人都死了。那帮人下手太绝了。要不是我钻进那套装具，我早就……天啊。</p></article><article class="entry entry-journal" id="e0001-2"><header class="entry-head"><span class="etype">手记</span><span class="eid">0001-2</span></header><p>我得让自己冷静下来，不然这东西根本没人看得清。他们多半会想要一份关于整件事的记录，留给后人。</p><p>我现在正往最近的基金会设施去——一个供特工在这片区域往来时落脚的小安全屋。那儿多半没人，但我应该能联系上上级，弄清楚到底是怎么回事。</p><p>事情大概是六七个小时前开始的。一伙自称机动特遣队 Zeta-19（“孤独一人”）的人——也许是叛军渗透进来的？——进了站点，证件什么的都齐全，然后把所有人赶进食堂。接着他们就开始开枪。</p><p>老天，我……我嘴里还是血腥味。那股恶心的铁味怎么都去不掉。大家为了往外跑互相踩着爬，我居然没被打中，也没被踩死，真是奇迹。要不是我赶到了排斥护具那儿，我早就死了。这个不用怀疑——我说了，他们做得太绝。</p><p>我是 ES-06 电力系统的技术员，所以并不完全懂这东西怎么运作，但基本原理我明白。这个感知过滤器不是说别人看不见我，而是说他们认不出“自己看见了我”这件事。反正说到底也差不多。</p><p>可那帮入侵者……他们什么都没拿，连试都没试。我钻进这东西以后一直在看——我太怕了（真他妈怂），不敢跑。他们只是检查尸体，然后就走了。每颗脑袋补一枪。</p><p>他们来这儿就只是为了杀我们。</p></article><article class="entry entry-journal" id="e0001-3"><header class="entry-head"><span class="etype">手记</span><span class="eid">0001-3</span></header><p>在沙漠里走了好几个小时，总算到了安全屋。远处听到几声爆炸——也许是基金会派了机动特遣队，去拦那伙入侵者？但愿如此。</p><p>我这辈子没见过一瓶矿泉水这么亲切。穿着护具的时候，它好像能维持你的身体机能，但我的脑子还是觉得自己该喝水。大概这就是人性吧。</p><p>总之，等这两条腿歇够了，我就试试把系统接通。我得联系上基金会，弄清楚到底出了什么事。</p></article><article class="entry entry-journal" id="e0001-4"><header class="entry-head"><span class="etype">手记</span><span class="eid">0001-4</span></header><p>我操。</p></article><article class="entry entry-file" id="e0001-1-2"><header class="entry-head"><span class="etype">下载文件</span><span class="eid">0001-1</span></header><p class="ctx"><span class="ctx-label">背景</span>他们把这东西发给了地球上的每一个政府、新闻机构和异常事务机构。操他妈的。</p><p>以下内容由 O5 议会一致通过后拟定。</p><p>对于目前尚不知晓我们存在的各位：我们代表的组织名为 SCP 基金会。我们此前的使命，是收容并研究异常物品、实体及其他各类现象。一百多年来，这一使命始终是本组织的核心。</p><p>由于我们无法掌控的某些情况，这一指令现已变更。我们的新使命是：灭绝人类。</p><p>此后不再有任何通讯。</p></article><article class="entry entry-file" id="e0001-1-3"><header class="entry-head"><span class="etype">汇编文件</span><span class="eid">0001-1</span></header><p>他们的全球公告一经发布，基金会便开始了对人类的大举进攻。</p><p>基金会放出的那些异常项目，招致的反应已经尽当时所能地快了，但破坏仍在一件件发生。我很难说清具体是什么情况，不过从我这个位置——能接入基金会网络、盯着新闻——多少摸清了一些。我要把知道的全记下来，这样等一切结束，如果还有人活着，他们就能知道我们遭遇了什么。</p><table class="anom"><caption>相关异常项目 / 基金会的行动</caption><tbody><tr><th scope="row">SCP-096</th><td><p>SCP-096 面部的图像在各大社交平台上疯传。图像被撤下前，死亡人数就已经数以百计。据我所知，那东西现在还在到处跑。</p></td></tr><tr><th scope="row">SCP-169</th><td><p>一系列核装药在 SCP-169 的背部内部及沿线被引爆，使它从睡梦中稍稍动了一下。由此引发的地震和海啸，摧毁了全球大量沿海聚居点。</p></td></tr><tr><th scope="row">SCP-662</th><td><p>在二十四小时内，一个外貌与“迪兹先生”相符的人出现在数位大国元首附近，用随手可得的工具把他们逐一刺杀，随即又以同样快的速度消失。我不知道为什么这事只持续了第一天。</p></td></tr><tr><th scope="row">SCP-610</th><td><p>基金会安插在纽约、德里等许多大城市的特工散播了 SCP-610 的样本。区域内所有平民连同特工本人，都迅速被感染、死于 SCP-610。SCP-610 的进一步扩散，被全球超自然联盟与破碎之神教会联手遏制。</p></td></tr><tr><th scope="row">SCP-682</th><td><p>已释放。</p> <p>我不明白为什么会这样。</p></td></tr></tbody></table></article><article class="entry entry-file" id="e0001-2-2"><header class="entry-head"><span class="etype">下载文件</span><span class="eid">0001-2</span></header><figure class="log"><div class="logctx"><span class="ctx-label">背景</span>喝酒间隙下载到的新闻画面。</div><div class="loghead"><span>记录开始</span></div><div class="logbody"><p>（记者玛丽亚·亨德森正在全球超自然联盟的一顶疏散帐篷里报道。滚动字幕显示，她所在的位置是瑞典特罗萨郊外。她身后可以看到病人正由穿着全套防护服的医生救治。玛丽亚自己戴着外科口罩，稍稍拉下来好对着麦克风说话——你要问我的话，这基本等于没戴。）</p>
+<p>玛丽亚·亨德森：——重复全球超自然联盟此前发布的内容，尚未撤离的居民，请尽快用一切能用的材料把自己封在家里。</p>
+<p>（一名正在救治病人的医生突然紧张地站起来，看向站在病床上方的士兵。）</p>
+<p>医生：这儿有个“到期”的！把“橡皮擦”准备好！</p>
+<p>（玛丽亚·亨德森迅速往帐篷外撤，走到一片布满类似设施的场地。她身后的帐篷里传出响亮的嗡嗡声，几盏灯闪了起来。浓烟从帐篷顶部的一道裂口里涌出来。）</p>
+<p>玛丽亚·亨德森：任何还、呃、还待在受污染区域的人，请务必留意身边的人。如果亲友开始、呃、抱歉，对，开始散发出明显的、呃、薄荷味，请立刻把他们隔离——</p>
+<p>（画面中断。后来我才知道，就是从这一刻起，各地的电视都停了。网络也一样。世界在几秒钟内瞎了。）</p></div><div class="logfoot"><span>记录结束</span></div></figure></article><article class="entry entry-journal" id="e0001-5"><header class="entry-head"><span class="etype">手记</span><span class="eid">0001-5</span></header><p>说来好笑。凭这地方的物资——更别说还有排斥护具——我大概能在这儿活好几年。可一想到就这么坐着、对外面世界一无所知……实在受不了。不过，我也说不准自己是否真的想知道外面出了什么事。</p><p>小时候——我老是生病，不太能出门——特别迷侦探故事，福尔摩斯那一套。我总想弄明白事情。我父亲在屋外墙上摆了一排花盆，老是被什么东西碰倒，他却一直查不出是谁干的。那会儿正是我迷侦探迷得最凶的时候，于是我像模像样地查起案来。我那时候傻得很，其实什么也推理不出来，你懂的，最后只好买了个廉价间谍摄像头，整夜对着那面墙拍。</p><p>是只野猫。我父亲最后把它踢死了——我本该知道他会的。好奇心……唉，俗话你也知道。要是当时我少管闲事，所有人都能过得更好。除了我父亲，不过去他妈的吧。</p><p>做也不对，不做也不对，但我宁愿做点什么，也不想什么都不做。再说，我有排斥护具，任何想伤害我的东西都永远不会知道我在那儿。</p><p>我是世界尽头的游客。目的地：19 号站点。最近的真正基金会设施，怎么想都该去那儿。我要去讨个说法。</p></article><article class="entry entry-recorded" id="e0001-1-4"><header class="entry-head"><span class="etype">录音记录</span><span class="eid">0001-1</span></header><figure class="log"><div class="logctx"><span class="ctx-label">背景</span>离开避难所几天后遇上基金会的人。观察到的怪事。</div><div class="loghead"><span>记录开始</span></div><div class="logbody"><p>（从远处观察一片空地上的基金会士兵——一共九人，排成一列。第十名士兵，也就是指挥官，正一言不发地在他们面前来回踱步。制服和徽章看起来属于机动特遣队 Epsilon-6（“乡里愚人”）。几秒后，指挥官拍了一下手，走到队列前。）</p>
+<p>指挥官：（对队首士兵）现在开始检查。</p>
+<p>士兵 1：是。</p>
+<p>（指挥官掏出刀，刺进士兵的肩膀。毫无反应。）</p>
+<p>指挥官：（拔出刀）去把伤处理一下。</p>
+<p>（士兵点头。指挥官用同样的方式依次刺了队列里的每一名士兵，受害者都没有任何反应；直到第八个，他明显缩了一下。）</p>
+<p>士兵 8：啊！</p>
+<p>指挥官：（大喊）这儿有个活的！</p>
+<p>（指挥官和其余士兵迅速举枪向士兵 8 开火，把他打死了。他倒在地上。指挥官随后走到第九名士兵面前，刺了他的肩膀——没有任何看得见的反应。）</p>
+<p>指挥官：行了，安全了。走。</p>
+<p>（Epsilon-6 收拾物资离开，把死者的尸体留在原地。我从尸体上取了一些武器和基础医疗物资，之后尽量把他埋了。）</p></div><div class="logfoot"><span>记录结束</span></div></figure><p class="notes"><span class="ctx-label">结语</span>完全没头绪。</p></article><article class="entry entry-recorded" id="e0001-2-3"><header class="entry-head"><span class="etype">录音记录</span><span class="eid">0001-2</span></header><figure class="log"><div class="logctx"><span class="ctx-label">背景</span>在旧收音机上收到的奇怪信号。不知道重不重要，但为了留个记录，尽量都记下来。</div><div class="loghead"><span>记录开始</span></div><div class="logbody"><p>（只有音频。男声，我猜和我差不多年纪。）</p>
+<p>声音：七。五。你能听见我吗？你的眼皮之间那些洞里，有一个洞在发光。我从没去过凡尔赛。我想被爱。九。我现在就站在你身后。五。我是我们中的两个，现在站在你身后。女神在吃海里的城市。九。地板里有个洞，里面有个答案在等着。七。看，你在孵化。你在孵化！</p>
+<p>（信号循环播放。）</p></div><div class="logfoot"><span>记录结束</span></div></figure><p class="notes"><span class="ctx-label">结语</span>我把收音机翻过来，发现它已经坏得没法修，信号就停了。我……还好吗？</p><p>我去，这玩意儿还能塞图片？</p></article><article class="entry entry-journal" id="e0001-6"><header class="entry-head"><span class="etype">手记</span><span class="eid">0001-6</span></header><p>我以为 19 号站点算比较近，却从没想过那大概是按开车算的。车之类的不能冒险——就算我没被发现，车也会。只要有一个基金会士兵或者游荡的异常撞见它，我就死定了。</p><p>可话说回来，就算有护具保护，在树林里赶路也不是什么愉快体验。一来，有东西窜出来时根本来不及躲。东西注意不到我，不等于不会把我撞倒。</p><p>不过这倒给了我时间想事情。比如——我他妈到底为什么要去 19 号站点？我希望达成什么？如果只想远离危险、活得越久越好，那我该离所有基金会人员越远越好，而不是一头扎进毒蛇窝。</p><p>大概是答案吧。比起别的，我最想要答案。</p><p>哪怕之后被人一脚踹死。</p></article><article class="entry entry-file" id="e0001-2-4"><header class="entry-head"><span class="etype">汇编文件</span><span class="eid">0001-2</span></header><p>到了 19 号站点。安保早就失修，大部分异常项目很久前就被放了出去，所以进去其实挺容易。只是研究员们照常来来往往时，我还得躲着，压力很大。他们仍像同事一样聊天，讨论怎么造成最大规模的平民伤亡，仿佛这事他们一直都在干。</p><p>可他们的眼睛……像是缺了点什么。某种神采。看着那双眼睛，我没法把他们当人看。也许连活人都算不上。很难形容，但让我毛骨悚然。</p><p>用偷来的高级职员凭证接入基金会数据库，我大概拼出了一条时间线，记录了他们对人类宣战前发生的事。我不知道这些意味着什么，但总算是个开头。</p><ol class="timeline"><li><time>2019.12.16</time><div><p>O5 把一个叫“PNEUMA（灵魂）”的项目标为高级职员特别关注对象。显然那是个大规模记忆删除项目，类似“万花筒”（KALEIDOSCOPE），但主要针对人类的集体无意识，也就是所谓的精神空间，随你怎么叫。据说在测绘那片精神空间上有某种突破——可我看不到具体内容，因为全他妈涂黑了。一如既往。</p></div></li><li><time>2019.12.17</time><div><p>O5 议会进行了表决，结果一致通过。伦理委员会也表示同意。不知道表决的是什么事，因为也他妈被涂黑了。</p></div></li><li><time>2019.12.19</time><div><p>一系列指令（当然是被涂黑的指令）发送给所有高级职员和站点主管。基金会内部随即掀起一波自杀与辞职潮，查尔斯·吉尔斯博士也是辞职者之一。</p></div></li><li><time>2019.12.22</time><div><p>一批文件发送给所有剩下的高级职员和站点主管，并要求他们在下属中继续传阅。文件附了一句话：“把你们的心硬起来。”材料传阅之后，所有自杀和辞职立刻停止。</p></div></li><li><time>2019.12.25</time><div><p>基金会站点内外所有通讯被全面封锁。接下来一周里，各站点工作人员处决了大多数人类异常以及对人类抱有同情的异常。有情报显示，一支刺杀小组被派去对付查尔斯·吉尔斯博士，但没说有没有得手。</p></div></li><li><time>2020.01.02</time><div><p>机动特遣队被派往所有特外站点，处决全部人员。任务一结束，基金会就向人类宣战。</p> <p>我不太确定这一切意味着什么。是 O5 议会放出了某种模因制剂，让所有人都跟着他们走？但这解释不了 O5 议会一开始为什么要灭绝人类。我不明白。我就是不明白。</p> <p>还有更多关于基金会正在使用的异常项目的信息。新闻都停了，除了他们自己的记录，很难拿到可靠消息，而那些记录还他妈涂得一片黑。我是说，都世界末日了，还涂黑个什么劲？谁在乎啊？！直接告诉我不行吗！</p> <p>去他的。我干脆全做成表格。留给后人什么的。</p></div></li></ol><table class="anom"><caption>相关异常项目 / 基金会的行动</caption><tbody><tr><th scope="row">SCP-1370</th><td><p>电视服务短暂恢复。所有频道都是 SCP-1370 的宣传演讲，翻来覆去说自己要怎么接管世界之类的。这个倒还不算太糟。</p></td></tr><tr><th scope="row">SCP-1048</th><td><p>我不知道基金会当初是怎么逮住那东西的，但直升机画面显示，1048 造出来的熊群正涌过巴黎街头。画面不太清楚，我也说不准，但远处好像还有一只巨大的红色泰迪熊，在摩天楼旁边走来走去。</p></td></tr><tr><th scope="row">SCP-1290</th><td><p>SCP-1290-1 与 SCP-1290-2 被从原来的位置移走，当作简陋的投射装置，向全球超自然联盟一座名叫甘齐尔的安保设施抛射弹体<sup class="fn"><a href="#fn3">3</a></sup>。单看文件，我也不敢百分百确定，但这似乎只是他们拿来硬撬那地方的、多到离谱的异常项目之一。要我说，他们干脆发射导弹算了，可没人问我，因为他们全疯了。</p></td></tr><tr><th scope="row">SCP-1440</th><td><p>SCP-1440 被机动特遣队 Nu-22（“火箭侠”）从一个难民营转运到另一个难民营，其异常效应让逃亡的人群迅速遭到毁灭。奇怪的是，文件里描述这些事件的方式，听起来 SCP-1440 对负责押送它的基金会人员毫无影响。</p></td></tr><tr><th scope="row">SCP-1678</th><td><p>基金会刻意放弃对 SCP-1678 的收容，撤走附近人员。等其余异常造成的混乱让伦敦无法疏散时，英国秘仪局的官员<sup class="fn"><a href="#fn4">4</a></sup> 便引导市民前往地下的 SCP-1678 避难。等城里达到容量上限，基金会引爆了撤离前就部署在那儿的核装置。</p> <p>打算在走之前再多查一查，看能发现点什么。</p></td></tr></tbody></table><div class="deleted"><span>[ 文件已删除 ]</span></div></article><article class="entry entry-journal" id="e0001-7"><header class="entry-head"><span class="etype">手记</span><span class="eid">0001-7</span></header><p>距上次记录大概过了三个月。天知道我这些日子在干什么。那段时间在我记忆里完全是空白，那段时期的文件好像也被删了。据我所知，只有我能删这些东西，所以你自己琢磨吧。</p><p>我好像经历了不少坎坷。身上有几道自己都不认识的疤，太阳穴上还缠着绷带。不过排斥护具似乎没坏，所以我不知道是什么伤了我。我是摔下悬崖了还是怎么？可悲的是，我完全想象得出自己干这种事。从来就不是最聪明的那个。</p><p>19 号站点早就没了——好吧，我猜它还在，但我已经跑到半个国家之外。说不清为什么。奇怪的是，我感觉自己现在有了目的，虽然不百分百确定是什么。只知道我该往哪儿去。</p><p>我手里有个公文包。我想不太起来里面到底是什么——我只知道它不是圆的，而我得把它送到 SCP-579 那儿。</p><div class="deleted"><span>[ 文件已删除 ]</span></div></article><article class="entry entry-journal" id="e0001-8"><header class="entry-head"><span class="etype">手记</span><span class="eid">0001-8</span></header><p>我低估了去 SCP-579 要花的时间。光是到 19 号站点就是一趟长途，而 579 完全是另一回事。要不是有这些文件，我根本不知道它在哪儿——虽然我完全不知道自己是怎么弄到这些文件的，不过这不是重点。</p><p>我已经数不清路过多少具尸体了。现在大概是四位数。天啊，也许更多。</p><p>前阵子我去一栋房子里拿补给，碰上一个小孩的尸体，一个小男孩。起初我以为他只是脑袋中枪，可等我想埋他时，才看见他皮肤底下有东西在动。白色的小虫子，成百上千，我一碰就涌了出来。它们全都长着他的脸。它们都在笑。然后就窜进下水道跑了。</p><p>我再也不试着埋人了。继续走下去，比你想的要难得多。</p><div class="deleted"><span>[ 文件已删除 ]</span></div></article><article class="entry entry-file" id="e0001-3-2"><header class="entry-head"><span class="etype">汇编文件</span><span class="eid">0001-3</span></header><p>公文包里这东西真是天赐之物。不知道它到底是什么，但每当我快撑不住，只要打开它——下一刻我就已经在几英里之外，心里暖洋洋的，像是有人给我打了气。就像我专属的“跳过”按钮，专门对付难熬的时刻。</p><p>我在树林里发现一具半埋的特工尸体，借他的笔记本电脑临时接入了基金会数据库。狼群早就在吃他了，不过它们显然不介意我拿走电脑。反正它们也没注意到我。</p><p>基金会还在把手里的一切往别人身上砸。我还是做成表格吧，反正也没别的可做。</p><table class="anom"><caption>相关异常项目 / 基金会的行动</caption><tbody><tr><th scope="row">SCP-2000</th><td><p>基金会刻意引发黄石火山喷发，抹掉了 SCP-2000。眼下，玛娜慈善基金会投放的异常把环境影响压下来的速度快得离谱，但迟早我们还是会被火山灰呛死。</p></td></tr><tr><th scope="row">SCP-2200</th><td><p>不知怎么，基金会似乎量产了 SCP-2200-1，那些剑正流进难民手里。被 SCP-2200-1 砍死的受害者太多，SCP-2200-3 已经溢出来了——活着的 SCP-2200-4 堆成一座山，压在死去的 SCP-2200-4 山下。</p></td></tr><tr><th scope="row">SCP-2241</th><td><p>少数没被处决的人类异常之一。SCP-2241 似乎正被当作活体武器，用来摧毁冒出来的最大难民营，逼幸存者散成更小的群体。不知道他们是怎么让它这么听话的，但我想过程不会愉快。关于 SCP-2241 的最新消息说，它被派去支援甘齐尔的围城。看来他们那边遇到麻烦了。</p></td></tr><tr><th scope="row">SCP-2466</th><td><p>SCP-2466 一直被用来迫使来自 <span aria-label="redacted" class="redact" style="width:9ch"> </span>，加利福尼亚州的幸存者去做一些既扰乱社会、又充满人身敌意的事。这招显然有效，但在 SCP-2466 第四千零二十次使用后，它崩溃了，再也用不了。看来那儿也没剩几个居民了。</p></td></tr><tr><th scope="row">SCP-2639</th><td><p>SCP-2639 被派往反对基金会的幸存者社区和设施，杀光那里所有人。据说他们被告知，自己是在对抗逃出收容、正在毁灭世界的怪物。显然他们后来发现根本不是这么回事，因为大约第六次部署之后，他们就拒绝再动手了。干得好。</p></td></tr></tbody></table></article><article class="entry entry-journal" id="e0001-9"><header class="entry-head"><span class="etype">手记</span><span class="eid">0001-9</span></header><p>有伴儿挺好的，哪怕他们不知道你在。我正和一群全球超自然联盟的士兵围着火堆坐着，他们想……唉，我觉得他们现在其实也没什么地方可去。也许只是在游荡。我考虑过现身，请他们帮我前往 579，但不敢冒这个险。也许我只是习惯了不存在。</p><p>别当游客了，我是个鬼。</p><p>这套装具真是个奇迹。趁他们煮咖啡的时候，我用它接进了联盟的数据库。消息不妙。</p></article><article class="entry entry-file" id="e0001-3-3"><header class="entry-head"><span class="etype">下载文件</span><span class="eid">0001-3</span></header><figure class="log"><div class="logctx"><span class="ctx-label">背景</span>甘齐尔城内一处审讯设施的谈话记录。据我所知，这是基金会人员首次在被俘后的审讯中开口。审讯者是莫里森指挥官，还有一位叫罗兹博士的研究员在场。受审的是机动特遣队 Omega-2（“守密人”）的成员塞缪尔·罗斯。没有画面，只有音频。不知道是文件坏了，还是当初就是这么录的。</div><div class="loghead"><span>记录开始</span></div><div class="logbody"><p>莫里森指挥官：你知道自己在哪儿吗？</p>
+<p>塞缪尔·罗斯：我在甘齐尔，对吧？我们想溜进来的时候被你们抓了。</p>
+<p>莫里森指挥官：没错。你知道自己为什么在这儿吗？</p>
+<p>塞缪尔·罗斯：（平静地）我猜，你们要审我。</p>
+<p>（停顿。）</p>
+<p>莫里森指挥官：医生？</p>
+<p>罗兹医生：已确认。目标体内没有任何植入物，也没有精神制剂或认知危害。可以开始。</p>
+<p>莫里森指挥官：好。</p>
+<p>（停顿。）</p>
+<p>莫里森指挥官：我们问过的你的同事，没一个开口。一个都没有，一个字都没说。你现在为什么愿意说？</p>
+<p>塞缪尔·罗斯：我们见过。你记得吗？</p>
+<p>（停顿。）</p>
+<p>莫里森指挥官：抱歉？</p>
+<p>塞缪尔·罗斯：几年前在特内里费的那次联合行动。跟海鸥王子那次？记得吗？我当时戴着防毒面具，你大概认不出我，但我认出你了，还乐了一下。所以我才开口。</p>
+<p>莫里森指挥官：就因为这个？</p>
+<p>塞缪尔·罗斯：对。</p>
+<p>（停顿。）</p>
+<p>莫里森指挥官：我们抓到你的时候，你和你的人正跟难民一起想溜进城，然后你们就朝人群里乱开枪。男人、女人、孩子，全都无缘无故被打死。你不觉得这很疯吗？</p>
+<p>塞缪尔·罗斯：（笑）</p>
+<p>罗兹医生：（低声）……混蛋。</p>
+<p>莫里森指挥官：这很好笑？</p>
+<p>塞缪尔·罗斯：抱歉，我不是有意冒犯，只是……我只是觉得这有点虚伪。</p>
+<p>（停顿。）</p>
+<p>莫里森指挥官：什么？</p>
+<p>塞缪尔·罗斯：我是说，你审我，好像拿到情报就能帮上你们，可在我看来，你们根本没时间真正做点什么。不管你们把亚伯往她身上扔多少次，克罗教授的“欧罗巴”迟早会把这里撕开。可你们还装得好像能扭转局面。你不觉得这很疯吗？</p>
+<p>（停顿。）</p>
+<p>莫里森指挥官：你要是只想说废话，我们随时可以上强化审讯。我不想，但我会做。</p>
+<p>塞缪尔·罗斯：（笑）随你。等你意识到自己本不该感到疼痛，就再没什么好怕的了。</p>
+<p>莫里森指挥官：你这话什么意思？</p>
+<p>塞缪尔·罗斯：你……</p>
+<p>（停顿。）</p>
+<p>塞缪尔·罗斯：不，你不会想让我说出来的。</p>
+<p>莫里森指挥官：我很想。</p>
+<p>塞缪尔·罗斯：我不跟你说话。</p>
+<p>莫里森指挥官：这完全说不通。现在就说。</p>
+<p>塞缪尔·罗斯：……你确定？</p>
+<p>（停顿。）</p>
+<p>莫里森指挥官：疫苗还有效吧？</p>
+<p>罗兹医生：所有基金会的致死制剂都已排除，是的。</p>
+<p>莫里森指挥官：那就说出来，罗斯。别拖了，不然我们只能来硬的。</p>
+<p>塞缪尔·罗斯：行。[听不清]</p>
+<p>（停顿。）</p>
+<p>莫里森指挥官：我……我没听清。</p>
+<p>罗兹医生：你得大声点。这麦克风的增益有限。</p>
+<p>塞缪尔·罗斯：[信息已删节]</p>
+<p>（可以听到莫里森指挥官和罗兹医生在大声惨叫，还有湿漉漉的断裂声和呼啸的风声。惨叫声越来越尖，一直持续到录音结束。）</p>
+<p>塞缪尔·罗斯：看看你们把自己弄成什么样了。我说过你们不会喜欢的，对吧？所以你们才会听见自己的声音。可你们非要问。我本来挺喜欢你们俩的，所以想对你们客气点。我们对你们多好啊，你知道吗。我们在光里打仗，好让你们能在黑暗里死。</p>
+<p>（停顿。）</p>
+<p>塞缪尔·罗斯：……真恶心。</p></div><div class="logfoot"><span>记录结束</span></div></figure><p class="notes"><span class="ctx-label">结语</span>据说就在这之后，甘齐尔城里出了某种紧急状况，整座城从里到外都被毁了。文件没写细节，但全球超自然联盟大概完了。</p><div class="deleted"><span>[ 文件已删除 ]</span></div></article><article class="entry entry-journal" id="e0001-10"><header class="entry-head"><span class="etype">手记</span><span class="eid">0001-10</span></header><p>越来越难撑下去了。联盟还在抵抗的时候，总觉得事情还有转机；可现在连他们也在逃，很容易觉得这一切都没意义了。甘齐尔解决之后，基金会又把全部注意力转回了其他人身上。</p><p>我已经不吃不喝了。反正护具会处理这些，而且我吃进任何东西，都有可能被基金会散播的那些可怕病毒污染。到这会儿，各种状态的尸体我基本都见过。有些甚至还在走动。</p><p>每次我打开公文包“跳过”一段，前进得就少一点，感觉也更糟一点。不管之前帮着我的是什么，我好像已经对它麻木了。也不是只有这一件事让我麻木。</p><p>我到底为什么要去 579？我真的有理由吗？</p></article><article class="entry entry-file" id="e0001-4-2"><header class="entry-head"><span class="etype">汇编文件</span><span class="eid">0001-4</span></header><p>基金会仍在释放 SCP 屠杀我们。这是表格。</p><table class="anom"><caption>相关异常项目 / 基金会的行动</caption><tbody><tr><th scope="row">SCP-3078</th><td><p>据说破碎之神教会把部分地区的网络恢复了——可惜基金会很快就把这事搅黄了，几乎在所有能用的媒介上塞进成千上万份 3078。于是网又断了。</p></td></tr><tr><th scope="row">SCP-3179</th><td><p>在破碎之神教会开始重建之后，那东西从收容中逃了出来。它在教会内部引发了一场内战——争议在于它到底是不是麦喀恩——这大大拖累了他们伸把手的能力。另外，它还在尽可能多地造那些他妈的终结者玩意儿，真有意思。</p></td></tr><tr><th scope="row">SCP-3199</th><td><p>SCP-3199 的卵现在几乎往哪儿都空投。接下来会怎样，我想你也想象得到。</p> <p>之后再写吧。</p></td></tr></tbody></table></article><article class="entry entry-journal" id="e0001-11"><header class="entry-head"><span class="etype">手记</span><span class="eid">0001-11</span></header><p>一直在往 579 赶——也许比以前慢了点，可我没动力又能怪谁？最近见了不少怪事。我是说，比平常更怪。</p><p>首先是“眨眼怪”。最近周围出现得不少。我挺确定这些是基金会造出来的，虽然不知道怎么造的。我大部分事都不知道，所以这条也记上吧。</p><p>它们是雕像，士兵的雕像——穿着机动特遣队的制服——眼眶是空的。手臂雕成刀刃，像你在螳螂身上看到的那种。只要你看着它们，它们就动不了。可你一移开视线，它们就能动——而且极快。我见过一只，就因为一阵烟遮住视线短短一秒，它就把一整群人都切开了。</p><p>我对它们很警惕。我盯着它们，它们也会停——所以就算它们感知不到我在哪，也会推断出我就在那儿。说不定就开始见什么砍什么，那我就完了。得尽量完全避开它们。</p><p>我看到的第二样东西……嗯，要怪得多。</p><p>它在地平线上，像是一个人被拉长了——不，这么形容不太对。更像是它周围的空间被拉长了，它也跟着被拉长，像那种糟糕的修图效果。它的身体从地面一直伸到云里，下巴以直角歪着。它身体周围还有那些缝隙，黑色的空间缝隙，像翅膀一样。它就这么飘着往前。</p><p>那儿也有基金会的人，但他们在跟它打，用枪和火箭弹射它。基金会居然在跟一个异常打架，我竟然觉得这很离谱——这世道得烂成什么样了？也许他们跟我一样，趁着这一切刚开始时逃了出来。我想过跟他们说话，最后还是没敢。不能冒险。</p><p>我离开那儿了。我得去 579。我得做点什么。什么都行。</p></article><article class="entry entry-journal" id="e0001-12"><header class="entry-head"><span class="etype">手记</span><span class="eid">0001-12</span></header><p>今天看见一个孩子死了。我本可以救她。我没有。</p><p>我真是个烂人。</p></article><article class="entry entry-file" id="e0001-4-3"><header class="entry-head"><span class="etype">汇编文件</span><span class="eid">0001-4</span></header><table class="anom"><caption>相关异常项目 / 基金会的行动</caption><tbody><tr><th scope="row">SCP-4290</th><td><p>基金会用经 SCP-914 强化过的 SCP-008 样本，复活了 SCP-4290 的尸体，然后把它放了出去。蛇之手的巨兽术士们投入了战斗，但文件没说结果如何。听说“图书馆”已经脱离了这个宇宙，不过看样子这帮家伙留了下来。蠢货。</p></td></tr><tr><th scope="row">SCP-4666</th><td><p>基金会用时间异常让全世界在技术上都是圣诞节——哦，去他的吧。</p> <p>反正也不会有人读到这个。</p></td></tr></tbody></table></article><article class="entry entry-recorded" id="e0001-3-4"><header class="entry-head"><span class="etype">录音记录</span><span class="eid">0001-3</span></header><figure class="log"><div class="logctx"><span class="ctx-label">背景</span>无输入</div><div class="loghead"><span>记录开始</span></div><div class="logbody"><p>（画面是从前门看一家废弃珠宝店的内部。透过破碎的橱窗能看到夜空。店里中央一堆临时生起的火旁，坐着一个看起来像中年男人的家伙。在提取出的视觉信号里，他的头好像被换成了一只鲎。）</p>
+<p>（感知过滤器关闭。那人警觉地往后一跳，抄起一根生锈的铁管当武器。）</p>
+<p>男人：你是谁？！</p>
+<p>皮特罗：我……我认出你了。我——我是说，我见过你的照片。</p>
+<p>（停顿。男人呻吟了一声，把铁管扔了。）</p>
+<p>男人：唉，妈的。他们派你来杀我？我劝你别。</p>
+<p>皮特罗：不是，我……我也……我也是逃出来的。你也是逃出来的吗？</p>
+<p>（男人往前倾，打量皮特罗的脸。）</p>
+<p>男人：老天。你看着跟屎一样，兄弟。你上次睡觉是什么时候？</p>
+<p>皮特罗：这身装具……呃，穿着它不用睡觉。</p>
+<p>男人：你是得睡的。你这张脸，简直……真的惨不忍睹，兄弟。看着都难受。</p>
+<p>（停顿。）</p>
+<p>皮特罗：我能进来吗？</p>
+<p>（男人退后一步，一只手夸张地朝店里一摆。）</p>
+<p>男人：当然。请进我的办公室。不过你得坐地上。</p>
+<p>（皮特罗踉跄着进去，坐到地上。能听到踩碎玻璃的声音。）</p>
+<p>（停顿。）</p>
+<p>男人：我开玩笑的，你知道吧。你本来可以拿把椅子。</p>
+<p>皮特罗：没事。这装具够结实。</p>
+<p>男人：（耸肩）随你。</p>
+<p>（他在对面坐下。）</p>
+<p>男人：你这套装备挺讲究啊。都要让我眼红了。</p>
+<p>皮特罗：（笑，咳嗽）得了吧，老兄。我读过你的档案。你用过更好的。</p>
+<p>男人：试试又不亏。你很久没笑过了，是吧？</p>
+<p>皮特罗：没什么好笑的。</p>
+<p>男人：连“烦人精”上了所有电视那回都不好笑？</p>
+<p>（停顿。）</p>
+<p>皮特罗：（轻笑）好吧，那确实有点好笑。</p>
+<p>（停顿。）</p>
+<p>男人：所以你也逃出来了。我是说，我猜你是基金会的人，不是被我惹毛的哪个路人。</p>
+<p>皮特罗：这俩有区别吗？</p>
+<p>男人：（笑）你这就上道了！</p>
+<p>皮特罗：对，我是基金会的。以前是，我是说。这一切开始的时候我运气好，钻进装具逃了出来。你呢？</p>
+<p>（停顿。）</p>
+<p>男人：我嘛，我以前是高级职员——计划本来该最先告诉我们，可我他妈的怎么也想不起来是什么了。大概是因为第二份文件。</p>
+<p>皮特罗：第二份文件？你看到了？（站起）那是什么？！</p>
+<p>男人：哇，别急，小子。咱们有的是时间。就是一堆图像——蛋、树、宗教之类的东西。单看对我来说没什么意义，但我猜里面编了点什么。它没像该有的那样起作用——大概是因为我，呃，特殊情况。</p>
+<p>皮特罗：呃，特殊情况？</p>
+<p>男人：相信我，你不会想知道的。</p>
+<p>（停顿。）</p>
+<p>皮特罗：（坐下）所以那是种模因制剂……</p>
+<p>男人：（皱眉）这我可说不准。我自己也吃过不少狗屎。模因制剂是什么感觉我知道。那个不像——更像是有什么东西把我从某种东西里放了出来，而不是往我身上强塞什么。</p>
+<p>皮特罗：我……我明白了。所以，其实你也不知道到底怎么回事？</p>
+<p>（停顿。）</p>
+<p>男人：不知道。</p>
+<p>皮特罗：操……操。</p>
+<p>（停顿。男人从口袋里掏出一小瓶啤酒，灌了一口。）</p>
+<p>男人：（叹气）所以，你是有地方要去，还是就到处晃悠、自怜自艾？</p>
+<p>皮特罗：我要去 579。</p>
+<p>男人：（笑）你要真想寻死，办法多得是，还更省事。</p>
+<p>皮特罗：你知道那是什么？</p>
+<p>男人：一点头绪都没有——这才让人担心，因为我好歹也算个人物。</p>
+<p>（停顿。）</p>
+<p>皮特罗：无所谓。我必须去。</p>
+<p>男人：为什么？</p>
+<p>皮特罗：就是想。你要去哪儿？</p>
+<p>男人：1437。看看能不能往另一个宇宙里撒泡尿。然后……嗯，然后就走一步看一步吧。</p>
+<p>（停顿。）</p>
+<p>皮特罗：哦。我……听起来还算个计划吧。祝你好运。</p>
+<p>男人：（起身）我也想祝你好运，可咱俩都知道你运气不怎么样。天快亮了——我走了。</p>
+<p>皮特罗：好。</p>
+<p>（男人起身走到前门，在店门口停了一会儿。）</p>
+<p>男人：至少，希望你能找到你要找的东西。</p>
+<p>（他走了。）</p>
+<p>皮特罗：我也是。</p></div><div class="logfoot"><span>记录结束</span></div></figure><div class="deleted"><span>[ 文件已删除 ]</span></div></article><article class="entry entry-journal" id="e0001-13"><header class="entry-head"><span class="etype">手记</span><span class="eid">0001-13</span></header><p>嗨，日记。好久不见。</p><p>现在，我正在看着 62C 号站点，SCP-579 应该就在那儿。就我目力所及，没有守卫，所有安保都停了。这地方看起来已经被弃置一段时间了。我一直以为这里优先级极高，但现在看来，基金会不这么认为了。</p><p>我手里握着公文包。呼吸有点困难。我觉得一切很快就要结束了，不管以哪种方式。</p><p>我进去了。</p></article><article class="entry entry-journal" id="e0001-14"><header class="entry-head"><span class="etype">手记</span><span class="eid">0001-14</span></header><p>又是我，日记。我知道上一条收得太戏剧化了，而且才过了大概三十秒，但我有个重要进展。</p><p>我一靠近 62C 号站点，就感觉有人拿枪顶着我后脑勺。像我站在屋顶边缘，有人的手按在我背上，随时要把我推下去。那种战斗或逃跑的破感觉，被拉到了最大。</p><p>我不知道 SCP-579 是什么。但我知道，它正看着我。</p></article><article class="entry entry-recorded" id="e0001-4-4"><header class="entry-head"><span class="etype">录音记录</span><span class="eid">0001-4</span></header><figure class="log"><div class="logctx"><span class="ctx-label">背景</span>操 操 操</div><div class="loghead"><span>记录开始</span></div><div class="logbody"><p>（画面是 62C 号站点内的一条走廊。墙上可见严重破坏，像是被人用大刀砍出来的。头顶的灯闪个不停。）</p>
+<p>皮特罗：操。操。</p>
+<p>（灯又闪了一下。再亮起来时，灯下出现了一尊士兵雕像，手臂是刀刃。它的眼眶空空如也，脸上凝固着龇牙咧嘴的表情。）</p></div><div class="logfoot"><span>记录结束</span></div></figure><p class="notes"><span class="ctx-label">结语</span>错了。它们来了。</p></article><article class="entry entry-journal" id="e0001-15"><header class="entry-head"><span class="etype">手记</span><span class="eid">0001-15</span></header><p>对了。就算它们注意不到我，它们也推断出我在这儿了。见什么砍什么。</p><p>在我一条腿上剜了一下。疼得要命，但得继续走。它们没追我，但也在往同一个地方去。我得先到。得一直盯着它们。</p></article><article class="entry entry-journal" id="e0001-16"><header class="entry-head"><span class="etype">手记</span><span class="eid">0001-16</span></header><p>到了到了（到了（到了））我到了，到了！到了我到了。！！</p></article><article class="entry entry-journal" id="e0001-17"><header class="entry-head"><span class="etype">手记</span><span class="eid">0001-17</span></header><p>这不公平。</p><p>但我到了。这不公平。它们被卡在门外——我能听见它们砍门，但门是加固的，能撑一会儿。至少几分钟。</p><p>我在一间观察室里，到处是用来监控 SCP-579 的仪器。真正的收容间就在我下面。我使劲眯眼，勉强能看见。有个洞。地板上有个洞，直通下面。</p><p>我知道 579 在哪儿。就算仪器不在，我也能感觉到。你靠近它不可能没感觉，大概吧。有一瞬间，我想干脆把公文包丢进洞里就完事，可那样也太容易了，对吧？走了半个世界，我大概还没资格让事情变得容易。</p><p>从这个洞的角度，加上 579 的位置看，公文包根本碰不到它。唯一能让它接触到的办法，就是我跳进洞里，在下落时把包扔出去。可那个高度……扔公文包，会是我这辈子做的最后一件事。</p><p>果然。真他妈的果然。</p><p>我花了一辈子才想明白：我不是当侦探的那种人。我只是那个被杀的受害者。我为别人的故事而死。而全人类要跟我一起走。我知道是谁干的、怎么干的……可那些太明显了。谁都知道，那些是别人塞给我的。我不知道为什么。到头来，我连一件事都没弄明白。</p><p>为什么会这样？基金会为什么要杀光所有人？为什么会这样？他们为什么要发出那些文件？为什么会这样？甘齐尔为什么会陷落？为什么会这样？我为什么要带着这个公文包走遍世界？为什么会这样？！</p><p>我为什么在这儿？我为什么要做这件事？我为什么……我为什么会死？有什么理由吗？</p><p>如果真有人读到这里，求你，求你，把它弄明白。给我解释。谁……谁都行。我不懂。我不懂……</p><p>它们快进来了。先迈一只脚。</p><p>SCP-579</p></article><article class="entry entry-journal" id="e0001-18"><header class="entry-head"><span class="etype">手记</span><span class="eid">0001-18</span></header><p>哦……原来是这样。</p><div class="lifesign">生命体征消失</div><p>你说的是“被入侵”，对吧？这可能是最后一次这么说了。</p><p>对。</p><p>别这么说。你一定比我更难受。大家知道什么自己不喜欢的事之后，都爱这么说。</p><p>老天爷。</p><p>这不是几个小时能扯清楚的事，老兄。你能安静一会儿吗？我当然不能。不行，还不行。那种被入侵的感觉。</p><p>为什么不行？</p><p>别那么说！</p><p>连提都别提起。</p><p>我们本来就该别去碰它。</p><p>我一直在想，干脆一了百了算了。不是带着我们找到的东西。他们要花多久？可又不是那么回事。我这个人的全部。你知道他们会怎么说。</p><p>就是我。</p><p>结束了。</p><p>需要时间。</p><p>你有洁癖，对吧？</p><p>你收到回复了吗？我们本不该看。你也看了。我估计以后没人会再聊别的了。</p><p>我恶心。</p></article>
+<section class="footnotes">
+<h2>脚注</h2>
+<ol><li id="fn1"><span class="fnum">1</span><div>死因判定为钝器伤，据信是长时间坠落后撞地所致。</div></li><li id="fn2"><span class="fnum">2</span><div>一系列设施之一，用于在现实变动或其他时间结构事件后保存信息。</div></li><li id="fn3"><span class="fnum">3</span><div>一座矗立在大西洋上的要塞城市，用来在世界末日情景下容纳人类的幸存者。</div></li><li id="fn4"><span class="fnum">4</span><div>俗称 MI666。</div></li></ol>
+</section>
+<div class="colophon">
+<span>SCP-5000 / 档案 5000-1</span>
+<span>回收记录 · 中文重排版</span>
+</div>
+</main>
+</div>
+</div>
+
+</div>
+</main>
+  
+
+</body>
+</html>

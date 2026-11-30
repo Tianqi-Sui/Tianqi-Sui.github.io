@@ -1,13 +1,23 @@
 [
   {
+    "path": "/scp.html",
+    "title": "SCP 档案馆",
+    "kw": "SCP 档案馆 SCP-001 SCP-5000 档案 提案 5k 小说"
+  },
+  {
+    "path": "/scp-5000.html",
+    "title": "SCP-5000 档案 5000-1",
+    "kw": "SCP-5000 5000 为什么 档案 异常 基金会 时间线 5k"
+  },
+  {
     "path": "/",
     "title": "主页",
     "kw": "主页 首页 个人主页 站主 UP B站 首页"
   },
   {
     "path": "/novels.html",
-    "title": "AI小说",
-    "kw": "AI小说 小说 书架 阅读 长篇"
+    "title": "世界尽头的游客（SCP-5000 改编）",
+    "kw": "世界尽头的游客 SCP-5000 5K 改编 小说 43章"
   },
   {
     "path": "/cassie.html",
