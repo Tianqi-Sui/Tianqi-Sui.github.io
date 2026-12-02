@@ -1,117 +1,127 @@
 [
   {
-    "path": "/scp.html",
-    "title": "SCP 档案馆",
-    "kw": "SCP 档案馆 SCP-001 SCP-5000 档案 提案 5k 小说"
-  },
-  {
-    "path": "/RadKing.html",
-    "title": "深红之王 · 档案总览",
-    "kw": "深红之王 scarlet king 红王 SCP-2317 231 提案 中分 故事 文献 档案"
-  },
-  {
-    "path": "/goc.html",
-    "title": "GOC 奇术终端 · 考试与 O4",
-    "kw": "GOC 奇术终端 考试 O4 小游戏 训练 考核 排行榜"
-  },
-  {
-    "path": "/scp-5000.html",
-    "title": "SCP-5000 档案 5000-1",
-    "kw": "SCP-5000 5000 为什么 档案 异常 基金会 时间线 5k"
-  },
-  {
     "path": "/",
     "title": "主页",
-    "kw": "主页 首页 个人主页 站主 UP B站 首页"
+    "kw": "主页 home 首页 thome 个人站 b站 功能入口 精选"
   },
   {
-    "path": "/novels.html",
-    "title": "世界尽头的游客（SCP-5000 改编）",
-    "kw": "世界尽头的游客 SCP-5000 5K 改编 小说 43章"
-  },
-  {
-    "path": "/cassie.html",
-    "title": "C.A.S.S.I.E 语音生成器",
-    "kw": "CASSIE C.A.S.S.I.E 语音 拼接 SCP SL 生成器 下载"
+    "path": "/scp.html",
+    "title": "SCP 档案馆",
+    "kw": "SCP 档案馆 scp 档案 001 5000 5000-1 深红之王 goc 奇术 提案 中分 分部 文档"
   },
   {
     "path": "/scp-001.html",
     "title": "SCP-001 全部提案",
-    "kw": "SCP-001 001 提案 中英双语 守门者 破晓之时 深红之王 资料卷"
+    "kw": "SCP-001 001 提案 64 篇 中英 双语 守门者 破晓之时 深红之王 资料卷 目录"
+  },
+  {
+    "path": "/scp-5000.html",
+    "title": "SCP-5000 档案 5000-1",
+    "kw": "SCP-5000 5000 为什么 档案 异常 基金会 时间线 回收日志 中文"
+  },
+  {
+    "path": "/RadKing.html",
+    "title": "深红之王 · 档案总览",
+    "kw": "深红之王 红王 scarlet king SCP-231 SCP-2317 231 2317 提案 中分 故事 文献 档案 168 169 遮蔽"
+  },
+  {
+    "path": "/novels.html",
+    "title": "世界尽头的游客（SCP-5000 改编）",
+    "kw": "世界尽头的游客 小说 SCP-5000 改编 连载 章节"
   },
   {
     "path": "/novel-1.html",
-    "title": "世界尽头的游客",
-    "kw": "世界尽头的游客 小说 AI小说 阅读"
+    "title": "世界尽头的游客 · 在线阅读",
+    "kw": "世界尽头的游客 在线阅读 43章 小说 键盘翻页 目录"
   },
   {
-    "path": "/download",
-    "title": "下载中心",
-    "kw": "下载 下载中心 文件 资源 美化包 其他"
+    "path": "/cassie.html",
+    "title": "C.A.S.S.I.E 语音拼接器",
+    "kw": "C.A.S.S.I.E CASSIE 语音 拼接 生成器 声库 SCP Secret Laboratory 桌面 工具 导出"
+  },
+  {
+    "path": "/goc.html",
+    "title": "GOC 奇术终端 · 考试与 O4",
+    "kw": "GOC 奇术终端 全球超自然联盟 考试 O4 小游戏 训练 考核 排行榜 能量校准 符文"
+  },
+  {
+    "path": "/rice.html",
+    "title": "Rice 服教程",
+    "kw": "Rice 服务器 教程 小饭堂 新手 引导 指挥 架构 玩家 文档 FAQ"
+  },
+  {
+    "path": "/map.html",
+    "title": "Rice 地图",
+    "kw": "Rice 地图 服务器 地点 导航 地图"
   },
   {
     "path": "/games.html",
     "title": "小游戏中心",
-    "kw": "小游戏 游戏 游戏中心 小游戏中心"
+    "kw": "小游戏 中心 游戏 合集 休闲 挑战"
   },
   {
     "path": "/dino.html",
     "title": "谷歌恐龙闯关",
-    "kw": "恐龙 谷歌恐龙 恐龙闯关 跑酷 跳跃 谷歌"
+    "kw": "谷歌 恐龙 闯关 跳跃 障碍 chrome dinosaur"
   },
   {
     "path": "/gomoku.html",
     "title": "五子棋",
-    "kw": "五子棋 棋 对弈 围棋 黑白棋 棋类"
+    "kw": "五子棋 人机 对战 AI 棋"
   },
   {
     "path": "/tetris.html",
     "title": "俄罗斯方块",
-    "kw": "俄罗斯方块 方块 tetris 消除 堆叠"
+    "kw": "俄罗斯方块 消行 得分 Hold 暂存 幽灵 投影"
   },
   {
     "path": "/spire.html",
-    "title": "深渊回廊",
-    "kw": "深渊回廊 spire 地牢 迷宫 冒险 探索"
+    "title": "爬塔 Roguelike",
+    "kw": "爬塔 Roguelike 卡牌 构筑 随机 地图 遗物 流派"
+  },
+  {
+    "path": "/abyss.html",
+    "title": "暗渊回廊",
+    "kw": "暗渊回廊 动作 游戏 无尽 挑战 俯视角"
   },
   {
     "path": "/function.html",
     "title": "函数可视化",
-    "kw": "函数 可视化 数学 图表 图像 曲线"
+    "kw": "函数 可视化 表达式 曲线 数学 绘图"
   },
   {
     "path": "/experiment.html",
     "title": "实验性功能",
-    "kw": "实验 实验性 雪花 回到顶部 实验功能 彩蛋"
-  },
-  {
-    "path": "/download/美化包/",
-    "title": "美化包",
-    "kw": "美化包 皮肤 主题 换肤 壁纸 美化"
-  },
-  {
-    "path": "/download/其他/",
-    "title": "其他",
-    "kw": "其他 杂项 工具 备用 下载 更多"
-  },
-  {
-    "path": "/rice.html",
-    "title": "Rice++ 新手引导",
-    "kw": "Rice++ rice 小饭堂 服务器 新手引导 指挥架构 玩家文档 哈基狼"
+    "kw": "实验性 功能 雪花 回到顶部 设置 效果 实验室"
   },
   {
     "path": "/gift.html",
     "title": "哈基狼的馈赠",
-    "kw": "哈基狼 馈赠 启动参数 heapsize maxmem novid nopreload 步骤 Rice++"
+    "kw": "哈基狼 馈赠 礼品 兑换 福利"
   },
   {
-    "title": "Rice 地图 · Rice++",
-    "path": "/map.html",
-    "kw": "Rice 地图 大图 缩放 拖动"
-  },
-  {
-    "kw": "Dr Sbaitso 声霸卡 语音合成 SAY WAV 1991 ELIZA",
     "path": "/sbaitso.html",
-    "title": "Dr. Sbaitso 语音终端"
+    "title": "Dr. Sbaitso 语音终端",
+    "kw": "Dr Sbaitso 声霸卡 语音 合成 SAY WAV 1991 ELIZA 医生 朗读 TTS"
+  },
+  {
+    "path": "/download",
+    "title": "下载中心",
+    "kw": "下载 中心 资源 文件 美化包 整合包"
+  },
+  {
+    "path": "/download/美化包/",
+    "title": "美化包",
+    "kw": "美化包 下载 资源 整合 界面"
+  },
+  {
+    "path": "/download/其他/",
+    "title": "其他资源",
+    "kw": "其他 资源 下载 文件 工具"
+  },
+  {
+    "path": "/rxsend/index.html",
+    "title": "GOC 奇术终端 · 网页版",
+    "kw": "GOC 奇术终端 网页版 考试 O4 小游戏"
   }
 ]
