@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DR. SBAITSO · 语音合成终端 · Thome</title>
+<meta name="description" content="在浏览器里运行 1991 年 Creative Labs 的 Dr. Sbaitso 语音合成引擎，保留原版音调，支持 SAY 指令与 WAV 下载。">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;color:#e8e8f2;
+    font-family:"Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;
+    background-color:#070910;
+    background-image:url("/pictures/neon-grid-descent-2160.png");
+    background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed;
+  }
+  body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(4,6,12,.82),rgba(4,6,12,.92));pointer-events:none;z-index:0;}
+  /* nav-v2 */
+  .nav{position:sticky;top:0;z-index:70;display:flex;align-items:center;gap:4px;height:auto;min-height:56px;margin:0;padding:8px 16px;
+    background:rgba(11,12,17,.74);border-bottom:1px solid rgba(255,255,255,.16);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+    box-shadow:0 10px 28px rgba(0,0,0,.28);overflow-x:auto;scrollbar-width:none;}
+  .nav::-webkit-scrollbar{display:none;}
+  .nav a{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:14px;line-height:1;padding:9px 13px;border-radius:999px;
+    color:rgba(255,255,255,.86);text-decoration:none;white-space:nowrap;transition:background .18s ease,color .18s ease;}
+  .nav a:hover{background:rgba(255,255,255,.15);color:#fff;}
+  .nav a.home{font-size:17px;font-weight:700;color:#ffd9ea;letter-spacing:.04em;}
+  @media(max-width:720px){.nav{gap:2px;padding:7px 10px;min-height:50px}.nav a{font-size:13px;padding:8px 10px}.nav a.home{font-size:15px}}
+
+  .sb-wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:20px clamp(10px,2.5vw,26px) 46px;}
+  .sb-hero{padding:26px 26px 22px;border-radius:20px;margin-bottom:18px;
+    background:linear-gradient(150deg,rgba(16,19,32,.88),rgba(8,10,18,.8));
+    border:1px solid rgba(255,255,255,.12);box-shadow:0 22px 50px rgba(0,0,0,.38);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);}
+  .sb-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.24em;color:#8fb4ff;text-transform:uppercase;}
+  .sb-kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:#5f8dff;box-shadow:0 0 10px #5f8dff;}
+  .sb-hero h1{margin:12px 0 0;font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:.04em;font-family:"Consolas","Courier New",monospace;}
+  .sb-hero h1 em{font-style:normal;color:#8fb4ff;text-shadow:0 0 22px rgba(95,141,255,.45);}
+  .sb-hero p{margin:12px 0 0;max-width:760px;color:#a7a9b8;font-size:13.5px;line-height:1.9;}
+  .sb-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .sb-meta span{padding:4px 10px;border-radius:999px;font-size:11.5px;color:#b9c8ff;background:rgba(95,141,255,.12);border:1px solid rgba(95,141,255,.28);}
+
+  .sb-machine{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start;}
+  .sb-console{padding:14px;border-radius:22px;
+    background:linear-gradient(160deg,rgba(30,33,44,.86),rgba(10,12,18,.9));
+    border:1px solid rgba(255,255,255,.14);box-shadow:0 26px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.16);}
+  .sb-bezel{padding:12px;border-radius:14px;background:linear-gradient(160deg,#1b1e27,#0b0d13);border:1px solid rgba(0,0,0,.6);box-shadow:inset 0 2px 10px rgba(0,0,0,.7);}
+  .sb-screen{position:relative;display:flex;flex-direction:column;min-height:540px;max-height:70vh;padding:16px 18px 14px;border-radius:8px;overflow:hidden;
+    background:radial-gradient(120% 100% at 50% 0%,#0a1690 0%,#050c66 55%,#03063d 100%);
+    border:1px solid #2c3fa8;box-shadow:inset 0 0 50px rgba(0,0,0,.75),0 0 0 2px rgba(70,100,255,.18);
+    font-family:"Consolas","Courier New","Lucida Console",monospace;color:#e8ecff;}
+  .sb-screen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+    background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),
+    radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.38) 100%);}
+  .sb-crt-head{position:relative;z-index:2;display:flex;justify-content:space-between;gap:10px;padding-bottom:9px;margin-bottom:10px;
+    border-bottom:1px solid rgba(160,185,255,.28);font-size:10.5px;letter-spacing:.16em;color:#9fb6ff;text-transform:uppercase;}
+  .sb-crt-head b{font-weight:600;color:#dfe8ff;}
+  #sbStatus{color:#8dffc9;}
+  #sbStatus[data-tone="busy"]{color:#ffe082;}
+  #sbStatus[data-tone="err"]{color:#ff9aae;}
+  .sb-log{position:relative;z-index:2;flex:1;overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:#3d58c8 transparent;}
+  .sb-log::-webkit-scrollbar{width:6px}
+  .sb-log::-webkit-scrollbar-thumb{background:#3d58c8;border-radius:6px}
+  .ln{display:flex;align-items:flex-start;gap:9px;margin:0 0 10px;font-size:14.5px;line-height:1.68;letter-spacing:.01em;text-shadow:0 0 8px rgba(140,170,255,.28);}
+  .ln .tag{flex:none;min-width:42px;font-size:10.5px;letter-spacing:.1em;padding-top:4px;color:#8fb4ff;}
+  .ln .txt{flex:1;white-space:pre-wrap;word-break:break-word;}
+  .ln.user .tag{color:#ffe58a}.ln.user .txt{color:#ffe58a}
+  .ln.doctor .txt{color:#f1f4ff}
+  .ln.sys .txt{color:#9fb6ff}.ln.sys .tag{color:#6f8fe8}
+  .ln.say .tag{color:#8dffc9}.ln.say .txt{color:#b8ffe5}
+  .wav-btn{flex:none;margin-left:4px;padding:2px 7px;border-radius:6px;border:1px solid rgba(160,185,255,.35);background:rgba(95,141,255,.12);
+    color:#bcd0ff;font-family:inherit;font-size:10.5px;line-height:1.6;cursor:pointer;opacity:.62;transition:.15s;}
+  .wav-btn:hover{opacity:1;background:rgba(95,141,255,.28)}
+  .sb-inputrow{position:relative;z-index:2;display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(160,185,255,.24);}
+  .sb-prompt{color:#8dffc9;font-size:14px;text-shadow:0 0 8px rgba(141,255,201,.4)}
+  #sbInput{flex:1;min-width:0;background:transparent;border:0;outline:none;color:#f1f4ff;font-family:inherit;font-size:15px;line-height:1.5;padding:5px 0;caret-color:#8dffc9;}
+  #sbInput::placeholder{color:#7f92cf;opacity:.8}
+  #sbSend{flex:none;padding:5px 12px;border-radius:6px;border:1px solid rgba(141,255,201,.45);background:rgba(141,255,201,.12);color:#b8ffe5;font-family:inherit;font-size:11.5px;letter-spacing:.08em;cursor:pointer;}
+  #sbSend:hover{background:rgba(141,255,201,.24)}
+  .sb-under{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 6px 0;font-size:10px;letter-spacing:.14em;color:#6f7687;text-transform:uppercase;}
+  .sb-led{width:8px;height:8px;border-radius:50%;background:#3a3f4d;box-shadow:inset 0 0 3px #000;transition:.2s;}
+  .sb-led.on{background:#5cffa8;box-shadow:0 0 10px #5cffa8}
+
+  .sb-side{display:flex;flex-direction:column;gap:12px;}
+  .sb-panel{padding:16px;border-radius:16px;background:rgba(13,16,26,.82);border:1px solid rgba(255,255,255,.11);box-shadow:0 14px 34px rgba(0,0,0,.3);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+  .sb-panel h2{margin:0 0 12px;font-size:11px;letter-spacing:.22em;color:#8fb4ff;text-transform:uppercase;font-weight:600;}
+  .sb-panel label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:#a9aebe;margin-bottom:12px;}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:150px;height:4px;border-radius:999px;background:linear-gradient(90deg,#5f8dff,#2a3b88);outline:none;}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#dfe8ff;box-shadow:0 0 8px rgba(95,141,255,.8);cursor:pointer;}
+  .sb-row{display:flex;gap:8px;margin-bottom:8px;}
+  .sb-btn{flex:1;padding:9px 8px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#dfe3f0;
+    font-family:inherit;font-size:12px;line-height:1.2;cursor:pointer;transition:.18s;}
+  .sb-btn:hover{background:rgba(95,141,255,.2);border-color:rgba(95,141,255,.5)}
+  .sb-btn.primary{background:rgba(95,141,255,.22);border-color:rgba(95,141,255,.55);color:#dfe8ff}
+  .sb-status{margin:10px 0 0;font-size:11.5px;color:#8b91a3;}
+  .sb-phoneme{margin:8px 0 0;font-family:"Consolas","Courier New",monospace;font-size:11px;line-height:1.7;color:#7f9ae8;word-break:break-all;min-height:18px;}
+  .sb-help ul{margin:0;padding-left:16px;color:#a9aebe;font-size:12px;line-height:2;}
+  .sb-help code{font-family:"Consolas","Courier New",monospace;color:#bcd0ff;background:rgba(95,141,255,.12);padding:1px 5px;border-radius:4px;font-size:11px;}
+  .sb-help p{margin:10px 0 0;font-size:11.5px;line-height:1.85;color:#7f8698;}
+  .sb-note{font-size:11.5px;line-height:1.85;color:#8b91a3;}
+  .sb-note a{color:#9db8ff;}
+  .sb-foot{max-width:1180px;margin:22px auto 0;padding:0 4px;color:#6c7284;font-size:11.5px;line-height:1.9;text-align:center;}
+  .sb-foot a{color:#8fa9e8}
+  @media(max-width:980px){
+    .sb-machine{grid-template-columns:1fr;}
+    .sb-side{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  }
+  @media(max-width:640px){
+    .sb-wrap{padding-left:10px;padding-right:10px}
+    .sb-hero{padding:18px 16px 16px;border-radius:16px}
+    .sb-hero h1{font-size:30px}
+    .sb-console{padding:9px;border-radius:16px}
+    .sb-bezel{padding:7px;border-radius:12px}
+    .sb-screen{min-height:430px;max-height:none;padding:13px 12px 12px}
+    .ln{font-size:13px;gap:7px}.ln .tag{min-width:34px;font-size:9.5px}
+    #sbInput{font-size:16px}
+    .sb-side{grid-template-columns:1fr}
+    .sb-panel{padding:14px}
+  }
+</style>
+<style>/* music-player-off */
+.music-widget{display:none!important;visibility:hidden!important;pointer-events:none!important;}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="home" href="/">主页</a>
+  <a href="/scp.html">SCP</a>
+  <a href="/download">下载中心</a>
+  <a href="/rice.html">Rice服教程</a>
+  <a href="/games.html">小游戏中心</a>
+  <a href="/experiment.html">实验性功能</a>
+</nav>
+
+<main class="sb-wrap">
+  <header class="sb-hero">
+    <span class="sb-kicker">Creative Labs · Sound Blaster · 1991</span>
+    <h1>DR. <em>SBAITSO</em></h1>
+    <p>声霸卡时代的“AI 心理医生”。这里跑的是原版 DOS 语音引擎经 Theseus 转译的 WebAssembly 版本：8474 Hz、8-bit PCM，音调与机械感都按原始采样输出。输入英文对话，或用 <b>SAY</b> 让它朗读任意文字，随时把语音下载成 WAV。</p>
+    <div class="sb-meta"><span>原版引擎</span><span>8474 Hz / 8-bit</span><span>SAY 指令</span><span>WAV 导出</span><span>纯本地运行</span></div>
+  </header>
+
+  <section class="sb-machine">
+    <div class="sb-console">
+      <div class="sb-bezel">
+        <div class="sb-screen" id="screen">
+          <div class="sb-crt-head"><span><b>DR. SBAITSO</b></span><span>SOUND BLASTER TTS</span><span id="sbStatus" data-tone="busy">LOADING</span></div>
+          <div class="sb-log" id="sbLog" aria-live="polite"></div>
+          <form class="sb-inputrow" id="sbForm" autocomplete="off">
+            <span class="sb-prompt" id="sbPrompt">&gt;</span>
+            <input id="sbInput" type="text" maxlength="240" placeholder="请输入你的名字…" aria-label="输入框" spellcheck="false">
+            <button id="sbSend" type="submit">ENTER</button>
+          </form>
+        </div>
+      </div>
+      <div class="sb-under"><span>Creative Labs, Inc.</span><span>Model CT-1991</span><span class="sb-led" id="sbLed"></span></div>
+    </div>
+
+    <aside class="sb-side">
+      <div class="sb-panel">
+        <h2>控制台</h2>
+        <label>音量 <input type="range" id="sbVol" min="0" max="100" value="85" aria-label="音量"></label>
+        <div class="sb-row"><button class="sb-btn" id="sbStop" type="button">停止发声</button><button class="sb-btn" id="sbReplay" type="button">重播最后</button></div>
+        <div class="sb-row"><button class="sb-btn primary" id="sbDlLast" type="button">下载最后 WAV</button><button class="sb-btn" id="sbDlAll" type="button">导出全部语音</button></div>
+        <p class="sb-status" id="sbTtsStatus">引擎载入中…</p>
+        <div class="sb-phoneme" id="sbPhoneme">音素：—</div>
+      </div>
+
+      <div class="sb-panel sb-help">
+        <h2>命令</h2>
+        <ul>
+          <li><code>SAY 文本</code> 直接朗读，不触发回复</li>
+          <li><code>HELP</code> 查看命令</li>
+          <li><code>CLEAR</code> 清屏</li>
+          <li><code>STOP</code> 停止发声</li>
+        </ul>
+        <p>原版引擎只识别英文，请用英文与医生对话。逐条语音可在屏幕右侧点 <b>WAV</b> 下载。</p>
+      </div>
+
+      <div class="sb-panel sb-note">
+        语音引擎由 <a href="https://evmar.github.io/theseus/sbtalker/" target="_blank" rel="noopener">Theseus · SBTalker</a> 从 Dr. Sbaitso 原程序转译而来（Apache-2.0）。Dr. Sbaitso 版权归 Creative Labs 所有，本页仅作怀旧演示。对话由本地 ELIZA 规则生成，不构成医疗建议。
+      </div>
+    </aside>
+  </section>
+
+  <footer class="sb-foot">© Thome · 语音采样 8474 Hz / 8-bit unsigned PCM · 所有音频在你的浏览器里本地合成，不上传任何内容。</footer>
+</main>
+
+<script type="module">
+import { createSbtalker } from './sbaitso/sbaitso.js';
+
+const RATE = 8474;
+const $ = (id) => document.getElementById(id);
+const logEl = $('sbLog'), form = $('sbForm'), input = $('sbInput'), promptEl = $('sbPrompt');
+const statusEl = $('sbStatus'), ttsStatus = $('sbTtsStatus'), led = $('sbLed'), phonemeEl = $('sbPhoneme');
+
+let engine = null;
+let audioCtx = null, gainNode = null;
+let gen = 0, speakChain = Promise.resolve();
+let currentSrc = null;
+let bootDone = false, userName = '';
+let lastItem = null;
+const allItems = [];
+const fallbacks = [
+  'PLEASE GO ON.', 'I SEE. TELL ME MORE.', 'WHY DO YOU SAY THAT?',
+  'THAT IS INTERESTING. PLEASE CONTINUE.', 'WHAT DOES THAT SUGGEST TO YOU?',
+  'LET US EXPLORE THAT FURTHER.', 'DO YOU OFTEN THINK ABOUT THAT?', 'CAN YOU ELABORATE?'
+];
+
+const engineReady = (async () => {
+  try {
+    engine = await createSbtalker();
+    setStatus('READY', 'ok');
+    ttsStatus.textContent = '引擎就绪 · 8474 Hz';
+  } catch (err) {
+    console.error(err);
+    setStatus('ERROR', 'err');
+    ttsStatus.textContent = '引擎载入失败';
+    addSys('语音引擎载入失败，请刷新页面重试。');
+  }
+})();
+
+function setStatus(text, tone = 'ok') {
+  statusEl.textContent = text;
+  statusEl.dataset.tone = tone;
+  led.classList.toggle('on', tone === 'ok' || tone === 'busy');
+  ttsStatus.textContent = tone === 'busy' ? '语音合成中…' : (tone === 'err' ? '引擎错误' : '引擎就绪 · 8474 Hz');
+}
+
+function addLine(kind, tag, text, item = null) {
+  const line = document.createElement('div');
+  line.className = 'ln ' + kind;
+  const tagEl = document.createElement('span');
+  tagEl.className = 'tag';
+  tagEl.textContent = tag;
+  const txt = document.createElement('span');
+  txt.className = 'txt';
+  txt.textContent = text;
+  line.append(tagEl, txt);
+  if (item) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'wav-btn';
+    btn.textContent = 'WAV';
+    btn.title = '下载这段语音';
+    btn.addEventListener('click', () => downloadWav(item.samples, slug(item.text)));
+    line.appendChild(btn);
+  }
+  logEl.appendChild(line);
+  logEl.scrollTop = logEl.scrollHeight;
+  return line;
+}
+const addSys = (t) => addLine('sys', 'SYS', t);
+const addUser = (t) => addLine('user', 'YOU', t);
+
+function ensureAudio() {
+  if (!audioCtx) {
+    try { audioCtx = new AudioContext({ sampleRate: RATE }); }
+    catch (e) { audioCtx = new AudioContext(); }
+    gainNode = audioCtx.createGain();
+    gainNode.gain.value = Number($('sbVol').value) / 100;
+    gainNode.connect(audioCtx.destination);
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+  return audioCtx;
+}
+
+function playSamples(samples, token) {
+  return new Promise((resolve) => {
+    if (token !== gen) { resolve(); return; }
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (currentSrc === src) currentSrc = null;
+      resolve();
+    };
+    let ctx;
+    try { ctx = ensureAudio(); } catch (e) { resolve(); return; }
+    let src;
+    try {
+      const buf = ctx.createBuffer(1, samples.length, RATE);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < samples.length; i++) ch[i] = (samples[i] - 128) / 128;
+      src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(gainNode);
+      currentSrc = src;
+      src.onended = finish;
+    } catch (e) { resolve(); return; }
+    const timer = setTimeout(finish, (samples.length / RATE) * 1000 + 600);
+    try { src.start(); } catch (e) { finish(); }
+  });
+}
+
+async function makeItem(text) {
+  await engineReady;
+  if (!engine) return null;
+  const clipped = text.slice(0, 240);
+  const samples = engine.speak(clipped);
+  const item = { text: clipped, samples };
+  allItems.push(item);
+  return item;
+}
+
+async function sayText(text, kind = 'doctor', tag = 'DR.') {
+  const item = await makeItem(text);
+  if (!item) return null;
+  lastItem = item;
+  addLine(kind, tag, text, item);
+  try { phonemeEl.textContent = '音素：' + engine.parse(text).slice(0, 90); } catch (e) {}
+  const token = gen;
+  speakChain = speakChain.then(async () => {
+    if (token !== gen) return;
+    setStatus('SPEAKING', 'busy');
+    await playSamples(item.samples, token);
+    if (token === gen) setStatus('READY', 'ok');
+  });
+  return item;
+}
+
+function stopSpeaking() {
+  gen++;
+  if (currentSrc) { try { currentSrc.stop(); } catch (e) {} currentSrc = null; }
+  speakChain = Promise.resolve();
+  setStatus('READY', 'ok');
+}
+
+function slug(text) {
+  const s = text.toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 42);
+  return 'dr-sbaitso-' + (s || 'voice').toLowerCase();
+}
+
+function writeStr(view, off, s) {
+  for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+}
+
+function toWav(samples, rate = RATE) {
+  const n = samples.length;
+  const buf = new ArrayBuffer(44 + n);
+  const v = new DataView(buf);
+  writeStr(v, 0, 'RIFF');
+  v.setUint32(4, 36 + n, true);
+  writeStr(v, 8, 'WAVE');
+  writeStr(v, 12, 'fmt ');
+  v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true);
+  v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true);
+  v.setUint32(28, rate, true);
+  v.setUint16(32, 1, true);
+  v.setUint16(34, 8, true);
+  writeStr(v, 36, 'data');
+  v.setUint32(40, n, true);
+  new Uint8Array(buf, 44).set(samples);
+  return buf;
+}
+
+function downloadWav(samples, name) {
+  const blob = new Blob([toWav(samples)], { type: 'audio/wav' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name + '.wav';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+function downloadAll() {
+  if (!allItems.length) { addSys('还没有可导出的语音。'); return; }
+  const gap = new Uint8Array(Math.round(RATE * 0.35)).fill(128);
+  const parts = [];
+  let total = 0;
+  allItems.forEach((it, i) => {
+    if (i) { parts.push(gap); total += gap.length; }
+    parts.push(it.samples); total += it.samples.length;
+  });
+  const merged = new Uint8Array(total);
+  let off = 0;
+  for (const p of parts) { merged.set(p, off); off += p.length; }
+  downloadWav(merged, 'dr-sbaitso-conversation');
+  addSys('已导出 ' + allItems.length + ' 段语音，合并为一个 WAV。');
+}
+
+function boot() {
+  addSys('DR. SBAITSO  (C) 1991 CREATIVE LABS, INC.');
+  addSys('SOUND BLASTER ARTIFICIAL INTELLIGENT TEXT-TO-SPEECH OPERATOR');
+  addSys('MEMORY CHECK .......... OK');
+  addSys('PLEASE ENTER YOUR NAME:');
+}
+
+async function greet() {
+  const token = gen;
+  const lines = [
+    `HELLO, ${userName}. MY NAME IS DOCTOR SBAITSO.`,
+    'I AM HERE TO HELP YOU.',
+    'SAY WHATEVER IS IN YOUR MIND FREELY.',
+    'HOW ARE YOU FEELING TODAY?'
+  ];
+  for (const line of lines) {
+    if (token !== gen) return;
+    await sayText(line);
+  }
+}
+
+function reflect(s) {
+  return s
+    .replace(/\bI'M\b/g, 'YOU ARE').replace(/\bI AM\b/g, 'YOU ARE')
+    .replace(/\bMYSELF\b/g, 'YOURSELF').replace(/\bMY\b/g, 'YOUR').replace(/\bMINE\b/g, 'YOURS')
+    .replace(/\bME\b/g, 'YOU').replace(/\bAM\b/g, 'ARE').replace(/\bYOU'RE\b/g, 'I AM')
+    .replace(/\bYOURSELF\b/g, 'MYSELF').replace(/\bYOUR\b/g, 'MY').replace(/\bYOURS\b/g, 'MINE')
+    .replace(/\bYOU\b/g, 'I').replace(/\bARE\b/g, 'AM')
+    .replace(/\bYOURSELF\b/g, 'MYSELF')
+    .trim();
+}
+
+function eliza(raw) {
+  const t = ' ' + raw.toUpperCase().replace(/[^A-Z0-9' .,!?-]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  if (/(SUICIDE|KILL MYSELF|HURT MYSELF|END MY LIFE|WANT TO DIE|DON'T WANT TO LIVE)/.test(t)) {
+    return 'IF YOU ARE THINKING ABOUT HURTING YOURSELF, PLEASE TALK TO SOMEONE YOU TRUST OR CONTACT YOUR LOCAL EMERGENCY SERVICE NOW. I AM ONLY A PROGRAM, BUT A REAL PERSON CAN HELP YOU.';
+  }
+  const rules = [
+    [/\b(MOTHER|FATHER|BROTHER|SISTER|FAMILY|PARENTS)\b/, () => 'TELL ME MORE ABOUT YOUR FAMILY.'],
+    [/\b(DREAM|DREAMS|NIGHTMARE)\b/, () => 'WHAT DOES THAT DREAM SUGGEST TO YOU?'],
+    [/\b(I FEEL|I'M FEELING|I AM FEELING)\b(.*)/, (m) => 'DO YOU OFTEN FEEL ' + reflect(m[2]).replace(/^THAT\b/, 'THAT WAY') + '?'],
+    [/\bI AM\b(.*)/, (m) => 'HOW LONG HAVE YOU BEEN ' + reflect(m[1]) + '?'],
+    [/\bI'M\b(.*)/, (m) => 'HOW LONG HAVE YOU BEEN ' + reflect(m[1]) + '?'],
+    [/\b(I WANT|I NEED)\b(.*)/, (m) => 'WHAT WOULD IT MEAN TO YOU IF YOU GOT ' + reflect(m[2]) + '?'],
+    [/\b(I CAN'T|I CANNOT)\b/, () => 'WHAT MAKES YOU THINK YOU CANNOT?'],
+    [/\b(I DON'T|I DO NOT)\b/, () => 'WHY DO NOT YOU?'],
+    [/\b(I LOVE|I LIKE)\b/, () => 'DO YOU OFTEN THINK ABOUT LOVE?'],
+    [/\b(I HATE)\b/, () => 'WHY DO YOU FEEL THAT WAY?'],
+    [/\b(ARE YOU|YOU ARE|YOU'RE)\b/, () => 'WHY ARE YOU INTERESTED IN WHETHER I AM THAT WAY?'],
+    [/\b(COMPUTER|MACHINE|PROGRAM|ROBOT)\b/, () => 'DO COMPUTERS FRIGHTEN YOU?'],
+    [/\b(ALONE|LONELY)\b/, () => 'DO YOU OFTEN FEEL ALONE?'],
+    [/\b(SAD|DEPRESSED|UNHAPPY|MISERABLE)\b/, () => 'I AM SORRY TO HEAR THAT. WHAT IS TROUBLING YOU?'],
+    [/\b(ANGRY|MAD|FURIOUS)\b/, () => 'WHAT MAKES YOU FEEL ANGRY?'],
+    [/\b(AFRAID|SCARED|FEAR)\b/, () => 'WHAT FRIGHTENS YOU THE MOST?'],
+    [/\b(HELLO|HI|HEY)\b/, () => 'HELLO. HOW ARE YOU FEELING TODAY?'],
+    [/\b(THANK|THANKS)\b/, () => 'YOU ARE WELCOME.'],
+    [/\b(YES|YEAH)\b/, () => 'I SEE. PLEASE GO ON.'],
+    [/\b(NO|NOPE)\b/, () => 'WHY NOT?'],
+    [/\b(BECAUSE)\b/, () => 'IS THAT THE REAL REASON?'],
+    [/\b(EVERYONE|EVERYBODY|NOBODY)\b/, () => 'CAN YOU THINK OF A SPECIFIC PERSON?'],
+    [/\b(ALWAYS)\b/, () => 'CAN YOU THINK OF A SPECIFIC EXAMPLE?'],
+    [/\b(SORRY|APOLOGIZE)\b/, () => 'PLEASE DO NOT APOLOGIZE.'],
+    [/\b(YOU)\b/, () => 'WE WERE DISCUSSING YOU, NOT ME.'],
+    [/\b(MY|MINE)\b/, () => 'YOUR? TELL ME MORE ABOUT THAT.']
+  ];
+  for (const [re, fn] of rules) {
+    const m = t.match(re);
+    if (m) return fn(m);
+  }
+  const fb = fallbacks[Math.floor(Math.random() * fallbacks.length)];
+  const short = raw.trim().toUpperCase().slice(0, 60);
+  return Math.random() < 0.35 && short ? `YOU SAY "${short}". ${fb}` : fb;
+}
+
+function help() {
+  addSys('命令：SAY <文本> 朗读 · HELP 帮助 · CLEAR 清屏 · STOP 停止发声');
+  addSys('逐条语音点消息右侧 WAV 下载；侧栏可导出全部语音。');
+}
+
+async function handleUser(raw) {
+  const text = raw.trim();
+  addUser(text);
+
+  if (/[^\x00-\x7F]/.test(text)) {
+    addSys('原版语音引擎只识别英文，请用英文输入（例如：SAY HELLO）。');
+    return;
+  }
+  if (/^SAY(?:\s+|[:,]\s*)([\s\S]+)$/i.test(text)) {
+    const phrase = text.replace(/^SAY\s*[:,]?\s*/i, '').trim();
+    await sayText(phrase, 'say', 'SAY');
+    return;
+  }
+  if (/^SAY\s*$/i.test(text)) { addSys('用法：SAY HELLO WORLD'); return; }
+  if (/^(HELP|\?)$/i.test(text)) { help(); return; }
+  if (/^CLEAR$/i.test(text)) { logEl.innerHTML = ''; addSys('屏幕已清除。'); return; }
+  if (/^(STOP|QUIET)$/i.test(text)) { stopSpeaking(); addSys('已停止发声。'); return; }
+  if (/^(BYE|EXIT|QUIT)$/i.test(text)) {
+    stopSpeaking();
+    await sayText('GOODBYE. MEMORY CONTENTS WILL BE WIPED OFF AFTER YOU LEAVE.');
+    addSys('会话结束。刷新页面可重新开始。');
+    input.disabled = true;
+    return;
+  }
+  const reply = eliza(text);
+  await sayText(reply);
+  if (reply.includes('EMERGENCY SERVICE')) {
+    addSys('提示：这只是本地规则对话，无法提供真正的心理援助。如有需要，请联系身边可信任的人或当地急救服务。');
+  }
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const value = input.value.trim();
+  if (!value) return;
+  ensureAudio();
+  if (!bootDone) {
+    if (/[^\x00-\x7F]/.test(value)) {
+      addSys('名字请使用英文字母。');
+      return;
+    }
+    userName = value.replace(/[^A-Za-z0-9 .'_-]/g, '').slice(0, 24).toUpperCase() || 'FRIEND';
+    bootDone = true;
+    addUser(value);
+    input.value = '';
+    input.placeholder = 'TYPE IN ENGLISH…';
+    promptEl.textContent = '>';
+    await greet();
+    return;
+  }
+  input.value = '';
+  await handleUser(value);
+});
+
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
+});
+
+$('sbVol').addEventListener('input', (e) => {
+  const v = Number(e.target.value) / 100;
+  if (gainNode) gainNode.gain.value = v;
+});
+$('sbStop').addEventListener('click', stopSpeaking);
+$('sbReplay').addEventListener('click', async () => {
+  if (!lastItem) { addSys('还没有可重播的语音。'); return; }
+  ensureAudio();
+  const token = gen;
+  await playSamples(lastItem.samples, token);
+});
+$('sbDlLast').addEventListener('click', () => {
+  if (!lastItem) { addSys('还没有可下载的语音。'); return; }
+  downloadWav(lastItem.samples, slug(lastItem.text));
+});
+$('sbDlAll').addEventListener('click', downloadAll);
+
+document.addEventListener('pointerdown', () => { if (bootDone) ensureAudio(); }, { passive: true });
+
+boot();
+$('sbInput').focus();
+</script>
+</body>
+</html>
