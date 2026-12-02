@@ -87,7 +87,7 @@
 }
 .nav .eggsearch{display:none !important;}
 
-@media (max-width:1080px){
+@media (max-width:1140px){
   .nav{
     flex-wrap:wrap;
     row-gap:6px;
