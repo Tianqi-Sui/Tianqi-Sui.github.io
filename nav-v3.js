@@ -122,8 +122,7 @@
     function render(list, q) {
       var ranked = rank(list, q);
       var strong = ranked.filter(function (x) { return x.score >= 14; });
-      var weak = ranked.filter(function (x) { return x.score > 0; });
-      var show = (strong.length ? strong : weak).slice(0, 6);
+      var show = strong.slice(0, 6);
       panel.innerHTML = '';
 
       var head = document.createElement('div');
