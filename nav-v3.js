@@ -1,4 +1,4 @@
-/* nav-v3：重构导航，居中展开搜索，回车直达首个站内结果，无结果跳 Bing */
+/* nav-v3：重构导航，居中展开搜索，联想弹层 + 回车直达，无结果跳 Bing */
 (function () {
   'use strict';
 
@@ -9,8 +9,9 @@
     form.innerHTML =
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>' +
-      '<input type="search" name="q" placeholder="搜索站内页面，回车直达…" aria-label="站内搜索" autocomplete="off" spellcheck="false">' +
-      '<span class="key">ENTER</span>';
+      '<input type="search" name="q" placeholder="搜索站内页面，回车直达…" aria-label="站内搜索" autocomplete="off" spellcheck="false" aria-expanded="false">' +
+      '<span class="key">ENTER</span>' +
+      '<div class="site-suggest" role="listbox" aria-label="搜索联想"></div>';
     return form;
   }
 
@@ -44,11 +45,13 @@
     return form;
   }
 
+  var indexCache = null;
   var indexPromise = null;
   function loadIndex() {
     if (!indexPromise) {
       indexPromise = fetch('/search-index.json', { cache: 'no-cache' })
         .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (list) { indexCache = Array.isArray(list) ? list : []; return indexCache; })
         .catch(function () { return []; });
     }
     return indexPromise;
@@ -70,38 +73,173 @@
     return s;
   }
 
+  function rank(list, q) {
+    var lower = q.toLowerCase();
+    var tokens = lower.split(/\s+/).filter(Boolean);
+    return (Array.isArray(list) ? list : []).map(function (entry) {
+      return { entry: entry, score: score(entry, lower, tokens) };
+    }).sort(function (a, b) { return b.score - a.score; });
+  }
+
   function bindSearch(form) {
     var input = form.querySelector('input');
-    var busy = false;
+    var panel = form.querySelector('.site-suggest');
+    var active = -1;
+    var seq = 0;
+    var timer = null;
+
+    function bingUrl(q) { return 'https://www.bing.com/search?q=' + encodeURIComponent(q); }
+
+    function close() {
+      panel.classList.remove('open');
+      input.setAttribute('aria-expanded', 'false');
+      active = -1;
+    }
+
+    function open() {
+      panel.classList.add('open');
+      input.setAttribute('aria-expanded', 'true');
+    }
+
+    function itemNodes() { return panel.querySelectorAll('.sg-item'); }
+
+    function setActive(i) {
+      var nodes = itemNodes();
+      if (!nodes.length) { active = -1; return; }
+      active = Math.max(0, Math.min(nodes.length - 1, i));
+      Array.prototype.forEach.call(nodes, function (n, idx) {
+        n.classList.toggle('active', idx === active);
+      });
+      nodes[active].scrollIntoView({ block: 'nearest' });
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, function (c) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+      });
+    }
+
+    function render(list, q) {
+      var ranked = rank(list, q);
+      var strong = ranked.filter(function (x) { return x.score >= 14; });
+      var weak = ranked.filter(function (x) { return x.score > 0; });
+      var show = (strong.length ? strong : weak).slice(0, 6);
+      panel.innerHTML = '';
+
+      var head = document.createElement('div');
+      head.className = 'sg-head';
+      head.innerHTML = '<span>站内结果</span><b>' + show.length + ' 条</b>';
+      panel.appendChild(head);
+
+      if (!show.length) {
+        var empty = document.createElement('div');
+        empty.className = 'sg-empty';
+        empty.textContent = '没有找到相关页面，回车将使用 Bing 搜索 “' + q + '”';
+        panel.appendChild(empty);
+      }
+
+      show.forEach(function (r, i) {
+        var a = document.createElement('a');
+        a.className = 'sg-item';
+        a.href = r.entry.path;
+        a.style.setProperty('--i', i);
+        var ico = document.createElement('span');
+        ico.className = 'sg-ico';
+        ico.textContent = '页';
+        var main = document.createElement('span');
+        main.className = 'sg-main';
+        var title = document.createElement('span');
+        title.className = 'sg-title';
+        title.textContent = r.entry.title || r.entry.path;
+        var path = document.createElement('span');
+        path.className = 'sg-path';
+        path.textContent = r.entry.path;
+        main.appendChild(title);
+        main.appendChild(path);
+        a.appendChild(ico);
+        a.appendChild(main);
+        a.addEventListener('click', function () { close(); });
+        panel.appendChild(a);
+      });
+
+      var bing = document.createElement('a');
+      bing.className = 'sg-bing';
+      bing.href = bingUrl(q);
+      bing.innerHTML = '<span class="sg-ico">↗</span><span>在 Bing 中搜索 “' + escapeHtml(q) + '”</span>';
+      panel.appendChild(bing);
+
+      var foot = document.createElement('div');
+      foot.className = 'sg-foot';
+      foot.innerHTML = '<span>↑ ↓ 选择</span><span>Enter 打开</span><span>Esc 关闭</span>';
+      panel.appendChild(foot);
+
+      active = -1;
+      open();
+    }
+
+    function refresh(q) {
+      var token = ++seq;
+      loadIndex().then(function (list) {
+        if (token !== seq) return;
+        if (input.value.trim() !== q) return;
+        render(list, q);
+      });
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      var q = input.value.trim();
+      if (!q) { close(); return; }
+      timer = setTimeout(function () { refresh(q); }, 80);
+    }
+
+    input.addEventListener('input', schedule);
+    input.addEventListener('focus', function () {
+      loadIndex();
+      if (input.value.trim()) schedule();
+    });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var q = (input.value || '').trim();
-      if (!q || busy) return;
-      busy = true;
-      input.disabled = true;
-      loadIndex().then(function (list) {
-        var lower = q.toLowerCase();
-        var tokens = lower.split(/\s+/).filter(Boolean);
-        var best = null, bestScore = 0;
-        (Array.isArray(list) ? list : []).forEach(function (entry) {
-          var s = score(entry, lower, tokens);
-          if (s > bestScore) { bestScore = s; best = entry; }
-        });
-        if (best && bestScore >= 14) {
-          location.href = best.path;
-          return;
-        }
-        location.href = 'https://www.bing.com/search?q=' + encodeURIComponent(q);
-      }).catch(function () {
-        location.href = 'https://www.bing.com/search?q=' + encodeURIComponent(q);
-      }).finally(function () {
-        busy = false;
-        input.disabled = false;
-      });
+      var q = input.value.trim();
+      if (!q) return;
+
+      if (active >= 0) {
+        var nodes = itemNodes();
+        if (nodes[active]) { location.href = nodes[active].href; return; }
+      }
+
+      function go(list) {
+        var best = rank(list, q)[0];
+        if (best && best.score >= 14) location.href = best.entry.path;
+        else location.href = bingUrl(q);
+      }
+      if (indexCache) go(indexCache);
+      else loadIndex().then(go).catch(function () { location.href = bingUrl(q); });
     });
 
-    input.addEventListener('focus', function () { loadIndex(); });
+    document.addEventListener('pointerdown', function (e) {
+      if (!form.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panel.classList.contains('open')) { close(); input.blur(); }
+    });
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (!panel.classList.contains('open')) { schedule(); return; }
+        setActive(active + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        var len = itemNodes().length;
+        setActive(active <= 0 ? len - 1 : active - 1);
+      } else if (e.key === 'Enter' && active >= 0) {
+        var node = itemNodes()[active];
+        if (node) { e.preventDefault(); location.href = node.getAttribute('href'); }
+      }
+    });
   }
 
   var form = restructure();
