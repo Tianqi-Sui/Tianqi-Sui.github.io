@@ -47,7 +47,7 @@ body.apple-ui::before{
   content:"";
   position:fixed;
   inset:0;
-  z-index:0;
+  z-index:-1;
   pointer-events:none;
   background:
     radial-gradient(120% 70% at 50% -10%, rgba(10,132,255,.08), transparent 58%),
@@ -610,6 +610,7 @@ body.apple-ui .music-widget .mw-playbtn{
   body.apple-ui .scp-card,
   body.apple-ui .game-card{ background:var(--surface-solid) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
 }
+
 
 
 
