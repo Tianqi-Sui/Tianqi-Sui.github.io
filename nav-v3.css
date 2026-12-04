@@ -172,6 +172,7 @@
 /* 设置面板：绑定导航栏齿轮，固定在按钮下方 */
 .glass-pop.nav-bound{
   position:fixed !important;
+  left:auto;
   right:auto !important;
   margin:0 !important;
   width:min(320px, calc(100vw - 20px));

@@ -241,7 +241,7 @@
     });
   }
 
-  /* 设置面板：绑定到导航栏齿轮按钮下方 */
+  /* 设置面板：锚定导航栏齿轮；只在打开/缩放时定位，滚动不再重算，避免抖动偏移 */
   function bindSettings() {
     var pop = document.getElementById('glassPop');
     var nav = document.querySelector('nav.nav');
@@ -253,39 +253,35 @@
 
     function place() {
       if (pop.hidden) return;
-      var r = btn.getBoundingClientRect();
-      var navR = nav.getBoundingClientRect();
       var vw = window.innerWidth;
-      var isWide = pop.classList.contains('nav-wide');
+      var navR = nav.getBoundingClientRect();
+      var btnR = btn.getBoundingClientRect();
       if (vw <= 820) {
-        /* 小屏：整条面板挂在导航栏底部，左右留边 */
         var w = Math.min(vw - 20, 420);
-        if (!isWide) pop.classList.add('nav-wide');
+        pop.classList.add('nav-wide');
         pop.style.width = Math.round(w) + 'px';
         pop.style.left = Math.round((vw - w) / 2) + 'px';
-        pop.style.top = Math.round(navR.bottom + 8) + 'px';
-        pop.style.right = 'auto';
+        pop.style.top = Math.round(navR.bottom + 6) + 'px';
       } else {
-        if (isWide) pop.classList.remove('nav-wide');
-        pop.style.width = '';
+        pop.classList.remove('nav-wide');
+        pop.style.width = Math.min(320, vw - 20) + 'px';
         var pw = pop.offsetWidth || 320;
-        var left = Math.min(Math.max(10, r.right - pw), vw - pw - 10);
-        var top = r.bottom + 10;
+        var left = Math.min(Math.max(10, btnR.right - pw), vw - pw - 10);
+        pop.style.left = Math.round(left) + 'px';
+        var top = navR.bottom + 10;
         var h = pop.offsetHeight || 0;
         if (h && top + h > window.innerHeight - 8) top = Math.max(8, window.innerHeight - h - 8);
-        pop.style.left = Math.round(left) + 'px';
         pop.style.top = Math.round(top) + 'px';
-        pop.style.right = 'auto';
       }
     }
 
     new MutationObserver(place).observe(pop, { attributes: true, attributeFilter: ['hidden'] });
     btn.addEventListener('click', function () { setTimeout(place, 0); });
     window.addEventListener('resize', place);
-    window.addEventListener('scroll', function () { if (!pop.hidden) place(); }, { passive: true });
+    window.addEventListener('orientationchange', place);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { if (!pop.hidden) place(); });
     place();
   }
-
   var form = restructure();
   if (form) bindSearch(form);
   bindSettings();
