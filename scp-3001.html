@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCP-3001 红现实 · Thome</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+    color: #e7e7ef;
+    background-color: #0f0f16;
+    background-image: url("/pictures/neon-tower-runner-2160.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 9, 14, calc(var(--glass-alpha) * 0.64));
+    pointer-events: none;
+    z-index: 0;
+  }
+    /* 全站液态玻璃统一变量（设置面板滑块实时驱动） */
+  :root {
+    --glass-alpha: 1; /* 亮度：玻璃底色浓淡乘数 0.25~1，作用与历史版本一致 */
+    --glass-opacity: 1; /* 不透明度：0~1。0 时玻璃背景/模糊/边框完全透明可透过后方图片，1 时与默认一致 */
+  }
+  /* 顶部跳转栏 */
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 46px;
+    height: 58px;
+    padding: 0 48px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.62)), rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.30)));
+    backdrop-filter: blur(calc(var(--glass-opacity) * 20px)) saturate(180%);
+    -webkit-backdrop-filter: blur(calc(var(--glass-opacity) * 20px)) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, calc(var(--glass-alpha) * 0.42));
+    box-shadow: 0 8px 28px rgba(0, 0, 0, calc(var(--glass-alpha) * 0.16)), inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-alpha) * 0.55));
+    position: relative;
+    z-index: 10;
+  }
+  .nav a {
+    font-family: SimSun, "宋体", "Songti SC", serif;
+    font-size: 16px;
+    color: #000000;
+    text-decoration: none;
+    line-height: 1;
+  }
+  .nav a:hover { text-decoration: underline; }
+  .nav a.home {
+    font-size: 22px;
+    color: #1a6dff;
+  }
+  .nav-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .nav .nav-setting {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, calc(var(--glass-alpha) * 0.55));
+    border-radius: 50%;
+    background: linear-gradient(145deg, rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.34)), rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.14)));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-alpha) * 0.5));
+    cursor: pointer;
+  }
+  .nav .nav-setting img {
+    width: 18px;
+    height: 18px;
+    display: block;
+    pointer-events: none;
+  }
+  .nav .nav-setting:hover {
+    background: linear-gradient(145deg, rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.50)), rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.24)));
+  }
+  .music-widget .nav-music {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    padding: 2px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff5fa8, #2bd6ff);
+    box-shadow: 0 0 12px rgba(43, 214, 255, calc(var(--glass-alpha) * 0.5)), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+  }
+  .music-widget .nav-music .nm-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2bd6ff, #ff5fa8);
+  }
+  .music-widget .nav-music img {
+    width: 18px;
+    height: 18px;
+    display: block;
+    pointer-events: none;
+  }
+  .music-widget .nav-music:hover {
+    transform: scale(1.06);
+  }
+  .glass-pop {
+    position: absolute;
+    top: 66px;
+    right: 16px;
+    width: 320px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.78)), rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.46)));
+    backdrop-filter: blur(calc(var(--glass-opacity) * 20px)) saturate(180%);
+    -webkit-backdrop-filter: blur(calc(var(--glass-opacity) * 20px)) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, calc(var(--glass-alpha) * 0.42));
+    box-shadow: 0 12px 32px rgba(0, 0, 0, calc(var(--glass-alpha) * 0.24)), inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-alpha) * 0.55));
+    z-index: 999;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    color: #111111;
+  }
+  .glass-pop[hidden] { display: none; }
+  /* 音乐播放器独立浮动组件：默认固定于页面左下角，可鼠标拖动（刷新回默认位） */
+  .music-widget {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 300px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.80)), rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.50)));
+    backdrop-filter: blur(calc(var(--glass-opacity) * 18px)) saturate(180%);
+    -webkit-backdrop-filter: blur(calc(var(--glass-opacity) * 18px)) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, calc(var(--glass-alpha) * 0.45));
+    box-shadow: 0 12px 32px rgba(0, 0, 0, calc(var(--glass-alpha) * 0.22)), inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-alpha) * 0.55));
+    z-index: 998;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    color: #111111;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: move;
+  }
+  .music-widget .mw-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .music-widget .mw-playbtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff5fa8, #2bd6ff);
+    box-shadow: 0 0 8px rgba(43, 214, 255, calc(var(--glass-alpha) * 0.45)), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+  }
+  .music-widget .mw-playbtn[hidden] { display: none; }
+  .music-widget .mw-playbtn img {
+    width: 16px;
+    height: 16px;
+    display: block;
+    pointer-events: none;
+  }
+  .music-widget .mw-playbtn:hover {
+    transform: scale(1.08);
+  }
+  .music-widget .mw-now {
+    flex: 1;
+    font-size: 12px;
+    color: rgba(17, 17, 17, 0.8);
+    min-height: 16px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* 播放旋转：内芯持续旋转，播放时 running / 暂停时 paused（保持角度，平滑过渡） */
+  @keyframes mw-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .music-widget .nav-music .nm-inner {
+    animation: mw-spin 2.4s linear infinite;
+    animation-play-state: paused;
+  }
+  .music-widget .nav-music.mw-playing .nm-inner {
+    animation-play-state: running;
+  }
+  .mw-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .mw-time {
+    font-size: 11px;
+    color: rgba(17, 17, 17, 0.75);
+    min-width: 34px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  #musicSeek {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #ff5fa8, #2bd6ff);
+    outline: none;
+    cursor: pointer;
+  }
+  #musicSeek::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff5fa8, #2bd6ff);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 6px rgba(255, 105, 180, 0.6);
+  }
+  #musicSeek::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff5fa8, #2bd6ff);
+    cursor: pointer;
+  }
+  .mw-list {
+    max-height: 160px;
+    overflow-y: auto;
+  }
+  .music-widget .mw-list[hidden] { display: none; }
+  .mw-note {
+    margin-top: 6px;
+    font-size: 11px;
+    color: rgba(17, 17, 17, 0.6);
+  }
+  .gp-head {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .gp-row {
+    margin-bottom: 12px;
+  }
+  .gp-label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+  .gp-row input[type="range"] {
+    width: 100%;
+    accent-color: #1a6dff;
+    vertical-align: middle;
+  }
+  .gp-val {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 40px;
+  }
+  .gp-bglist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    max-height: 180px;
+    overflow-y: auto;
+  }
+  .bg-opt {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    max-width: 100%;
+    text-align: left;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, calc(var(--glass-alpha) * 0.55));
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(138, 92, 255, 1), rgba(138, 92, 255, 0.3));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-alpha) * 0.5));
+    color: #ffffff;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bg-opt:hover {
+    background: linear-gradient(135deg, rgba(138, 92, 255, 0.9), rgba(138, 92, 255, 0.4));
+  }
+  .bg-opt.active {
+    border-color: rgba(255, 255, 255, calc(var(--glass-alpha) * 0.95));
+    background: linear-gradient(135deg, rgba(138, 92, 255, 1), rgba(138, 92, 255, 0.5));
+    box-shadow: 0 0 14px rgba(138, 92, 255, calc(var(--glass-alpha) * 0.7)), inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-alpha) * 0.5));
+  }
+  .gp-empty {
+    font-size: 13px;
+    color: rgba(17, 17, 17, 0.7);
+    padding: 4px 2px;
+  }
+  .gp-note {
+    font-size: 12px;
+    color: rgba(17, 17, 17, 0.65);
+  }
+  /* 全站自定义光标：m-1 默认箭头（text 目录本地资源，零外链） */
+  body {
+    cursor: url('/text/m-1.png') 0 0, auto;
+  }
+  /* m-2 手型：所有可点击元素（含各页面 .dl-btn/.plot-btn/.seg-btn/tr.row/棋盘等） */
+  a, button, .bg-opt, .nav-setting, .dl-btn, .plot-btn, .seg-btn, tr.row,
+  .board-area canvas, [role="button"], [onclick], select, summary, label,
+  input[type="submit"], input[type="radio"], input[type="checkbox"], input[type="file"] {
+    cursor: url('/text/m-2.png') 0 0, pointer !important;
+  }
+  /* 全站液态玻璃滚动条：轨道玻璃半透明、滑块粉色 100% -> 30% 渐变、圆角+内高光，hover 加深 */
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-track {
+    background: linear-gradient(180deg, rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.30)), rgba(255, 255, 255, calc(var(--glass-alpha) * var(--glass-opacity) * 0.12)));
+    border-radius: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(255, 105, 180, 1), rgba(255, 105, 180, 0.3));
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, calc(var(--glass-alpha) * 0.45));
+    box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.35);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(255, 105, 180, 0.95), rgba(255, 105, 180, 0.5));
+  }
+  *::-webkit-scrollbar-corner { background: transparent; }
+
+  .music-widget { display: none !important; }
+  html::-webkit-scrollbar { width: 10px; height: 10px; }
+  html::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); border-radius: 6px; }
+  html::-webkit-scrollbar-thumb { background: linear-gradient(145deg, rgba(255, 105, 180, 0.55), rgba(255, 105, 180, 0.25)); border-radius: 6px; border: 2px solid rgba(8, 9, 14, 0.5); }
+  html::-webkit-scrollbar-thumb:hover { background: linear-gradient(145deg, rgba(255, 105, 180, 0.75), rgba(255, 105, 180, 0.4)); }
+
+  .shelf-main { position: relative; z-index: 1; flex: 1; width: min(1200px, 94vw); margin: 0 auto; padding: 18px 0 40px; }
+  .section-title { margin: 14px 0 4px; text-align: center; font-size: 26px; font-weight: 800; letter-spacing: 5px; color: #fff; text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55); }
+  .section-sub { margin: 0 0 18px; text-align: center; font-size: 13px; color: rgba(255, 255, 255, 0.62); }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+  .card { display: block; border-radius: 16px; overflow: hidden; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); text-decoration: none; color: #eee; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(255, 105, 180, 0.18); border-color: rgba(255, 158, 203, 0.45); }
+  .card-cover { position: relative; aspect-ratio: 3 / 4; background: rgba(255, 255, 255, 0.05); overflow: hidden; }
+  .card-cover.gen { display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(120% 90% at 30% 20%, rgba(255, 140, 200, 0.55), rgba(120, 90, 255, 0.38) 52%, rgba(10, 12, 22, 0.92) 100%); }
+  .card-cover.gen::after { content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 6px); }
+  .gen-char { position: relative; z-index: 1; font-size: 46px; font-weight: 800; color: rgba(255, 255, 255, 0.94); text-shadow: 0 8px 26px rgba(0, 0, 0, 0.45); }
+  .card-badge { position: absolute; top: 8px; right: 8px; z-index: 2; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .card-badge.novel { background: rgba(150, 110, 255, 0.9); color: #fff; }
+  .card-info { padding: 10px 12px; }
+  .card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .card-title { margin: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-count { flex: none; font-size: 11.5px; color: rgba(255, 255, 255, 0.5); }
+  .card-sub { margin-top: 4px; font-size: 12px; color: rgba(255, 255, 255, 0.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .empty-state { text-align: center; padding: 70px 20px; color: rgba(255, 255, 255, 0.65); font-size: 15px; line-height: 2; }
+  .shelf-footer { position: relative; z-index: 1; text-align: center; padding: 14px; font-size: 12px; color: rgba(255, 255, 255, 0.45); }
+  @media (max-width: 640px) {
+    .card-grid { grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)); gap: 12px; }
+    .section-title { font-size: 22px; letter-spacing: 3px; }
+    .gen-char { font-size: 36px; }
+    .shelf-main { padding-bottom: 28px; }
+  }
+</style>
+
+<style>
+  .cassie-main { position: relative; z-index: 1; width: min(1080px, 94vw); margin: 0 auto; padding: 16px 0 44px; }
+  .cassie-hero { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; padding: 22px;
+    border-radius: 20px; background: rgba(255, 255, 255, 0.085); border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35); }
+  .cassie-icon { width: 64px; height: 64px; flex: none; border-radius: 18px; padding: 8px;
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); object-fit: contain; }
+  .cassie-hero-txt { flex: 1; min-width: 240px; }
+  .cassie-hero h1 { margin: 0; font-size: clamp(22px, 4vw, 30px); font-weight: 800; letter-spacing: 1px; color: #fff; }
+  .cassie-hero .sub { margin: 6px 0 0; font-size: 13.5px; color: rgba(255, 255, 255, 0.66); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip { padding: 3px 11px; border-radius: 999px; font-size: 12px; color: #ffd9ea;
+    background: rgba(255, 130, 195, 0.16); border: 1px solid rgba(255, 158, 203, 0.35); }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px;
+    font-size: 14px; font-weight: 600; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { color: #1a0d16; background: linear-gradient(135deg, #ffa9d3, #ff7ab8); box-shadow: 0 10px 26px rgba(255, 105, 180, 0.32); }
+  .btn-ghost { color: #fbe3ef; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); }
+  .cassie-sec { margin-top: 16px; padding: 20px 22px; border-radius: 18px; background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12); }
+  .cassie-sec h2 { margin: 0 0 12px; font-size: 17px; color: #fff; display: flex; align-items: center; gap: 10px; }
+  .cassie-sec h2::before { content: ""; width: 4px; height: 16px; border-radius: 3px; background: linear-gradient(#ff9fcd, #b18cff); }
+  .cassie-sec p { margin: 0 0 10px; font-size: 14px; line-height: 1.95; color: rgba(255, 255, 255, 0.76); }
+  .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .feat { padding: 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.09); }
+  .feat strong { display: block; font-size: 14px; color: #ffd7ea; margin-bottom: 6px; }
+  .feat span { font-size: 13px; line-height: 1.8; color: rgba(255, 255, 255, 0.68); }
+  .param-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .param-table th, .param-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.09); }
+  .param-table th { color: rgba(255, 255, 255, 0.55); font-weight: 600; font-size: 12.5px; letter-spacing: .5px; }
+  .param-table td { color: rgba(255, 255, 255, 0.82); }
+  .param-table td:first-child { color: #ffd7ea; white-space: nowrap; }
+  .steps { margin: 0; padding-left: 20px; color: rgba(255, 255, 255, 0.78); font-size: 14px; line-height: 2.05; }
+  .steps li::marker { color: #ff9fcd; font-weight: 700; }
+  .dl-card { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    padding: 16px; border-radius: 14px; background: rgba(255, 130, 195, 0.1); border: 1px solid rgba(255, 158, 203, 0.3); }
+  .dl-card .meta { font-size: 12.5px; color: rgba(255, 255, 255, 0.55); margin-top: 4px; }
+  .note { font-size: 12.5px; line-height: 1.9; color: rgba(255, 255, 255, 0.5); }
+  .cassie-footer { position: relative; z-index: 1; text-align: center; padding: 14px; font-size: 12px; color: rgba(255, 255, 255, 0.45); }
+  @media (max-width: 640px) {
+    .cassie-hero { padding: 16px; gap: 12px; }
+    .cassie-icon { width: 54px; height: 54px; }
+    .cassie-sec { padding: 16px; border-radius: 16px; }
+    .param-table th, .param-table td { padding: 8px; font-size: 12.5px; }
+    .btn { min-height: 42px; padding: 0 14px; font-size: 13px; }
+  }
+</style>
+<style>/* music-player-off */
+.music-widget{display:none !important;visibility:hidden !important;pointer-events:none !important;}
+</style>
+<style>
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+.scp5k-paper{
+  margin:0;background:#e7e2d6;color:#191817;
+  font-family:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","STSong","SimSun",Georgia,serif;
+  font-size:18px;line-height:1.75;
+  background-image:radial-gradient(120% 80% at 50% 0%,#f0ebe0 0%,#e7e2d6 55%,#ded7c8 100%);
+}
+.sheet{max-width:1240px;margin:0 auto;padding:0 24px 96px}
+.frame{display:grid;grid-template-columns:212px minmax(0,1fr);gap:44px;align-items:start}
+@media(max-width:1080px){.frame{grid-template-columns:minmax(0,1fr)}.rail{display:none}}
+
+/* ---------- 页眉 ---------- */
+.masthead{padding:44px 0 0}
+.brandrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  border-bottom:1px solid #b9b0a0;padding-bottom:10px;flex-wrap:wrap}
+.brand{font-family:"Sarasa Mono SC","Cascadia Mono",Consolas,"Noto Sans Mono CJK SC",Menlo,monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#4a453d}
+.brand b{color:#191817;font-weight:700;letter-spacing:.34em;white-space:nowrap}
+.brand .dot{color:#8c2b23;padding:0 8px}
+.brand .motto{letter-spacing:.2em;font-size:11px;color:#6d675d}
+.titleblock{margin:34px 0 30px}
+.kicker{font-family:"Sarasa Mono SC","Cascadia Mono",Consolas,"Noto Sans Mono CJK SC",Menlo,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8c2b23;margin-bottom:14px}
+h1.title{font-size:clamp(58px,10vw,104px);line-height:.92;letter-spacing:-.02em;margin:0;font-weight:600}
+h1.title .n{color:#191817}
+.rating{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.rate-label{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:11px;letter-spacing:.2em;color:#6d675d}
+.rate-val{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:13px;padding:4px 10px;border:1px solid #b9b0a0;background:#f3eee3}
+.rate-val b{color:#2b6b3f}
+.rate-val i{color:#8c2b23;font-style:normal}
+
+/* 元信息 */
+.metagrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid #191817;border-bottom:1px solid #b9b0a0;margin-bottom:38px}
+@media(max-width:720px){.metagrid{grid-template-columns:minmax(0,1fr)}.brand{font-size:10.5px;letter-spacing:.16em}.brand b{letter-spacing:.2em}}
+.metacell{padding:16px 18px 18px;border-right:1px solid #cfc6b5}
+.metacell:last-child{border-right:0}
+@media(max-width:720px){.metacell{border-right:0;border-bottom:1px solid #cfc6b5}}
+.mlabel{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6d675d;display:block;margin-bottom:8px}
+.mval{font-size:17px;letter-spacing:.02em}
+.mval.mono{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:15px}
+.stamp{display:inline-block;border:2px solid #8c2b23;color:#8c2b23;padding:2px 10px;
+  font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-weight:700;letter-spacing:.22em;font-size:14px;
+  transform:rotate(-1.6deg);background:rgba(140,43,35,.05)}
+
+/* ---------- 左侧索引 ---------- */
+.rail{position:sticky;top:22px;padding-top:6px}
+.rail h2{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6d675d;margin:0 0 14px;font-weight:400;border-bottom:1px solid #cfc6b5;padding-bottom:8px}
+.railnav{display:flex;flex-direction:column;gap:2px}
+.navitem{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#4a453d;padding:3px 0 3px 10px;border-left:2px solid transparent;font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:12px}
+.navitem:hover{border-left-color:#8c2b23;color:#191817;background:rgba(140,43,35,.04)}
+.nid{letter-spacing:.06em}
+.nseq{color:#a09889;font-size:10px}
+.ntype{font-size:10px;color:#8a8377;letter-spacing:.1em}
+.navitem.nav-recorded .nid{color:#3c5c73}
+.navitem.nav-file .nid{color:#5b4a34}
+
+/* ---------- 正文 ---------- */
+.document{padding-top:34px}
+.clause{margin:0 0 30px}
+.clause h2{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8c2b23;font-weight:700;margin:0 0 12px;display:flex;align-items:center;gap:12px}
+.clause h2::after{content:"";flex:1;height:1px;background:#cfc6b5}
+.clause p{margin:0 0 14px;text-align:justify;hyphens:auto}
+
+.archive-bar{display:flex;align-items:center;gap:14px;margin:46px 0 26px;padding:12px 0 10px;border-top:2px solid #191817;border-bottom:1px solid #b9b0a0;flex-wrap:wrap}
+.archive-bar .ab-label{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.archive-bar .ab-note{font-size:13px;color:#6d675d;font-style:italic}
+
+.entry{background:#f5f1e7;border:1px solid #cdc4b3;border-left:3px solid #191817;padding:22px 26px 24px;margin:0 0 18px;box-shadow:0 1px 0 rgba(25,24,23,.06);scroll-margin-top:20px}
+.entry-recorded{border-left-color:#3c5c73;background:#f2f2ee}
+.entry-file{border-left-color:#5b4a34}
+.entry-head{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding-bottom:10px;border-bottom:1px dotted #c3b9a6}
+.etype{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#6d675d}
+.eid{margin-left:auto;font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:13px;letter-spacing:.08em;color:#8c2b23;font-variant-numeric:tabular-nums}
+.entry p{margin:0 0 14px;text-align:justify;hyphens:auto}
+.entry p:last-child{margin-bottom:0}
+.entry .ctx{font-size:14.5px;color:#4a453d;border-left:2px solid #b9b0a0;padding-left:14px;font-style:italic;text-align:left}
+.ctx-label{display:block;font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-style:normal;font-size:9.5px;letter-spacing:.22em;color:#8c2b23;margin-bottom:5px}
+.notes{font-size:14.5px;color:#4a453d;background:#eae4d6;padding:10px 14px;border:1px dashed #b9b0a0;font-style:italic;text-align:left}
+
+.deleted{margin:22px 0;padding:9px 0;border-top:1px dashed #8c2b23;border-bottom:1px dashed #8c2b23;text-align:center;
+  font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:10.5px;letter-spacing:.3em;color:#8c2b23}
+.lifesign{margin:26px 0 6px;padding:14px;text-align:center;background:#191817;color:#e9e3d4;
+  font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:15px;letter-spacing:.4em}
+
+/* 涂黑 */
+.redact{display:inline-block;height:.86em;background:#191817;border-radius:1px;vertical-align:-.08em;margin:0 .06em}
+
+/* 日志块 */
+.log{margin:20px 0;background:#17181a;color:#ded8c9;border-radius:2px;padding:0;overflow:hidden;
+  box-shadow:inset 0 0 0 1px #2b2c2f}
+.logctx{padding:12px 18px;background:#222327;color:#a9a294;font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:12px;letter-spacing:.02em}
+.loghead,.logfoot{display:flex;justify-content:space-between;padding:7px 18px;background:#101113;
+  font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:10px;letter-spacing:.24em;color:#6f7b86;border-bottom:1px solid #2b2c2f}
+.logfoot{border-bottom:0;border-top:1px solid #2b2c2f}
+.log.scp5k-paper{padding:18px 20px 8px}
+.logbody p{font-family:"Sarasa Mono SC","Cascadia Mono",Consolas,"Noto Sans Mono CJK SC",Menlo,monospace;font-size:13.5px;line-height:1.75;
+  color:#d5cfc0;margin:0 0 10px;text-align:left}
+.logbody p:last-child{margin-bottom:6px}
+.log .redact{background:#d5cfc0}
+
+/* 表格 */
+.anom{width:100%;border-collapse:collapse;margin:20px 0 18px;font-size:15.5px}
+.anom caption{caption-side:top;text-align:left;font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:10px;
+  letter-spacing:.16em;text-transform:uppercase;color:#6d675d;padding-bottom:8px}
+.anom th,.anom td{border-top:1px solid #cfc6b5;padding:11px 14px 11px 0;vertical-align:top;text-align:left}
+.anom th{width:132px;font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-weight:400;font-size:13px;color:#8c2b23;white-space:nowrap}
+.anom td p{margin:0;font-size:15.5px;text-align:left}
+
+/* 时间轴 */
+.timeline{list-style:none;margin:20px 0;padding:0;border-left:2px solid #191817}
+.timeline li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;padding:12px 0 12px 18px;border-bottom:1px dotted #c3b9a6}
+.timeline li::before{content:"";position:absolute;margin-left:-25px;margin-top:6px;width:7px;height:7px;background:#8c2b23}
+.timeline{position:relative}
+.timeline li:last-child{border-bottom:0}
+.timeline time{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:12.5px;letter-spacing:.06em;color:#5b4a34}
+.timeline div p{margin:0;font-size:16px;text-align:left}
+@media(max-width:640px){.timeline li{grid-template-columns:minmax(0,1fr);gap:6px}.timeline li::before{display:none}}
+
+/* 脚注 */
+.footnotes{margin-top:56px;border-top:2px solid #191817;padding-top:22px}
+.footnotes h2{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#6d675d;margin:0 0 16px;font-weight:400}
+.footnotes ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.footnotes li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:15px;color:#3e3a34}
+.fnum{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:11px;color:#8c2b23;padding-top:2px}
+.fn{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:.62em;line-height:0;vertical-align:.55em;margin-left:.05em}
+.fn a{color:#8c2b23;text-decoration:none;border-bottom:1px dotted #8c2b23}
+.footnotes li:target{background:#efe5d2;outline:1px dotted #b9b0a0}
+
+/* 页脚 */
+.colophon{margin-top:48px;padding-top:16px;border-top:1px solid #b9b0a0;display:flex;justify-content:space-between;
+  font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:10px;letter-spacing:.16em;color:#6d675d;flex-wrap:wrap;gap:10px}
+
+@media print{
+  .scp5k-paper{background:#fff;color:#000;font-size:11pt}
+  .rail,.colophon{display:none}
+  .entry{break-inside:auto;box-shadow:none;background:#fff}
+  .log{background:#f2f2f2;color:#111;box-shadow:none}
+  .logbody p{color:#111}
+  .redact{background:#000}
+  .lifesign{background:#000;color:#fff}
+  .entry-head{break-after:avoid}
+}
+
+/* ---------- 中文排版 ---------- */
+.scp5k-paper{font-size:17px;line-height:1.95;letter-spacing:.02em}
+.entry p,.clause p,.anom td p,.timeline div p{text-justify:inter-ideograph}
+.clause h2,.brand,.kicker,.rate-label,.mlabel,.entry .etype,.footnotes h2,.colophon,.lifesign,.deleted,.archive-bar .ab-label{letter-spacing:.12em}
+.entry .ctx,.notes{font-size:14px}
+.metagrid .mval{font-size:16px}
+.anom th{width:120px;letter-spacing:.04em}
+.timeline li{grid-template-columns:104px minmax(0,1fr)}
+.timeline time{letter-spacing:.02em;font-size:13px}
+.log .ctx-label{color:#d99a7e;letter-spacing:.14em}
+.loghead span,.logfoot span{color:#93a4b2}
+.logctx{font-size:13px}
+.logbody p{font-size:13.6px;line-height:1.95;letter-spacing:.01em}
+.lifesign{letter-spacing:.3em}
+@media(max-width:560px){.brandrow>.brand:last-child{display:none}.brandrow{padding-bottom:12px}}
+</style>
+
+<style>
+.scp5k-wrap { position: relative; z-index: 1; max-width: 1360px; margin: 0 auto;
+  padding: 14px clamp(8px, 2vw, 20px) 46px; font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+.scp5k-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  padding: 10px 16px; border-radius: 14px 14px 0 0; color: #d8d5cf; font-size: 13px;
+  background: rgba(10, 11, 15, 0.86); border: 1px solid rgba(255, 255, 255, 0.12); border-bottom: 0;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.scp5k-bar a { color: #ffd9ea; text-decoration: none; }
+.scp5k-bar a:hover { text-decoration: underline; }
+.scp5k-bar .sep { color: #5d5a56; }
+.scp5k-bar .spacer { margin-left: auto; }
+.scp5k-paper { border-radius: 0 0 16px 16px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4); }
+.scp5k-paper .sheet { padding: 8px clamp(4px, 2vw, 20px) 60px; }
+@media (max-width: 720px) {
+  .scp5k-west { padding-left: 6px; padding-right: 6px; }
+  .scp5k-bar { font-size: 12px; padding: 9px 12px; }
+  .scp5k-paper .sheet { padding-left: 2px; padding-right: 2px; padding-bottom: 40px; }
+}
+</style>
+<style>/* nav-v2 */
+.nav { position: sticky; top: 0; z-index: 70; display: flex; align-items: center; gap: 4px;
+  height: auto; min-height: 56px; margin: 0; padding: 8px 16px; border-radius: 0;
+  background: rgba(11, 12, 17, 0.74); border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28); overflow-x: auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; font-size: 14px;
+  line-height: 1; padding: 9px 13px; border-radius: 999px; color: rgba(255, 255, 255, 0.86);
+  text-decoration: none; white-space: nowrap; transition: background .18s ease, color .18s ease; }
+.nav a:hover { background: rgba(255, 255, 255, 0.15); color: #fff; text-decoration: none; }
+.nav a.home { font-size: 17px; font-weight: 700; color: #ffd9ea; letter-spacing: .04em; }
+.nav-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; padding-left: 14px; }
+@media (max-width: 720px) {
+  .nav { gap: 2px; padding: 7px 10px; min-height: 50px; }
+  .nav a { font-size: 13px; padding: 8px 10px; }
+  .nav a.home { font-size: 15px; }
+  .nav-actions { padding-left: 8px; gap: 6px; }
+}
+</style>
+<link rel="stylesheet" href="/nav-v3.css?v=6">
+<script src="/nav-v3.js?v=6" defer></script>
+<style>
+/* —— SCP-3001 追加 —— */
+.fn a{color:#8c2b23;text-decoration:none;font-family:"Sarasa Mono SC",Consolas,monospace;font-size:10px;padding:0 1px}
+.footnotes{padding:18px 0 0;border-top:1px solid #cfc6b5}
+.footnotes h3{font-family:"Sarasa Mono SC",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:10px;letter-spacing:.22em;color:#6d675d;margin:0 0 12px;text-transform:uppercase}
+.fn-item{display:block !important;font-size:13.5px;color:#4a453d;margin:0 0 9px;line-height:1.75;text-align:left}
+.fn-item b{font-family:"Sarasa Mono SC",Consolas,monospace;font-size:12px;color:#8c2b23;margin-right:4px}
+.log-note{font-size:13px;color:#6d675d;font-style:italic;margin:0 0 16px}
+.entry-log p{margin:0 0 10px;font-size:15px;line-height:1.95}
+.entry-log p:empty{display:none}
+.entry-recover{border-left-color:#8c2b23;background:#f6efe6}
+.entry-recover p{margin:0 0 8px;font-size:15px;line-height:1.8;text-align:left}
+.license{margin:40px 0 0;font-size:12.5px;color:#6d675d;line-height:1.8}
+.license a{color:#8c2b23}
+@media (max-width:760px){
+  .scp5k-wrap{padding:0 !important}
+  .scp5k-paper{padding:0 !important;border-radius:0 !important}
+  .sheet{padding:0 16px 46px !important;margin:0 !important;max-width:none !important;border-radius:0 !important}
+  .masthead{padding-top:16px !important}
+  .brandrow{gap:8px}
+  .brand{font-size:11px !important;letter-spacing:.1em !important}
+  .titleblock{margin:18px 0 20px !important}
+  .title{font-size:clamp(44px,13vw,64px) !important}
+  .metagrid{grid-template-columns:1fr !important;margin-bottom:22px !important}
+  .metacell{padding:10px 0 !important;border-right:0 !important;border-bottom:1px dotted #cfc6b5}
+  .metacell:last-child{border-bottom:0}
+  .frame{display:block !important}
+  .rail{display:none !important}
+  .document{padding-top:16px !important}
+  .entry{padding:16px 14px 18px !important}
+  .entry-head{margin-bottom:12px !important}
+  .entry-log p{font-size:14.5px !important;line-height:1.85 !important}
+  .entry-recover p{font-size:14.5px !important;line-height:1.75 !important}
+}
+</style></head>
+<body>
+    <style id="site-sync">
+  /* ===== 移动端适配：游戏画布缩放、触摸板、播放器收起、页面布局（同步 ghpages） ===== */
+  .touch-pad { display: none; }
+  .mw-toggle { display: none; }
+  @media (max-width: 820px) {
+    .nav { height: 52px; padding: 0 16px; gap: 18px; }
+    .nav a { font-size: 14px; }
+    .nav a.home { font-size: 18px; }
+    .nav .nav-setting { width: 30px; height: 30px; }
+    .nav .nav-setting img { width: 16px; height: 16px; }
+    body { background-attachment: scroll; }
+    #game, #goban, #abCan, #boardCan { max-width: 100%; height: auto; }
+    .glass-pop { width: auto; max-width: none; left: 16px; right: 16px; }
+    .music-widget { width: calc(100vw - 24px); max-width: 300px; left: 12px; bottom: 12px; }
+    .music-widget.mw-collapsed { position: fixed; top: 58px; left: 12px; bottom: auto;
+                                 width: auto; min-width: 0; max-width: none; padding: 6px 8px; }
+    .music-widget.mw-collapsed .mw-progress,
+    .music-widget.mw-collapsed .mw-note,
+    .music-widget.mw-collapsed .mw-list,
+    .music-widget.mw-collapsed .mw-now,
+    .music-widget.mw-collapsed .mw-playbtn { display: none; }
+    .mw-toggle { display: flex; align-items: center; justify-content: center; flex: none;
+                 width: 24px; height: 24px; padding: 0; border: none; border-radius: 50%;
+                 background: rgba(0,0,0,.14); color: #111; font-size: 13px; cursor: pointer; }
+    .stage { flex-direction: column; align-items: center; justify-content: flex-start;
+             padding: 26px 16px 110px; overflow: visible; gap: 26px; }
+    .column { width: 100%; max-width: 350px; }
+    .card-bili, .card-dl, .card-fn { width: 100%; height: auto; min-height: 280px; }
+    .wrap { padding: 26px 14px 90px; }
+    .games { gap: 12px; }
+    .game-card { width: calc(50% - 6px); height: auto; min-height: 132px; padding: 14px 8px; }
+    .wrap .panel { padding: 18px 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { min-width: 460px; font-size: 13px; }
+    .col-size { width: 92px; }
+    .col-time { width: 110px; }
+    .game-shell { flex-direction: column; align-items: center; gap: 18px; padding: 20px 14px; }
+    .game-shell .panel { width: 100%; max-width: 540px; }
+    .board-area { margin-left: 0; width: 100%; }
+    .t-wrap { flex-direction: column; align-items: center; gap: 14px; padding: 14px 10px 40px; }
+    .t-side { width: 100%; max-width: 320px; min-width: 0; flex-direction: row;
+              flex-wrap: wrap; justify-content: center; }
+    .t-side .t-panel { flex: 1 1 140px; }
+    #abCan { touch-action: none; }
+    .ab-move { max-width: 360px; }
+    .touch-pad { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+                 position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+                 margin: 0; width: auto; max-width: none;
+                 padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+                 background: rgba(10, 11, 17, 0.92);
+                 border-top: 1px solid rgba(255, 255, 255, 0.12);
+                 backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .tbtn { flex: 1 1 40px; min-width: 52px; padding: 14px 0; font-size: 18px;
+            border-radius: 12px; border: 1px solid rgba(255,255,255,.25); color: #fff;
+            background: rgba(255,255,255,.12); touch-action: manipulation; user-select: none;
+            -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+    .tbtn:active { background: rgba(56,189,248,.55); }
+  }
+  @media (max-width: 380px) { .game-card { width: 100%; } }
+
+  /* ===== 隐藏彩蛋：隐秘入口 + 模拟下载中心（同步 ghpages） ===== */
+  #eggOverlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  #eggOverlay.on{display:flex}
+  #eggGlass{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,255,255,.55));backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.5);border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.6);padding:28px 30px;width:340px;max-width:88vw;text-align:center;color:#111;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+  #eggGlass h3{margin:0 0 6px;font-weight:600;font-size:18px}
+  #eggGlass .egg-hint{font-size:12px;color:#666;margin-bottom:16px}
+  #eggGlass input{width:100%;padding:10px 12px;border:1px solid rgba(17,17,17,.15);border-radius:10px;background:rgba(255,255,255,.6);font-size:14px;box-sizing:border-box;outline:none;color:#111}
+  #eggGlass input:focus{border-color:#8a5cff;box-shadow:0 0 0 3px rgba(138,92,255,.18)}
+  #eggGlass .egg-err{color:#e53935;font-size:12px;min-height:16px;margin-top:6px}
+  #eggGlass .egg-btn{margin-top:14px;width:100%;padding:10px;border:none;border-radius:10px;background:linear-gradient(135deg,#8a5cff,#6a3fd8);color:#fff;font-size:14px;cursor:pointer;font-family:inherit}
+  #eggGlass .egg-btn:hover{filter:brightness(1.08)}
+  #eggDlOverlay{position:fixed;inset:0;z-index:99998;display:none;flex-direction:column;background:rgba(20,24,34,.62);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);color:#fff;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+  #eggDlOverlay.on{display:flex}
+  #eggDlHead{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid rgba(255,255,255,.15);background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.05))}
+  #eggDlHead h2{margin:0;font-size:18px;font-weight:600}
+  #eggDlBack{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:9px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+  #eggDlBack:hover{background:rgba(255,255,255,.26)}
+  #eggDlBody{flex:1;overflow:auto;padding:18px 22px}
+  #eggDlTable{width:100%;border-collapse:collapse;font-size:14px}
+  #eggDlTable th,#eggDlTable td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:middle}
+  #eggDlTable th{color:#cfd6e4;font-weight:500;position:sticky;top:0;background:rgba(30,34,46,.9)}
+  #eggDlEmpty{color:#9aa7bd;font-size:13px;padding:30px;text-align:center;display:none}
+  .egg-name{word-break:break-all}
+  .egg-dl-btn{background:linear-gradient(135deg,#8a5cff,#6a3fd8);border:none;color:#fff;border-radius:8px;padding:6px 14px;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
+  .egg-dl-btn:hover{filter:brightness(1.08)}
+  @media (max-width:820px){
+    #eggDlHead{padding:12px 14px}
+    #eggDlBody{padding:12px 10px}
+    #eggDlTable{font-size:13px}
+    #eggDlTable th,#eggDlTable td{padding:8px 8px}
+  }
+
+  /* ===== 导航栏搜索框 v3（同步 ghpages） ===== */
+  .eggsearch{ display:flex; align-items:center; margin-right:8px; }
+  .eggsearch-btn{
+    flex:none; display:flex; align-items:center; justify-content:center;
+    width:34px; height:34px; padding:0;
+    border:1px solid rgba(255,255,255, calc(var(--glass-alpha,1)*0.55)); border-radius:50%;
+    background:linear-gradient(145deg, rgba(255,255,255, calc(var(--glass-alpha,1)*var(--glass-opacity,1)*0.34)), rgba(255,255,255, calc(var(--glass-alpha,1)*var(--glass-opacity,1)*0.14)));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.5); cursor:pointer;
+    transition:transform .4s cubic-bezier(.4,0,.2,1);
+  }
+  .eggsearch-btn:hover{ background:linear-gradient(145deg,rgba(255,255,255,0.5),rgba(255,255,255,0.24)); }
+  .eggsearch-btn svg{ width:18px; height:18px; display:block; pointer-events:none; }
+  .eggsearch-input{
+    width:0; height:34px; padding:0; box-sizing:border-box;
+    border:1px solid transparent; border-radius:18px; background:rgba(255,255,255,0.78);
+    font-size:14px; color:#111; outline:none; opacity:0; overflow:hidden;
+    transition:width .4s cubic-bezier(.4,0,.2,1), opacity .2s, padding .4s, border-color .2s;
+  }
+  .eggsearch.active .eggsearch-btn{ transform:translateX(-12px); }
+  .eggsearch.active .eggsearch-input{ width:200px; padding:0 12px; opacity:1; border-color:rgba(17,17,17,0.2); }
+  .eggsearch.active .eggsearch-input:focus{ border-color:#8a5cff; box-shadow:0 0 0 3px rgba(138,92,255,0.18); }
+  #eggSearchWrap{
+    position:fixed; top:66px; right:16px; width:360px; max-width:calc(100vw - 32px);
+    z-index:99990; padding:10px;
+    background:linear-gradient(145deg,rgba(255,255,255,0.9),rgba(255,255,255,0.62));
+    backdrop-filter:blur(18px) saturate(180%); -webkit-backdrop-filter:blur(18px) saturate(180%);
+    border:1px solid rgba(255,255,255,0.5); border-radius:14px;
+    box-shadow:0 16px 40px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.6);
+    color:#111; font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; box-sizing:border-box;
+  }
+  #eggSearchWrap[hidden]{ display:none; }
+  #eggSearchResults{ max-height:280px; overflow:auto; }
+  #eggSearchResults a{ display:block; padding:8px 10px; border-radius:8px; text-decoration:none; color:#111; font-size:13px; }
+  #eggSearchResults a:hover{ background:rgba(138,92,255,0.15); }
+  #eggSearchResults a .eggsearch-path{ color:#666; font-size:12px; margin-left:6px; }
+  #eggSearchResults .eggsearch-none{ padding:8px 10px; color:#888; font-size:13px; }
+  #eggSearchEdge{ margin-top:6px; border-top:1px solid rgba(17,17,17,0.12); padding:8px 4px 2px; color:#1a6dff; font-size:13px; cursor:pointer; }
+  #eggSearchEdge:hover{ text-decoration:underline; }
+  @media (max-width:820px){
+    .eggsearch.active .eggsearch-btn{ transform:translateX(-8px); }
+    .eggsearch.active .eggsearch-input{ width:130px; padding:0 10px; }
+    #eggSearchWrap{ top:58px; right:16px; left:auto; width:360px; max-width:calc(100vw - 32px); }
+  }
+
+  /* ===== 全站动效升级（同步 ghpages fx-polish） ===== */
+  .nav a { position: relative; padding: 8px 16px; border-radius: 999px; text-decoration: none;
+    transition: color .2s ease, background-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+  .nav a:hover { text-decoration: none; color: #0b57d0; background: rgba(26, 109, 255, .12);
+    transform: translateY(-1px); box-shadow: 0 6px 18px rgba(26, 109, 255, .16); }
+  .nav a.home:hover { color: #0b57d0; background: rgba(26, 109, 255, .16); }
+  .nav a:active { transform: translateY(0) scale(.97); }
+  .nav .nav-setting { border-radius: 50%; transition: transform .25s ease, background-color .25s ease, box-shadow .25s ease; }
+  .nav .nav-setting:hover { transform: rotate(18deg) scale(1.08); background: rgba(26, 109, 255, .12);
+    box-shadow: 0 6px 16px rgba(26, 109, 255, .2); }
+  .nav .nav-setting img { transition: transform .25s ease; }
+  .nav .nav-setting:hover img { transform: scale(1.08); }
+  .go-btn, .dl-btn, .fn-btn { position: relative; overflow: hidden;
+    transition: transform .26s cubic-bezier(.2, .8, .3, 1.15), box-shadow .26s ease, filter .26s ease,
+                color .26s ease, letter-spacing .26s ease; }
+  .go-btn:hover, .dl-btn:hover, .fn-btn:hover { transform: translateY(-4px) scale(1.045);
+    filter: brightness(1.07) saturate(1.12); color: #0b57d0; letter-spacing: 2px;
+    box-shadow: 0 16px 38px rgba(26, 109, 255, .32), 0 0 0 1px rgba(26, 109, 255, .4) inset,
+                0 0 24px rgba(43, 214, 255, .35); }
+  .go-btn::before, .dl-btn::before, .fn-btn::before { content: ""; position: absolute; top: 0; left: -60%;
+    width: 40%; height: 100%; pointer-events: none; transform: skewX(-20deg);
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .85), transparent);
+    transition: left .5s ease; }
+  .go-btn:hover::before, .dl-btn:hover::before, .fn-btn:hover::before { left: 120%; }
+  .go-btn:active, .dl-btn:active, .fn-btn:active { transform: translateY(-1px) scale(.99); }
+  #eggSearchWrap:not([hidden]) { animation: fxPop .2s cubic-bezier(.18, .9, .3, 1.25);
+    transform-origin: top center; }
+  #glassPop:not([hidden]) { animation: fxPopR .22s cubic-bezier(.18, .9, .3, 1.25);
+    transform-origin: top right; }
+  .eggsearch-btn:focus { outline: none; }
+  .eggsearch-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(26, 109, 255, .28); }
+  #eggSearchBox:focus-within { box-shadow: none; }
+  .music-widget { transition: box-shadow .3s ease, transform .3s ease, width .3s ease; }
+  .music-widget:hover { box-shadow: 0 12px 34px rgba(0, 0, 0, .35), 0 0 22px rgba(43, 214, 255, .18); }
+  #musicList:not([hidden]) { animation: fxUnfold .3s cubic-bezier(.18, .9, .3, 1.1); transform-origin: top center; }
+  .fx-closing { animation: fxClose .2s ease forwards !important; pointer-events: none !important; }
+  #glassPop.fx-closing { transform-origin: top right; }
+  @keyframes fxClose { from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translateY(-8px) scale(.95); } }
+  #fxGlitch { position: fixed; inset: 0; z-index: 100000; display: none; background: #04060a; overflow: hidden; }
+  #fxGlitch.on { display: block; }
+  #fxGlitch .fx-scan { position: absolute; inset: -20%;
+    background: repeating-linear-gradient(0deg, rgba(0, 255, 180, .10) 0 1px, transparent 1px 3px);
+    animation: fxScan .45s linear infinite; }
+  #fxGlitch .fx-rgb { position: absolute; inset: 0; mix-blend-mode: screen;
+    background: linear-gradient(90deg, rgba(255, 0, 80, .16), transparent 35%, transparent 65%, rgba(0, 200, 255, .16));
+    animation: fxShift .22s steps(2) infinite; }
+  #fxGlitch .fx-code { position: absolute; inset: 0; padding: 3vh 3vw; font: 12px/1.35 Consolas, monospace;
+    color: #39ffb0; opacity: .8; white-space: pre-wrap; word-break: break-all;
+    text-shadow: 0 0 6px rgba(57, 255, 176, .6); }
+  #fxGlitch .fx-title { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    font: 700 clamp(28px, 7vw, 64px)/1.1 "Microsoft YaHei", sans-serif; letter-spacing: .18em;
+    color: #ff2d75; text-shadow: 3px 0 #00e5ff, -3px 0 #00ff9d; opacity: .92;
+    animation: fxTitle .18s steps(2) infinite; white-space: nowrap; }
+  @keyframes fxPop { from { opacity: 0; transform: translateY(-8px) scale(.94); } to { opacity: 1; transform: none; } }
+  @keyframes fxPopR { from { opacity: 0; transform: translateY(-10px) scale(.92); } to { opacity: 1; transform: none; } }
+  @keyframes fxUnfold { from { opacity: 0; transform: scaleY(.6) translateY(-8px); max-height: 0; }
+    to { opacity: 1; transform: none; max-height: 160px; } }
+  @keyframes fxScan { from { transform: translateY(0); } to { transform: translateY(40px); } }
+  @keyframes fxShift { 0% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 100% { transform: translateX(-2px); } }
+  @keyframes fxTitle { 0% { transform: translate(-50%, -50%) skewX(0); }
+    50% { transform: translate(calc(-50% + 3px), -50%) skewX(-3deg); }
+    100% { transform: translate(-50%, -50%) skewX(2deg); } }
+  body.fx-hide-egg #eggOverlay, body.fx-hide-dl #eggDlOverlay { opacity: 0 !important; pointer-events: none !important; }
+  #eggOverlay, #eggDlOverlay { transition: opacity .2s ease; }
+  @media (prefers-reduced-motion: reduce) {
+    #fxGlitch .fx-scan, #fxGlitch .fx-rgb, #fxGlitch .fx-title { animation: none; }
+  }
+  </style>
+  <nav class="nav">
+    <a class="home" href="/">主页</a>
+    <a href="/scp.html">SCP</a>
+    <a href="/download">下载中心</a>
+    <a href="/rice.html">Rice服教程</a>
+    <a href="/games.html">小游戏中心</a>
+    <a href="/experiment.html">实验性功能</a>
+    <div class="nav-actions">
+      <div class="eggsearch" id="eggSearchBox">
+        <button type="button" class="eggsearch-btn" id="eggSearchBtn" title="搜索">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <input class="eggsearch-input" id="eggSearchInput" type="text" placeholder="搜索站内页面…" autocomplete="off">
+      </div>
+      <button type="button" class="nav-setting" id="navSettingBtn" title="设置">
+        <img src="/text/setting.png" alt="设置">
+      </button>
+    </div>
+  </nav>
+  <div class="music-widget" id="musicWidget" title="可拖动，刷新回到默认位置">
+    <div class="mw-head">
+      <button type="button" class="nav-music" id="navMusicBtn" title="展开/收起曲目列表" aria-label="音乐播放器">
+        <span class="nm-inner"><img src="/text/music.png" alt="音乐"></span>
+      </button>
+      <div class="mw-now" id="musicNow">未播放</div>
+      <button type="button" class="mw-playbtn" id="musicPlayBtn" title="播放/暂停" aria-label="播放/暂停" hidden>
+        <img id="musicPlayImg" src="/text/play.png" alt="播放/暂停">
+      </button>
+    </div>
+    <div class="mw-progress">
+      <span class="mw-time" id="musicCur">0:00</span>
+      <input type="range" id="musicSeek" min="0" max="1000" value="0" step="1" aria-label="播放进度">
+      <span class="mw-time" id="musicDur">0:00</span>
+    </div>
+    <div class="gp-bglist mw-list" id="musicList" hidden>
+      
+    </div>
+    <div class="mw-note">点击曲目播放，再次点击同一曲目暂停/继续；拖动进度条可跳转</div>
+  </div>
+  <div class="glass-pop" id="glassPop" hidden>
+    <div class="gp-head">站点设置</div>
+    <div class="gp-row">
+      <span class="gp-label">亮度</span>
+      <input type="range" id="glassAlpha" min="25" max="100" value="100" step="1">
+      <span class="gp-val" id="glassAlphaVal">100%</span>
+    </div>
+    <div class="gp-row">
+      <span class="gp-label">不透明度</span>
+      <input type="range" id="glassOpacity" min="0" max="100" value="100" step="1">
+      <span class="gp-val" id="glassOpacityVal">100%</span>
+    </div>
+    <div class="gp-row">
+      <span class="gp-label">背景图片（C:\Thome\Pictures）</span>
+      <div class="gp-bglist" id="bgList">
+        <button type="button" class="bg-opt" data-bg="/pictures/fragmented-pink-haired-pilot-2160.png">fragmented-pink-haired-pilot-2160.png</button>
+<button type="button" class="bg-opt" data-bg="/pictures/holiday-morning-glow-2160.png">holiday-morning-glow-2160.png</button>
+<button type="button" class="bg-opt" data-bg="/pictures/neon-grid-descent-2160.png">neon-grid-descent-2160.png</button>
+<button type="button" class="bg-opt" data-bg="/pictures/neon-tower-runner-2160.png">neon-tower-runner-2160.png</button>
+<button type="button" class="bg-opt" data-bg="/pictures/pastel-dessert-table-2160.png">pastel-dessert-table-2160.png</button>
+<button type="button" class="bg-opt" data-bg="/pictures/pink-haired-girl-and-plushies-2160.jpg">pink-haired-girl-and-plushies-2160.jpg</button>
+<button type="button" class="bg-opt" data-bg="/pictures/starlight-idol-celebration-2160.jpg">starlight-idol-celebration-2160.jpg</button>
+<button type="button" class="bg-opt" data-bg="/pictures/starlight-reverie-2160.jpg">starlight-reverie-2160.jpg</button>
+      </div>
+    </div>
+    <div class="gp-note">改动实时生效，自动保存在本机浏览器</div>
+  </div>
+  <script>
+  (function () {
+    var pop = document.getElementById('glassPop');
+    var btn = document.getElementById('navSettingBtn');
+    var alpha = document.getElementById('glassAlpha');
+    var alphaVal = document.getElementById('glassAlphaVal');
+    var opacity = document.getElementById('glassOpacity');
+    var opacityVal = document.getElementById('glassOpacityVal');
+    var bgList = document.getElementById('bgList');
+    var musicBtn = document.getElementById('navMusicBtn');
+    var musicWidget = document.getElementById('musicWidget');
+    var musicList = document.getElementById('musicList');
+    var musicNow = document.getElementById('musicNow');
+    var musicSeek = document.getElementById('musicSeek');
+    var musicCur = document.getElementById('musicCur');
+    var musicDur = document.getElementById('musicDur');
+    var musicPlayBtn = document.getElementById('musicPlayBtn');
+    var musicPlayImg = document.getElementById('musicPlayImg');
+    var audio = null;
+    var currentMp3 = '';
+    var currentLabel = '';
+    var KEY_ALPHA = 'thome-glass-alpha';
+    var KEY_OPACITY = 'thome-glass-opacity';
+    var KEY_BG = 'thome-bg';
+
+    function setVar(name, v) {
+      document.documentElement.style.setProperty(name, String(v));
+    }
+    function applyAlpha(v) {
+      setVar('--glass-alpha', v / 100);
+      try { localStorage.setItem(KEY_ALPHA, String(v)); } catch (e) {}
+    }
+    function applyOpacity(v) {
+      setVar('--glass-opacity', v / 100);
+      try { localStorage.setItem(KEY_OPACITY, String(v)); } catch (e) {}
+    }
+    alpha.addEventListener('input', function () {
+      alphaVal.textContent = alpha.value + '%';
+      applyAlpha(alpha.value);
+    });
+    opacity.addEventListener('input', function () {
+      opacityVal.textContent = opacity.value + '%';
+      applyOpacity(opacity.value);
+    });
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      pop.hidden = !pop.hidden;
+    });
+    musicBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      musicList.hidden = !musicList.hidden;
+    });
+    document.addEventListener('click', function (e) {
+      if (!pop.hidden && !(pop.contains(e.target) || btn.contains(e.target))) {
+        pop.hidden = true;
+      }
+      if (!musicList.hidden && !musicWidget.contains(e.target)) {
+        musicList.hidden = true;
+      }
+    });
+    function applyBg(url) {
+      if (url) {
+        document.body.style.backgroundImage = 'url("' + url + '")';
+      } else {
+        document.body.style.backgroundImage = '';
+      }
+    }
+    function markActive(url) {
+      var opts = bgList.querySelectorAll('.bg-opt');
+      for (var i = 0; i < opts.length; i++) {
+        opts[i].classList.toggle('active', opts[i].getAttribute('data-bg') === url);
+      }
+    }
+    bgList.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== bgList && !(t.getAttribute && t.getAttribute('data-bg'))) t = t.parentNode;
+      var url = t && t.getAttribute ? t.getAttribute('data-bg') : null;
+      if (!url) return;
+      applyBg(url);
+      try { localStorage.setItem(KEY_BG, url); } catch (e) {}
+      markActive(url);
+    });
+    function setMusicNow(text) {
+      musicNow.textContent = text;
+    }
+    function markMusicActive(url) {
+      var opts = musicList.querySelectorAll('.music-opt');
+      for (var i = 0; i < opts.length; i++) {
+        opts[i].classList.toggle('active', opts[i].getAttribute('data-mp3') === url);
+      }
+    }
+    function stopAudio() {
+      if (audio) {
+        audio.pause();
+        audio = null;
+      }
+      currentMp3 = '';
+      currentLabel = '';
+      musicBtn.classList.remove('mw-playing');
+      musicSeek.value = 0;
+      musicCur.textContent = '0:00';
+      musicDur.textContent = '0:00';
+      syncPlayBtn();
+    }
+    /* 播放控制按钮图标联动：有曲目时显示，播放=stop 样式，暂停=play 样式 */
+    function syncPlayBtn() {
+      if (audio && currentMp3) {
+        musicPlayBtn.hidden = false;
+        musicPlayImg.src = audio.paused ? '/text/play.png' : '/text/stop.png';
+      } else {
+        musicPlayBtn.hidden = true;
+      }
+    }
+    musicPlayBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (!audio || !currentMp3) return;
+      if (audio.paused) {
+        audio.play();
+        musicBtn.classList.add('mw-playing');
+        setMusicNow('正在播放：' + currentLabel);
+        syncPlayBtn();
+      } else {
+        audio.pause();
+        musicBtn.classList.remove('mw-playing');
+        setMusicNow('已暂停：' + currentLabel);
+        syncPlayBtn();
+      }
+    });
+    function fmtTime(t) {
+      t = Math.floor(t || 0);
+      var m = Math.floor(t / 60);
+      var s = t % 60;
+      return m + ':' + (s < 10 ? '0' + s : '' + s);
+    }
+    function updateProgress() {
+      if (audio && audio.duration && isFinite(audio.duration) && audio.duration > 0) {
+        musicSeek.value = Math.round(audio.currentTime / audio.duration * 1000);
+        musicCur.textContent = fmtTime(audio.currentTime);
+        musicDur.textContent = fmtTime(audio.duration);
+      }
+    }
+    musicList.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== musicList && !(t.getAttribute && t.getAttribute('data-mp3'))) t = t.parentNode;
+      var url = t && t.getAttribute ? t.getAttribute('data-mp3') : null;
+      var label = t && t.textContent ? t.textContent : url;
+      if (!url) return;
+      if (currentMp3 === url) {
+        if (audio && !audio.paused) {
+          audio.pause();
+          musicBtn.classList.remove('mw-playing');
+          setMusicNow('已暂停：' + label);
+          syncPlayBtn();
+        } else if (audio) {
+          audio.play();
+          musicBtn.classList.add('mw-playing');
+          setMusicNow('正在播放：' + label);
+          syncPlayBtn();
+        }
+        return;
+      }
+      stopAudio();
+      currentMp3 = url;
+      currentLabel = label;
+      audio = new Audio(url);
+      audio.addEventListener('loadedmetadata', updateProgress);
+      audio.addEventListener('timeupdate', updateProgress);
+      audio.addEventListener('ended', function () {
+        musicBtn.classList.remove('mw-playing');
+        currentMp3 = '';
+        currentLabel = '';
+        setMusicNow('播放结束：' + label);
+        markMusicActive('');
+        syncPlayBtn();
+      });
+      audio.play();
+      musicBtn.classList.add('mw-playing');
+      setMusicNow('正在播放：' + label);
+      markMusicActive(url);
+      syncPlayBtn();
+    });
+    /* 进度条拖动 seek：拖动不中断音频流 */
+    musicSeek.addEventListener('input', function () {
+      if (audio && audio.duration && isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = audio.duration * musicSeek.value / 1000;
+        musicCur.textContent = fmtTime(audio.currentTime);
+      }
+    });
+    /* 组件拖动：mousedown/mousemove/mouseup，限制在视口内，避开按钮与进度条 */
+    var mwDrag = null;
+    musicWidget.addEventListener('mousedown', function (e) {
+      if (e.target.closest('button') || e.target.closest('input')) return;
+      e.preventDefault();
+      var rect = musicWidget.getBoundingClientRect();
+      musicWidget.style.left = rect.left + 'px';
+      musicWidget.style.top = rect.top + 'px';
+      musicWidget.style.bottom = 'auto';
+      musicWidget.style.right = 'auto';
+      mwDrag = { dx: e.clientX - rect.left, dy: e.clientY - rect.top };
+    });
+    document.addEventListener('mousemove', function (e) {
+      if (!mwDrag) return;
+      var x = e.clientX - mwDrag.dx;
+      var y = e.clientY - mwDrag.dy;
+      x = Math.max(0, Math.min(x, window.innerWidth - musicWidget.offsetWidth));
+      y = Math.max(0, Math.min(y, window.innerHeight - musicWidget.offsetHeight));
+      musicWidget.style.left = x + 'px';
+      musicWidget.style.top = y + 'px';
+    });
+    document.addEventListener('mouseup', function () {
+      mwDrag = null;
+    });
+    /* 页面加载时恢复已保存设置 */
+    try {
+      var a = localStorage.getItem(KEY_ALPHA);
+      if (a !== null) {
+        alpha.value = a;
+        alphaVal.textContent = a + '%';
+        setVar('--glass-alpha', Number(a) / 100);
+      }
+      var o = localStorage.getItem(KEY_OPACITY);
+      if (o !== null) {
+        opacity.value = o;
+        opacityVal.textContent = o + '%';
+        setVar('--glass-opacity', Number(o) / 100);
+      }
+      var b = localStorage.getItem(KEY_BG);
+      if (b) {
+        var url = b;
+        try {
+          var obj = JSON.parse(b);
+          if (obj && obj.type === 'upload' && obj.data) url = obj.data;
+        } catch (e) {}
+        if (url) {
+          applyBg(url);
+          markActive(url);
+        }
+      }
+    } catch (e) {}
+    syncPlayBtn();
+  })();
+  </script>
+
+  <!-- ===== 隐藏彩蛋：隐秘入口 + 模拟下载中心（同步 ghpages） ===== -->
+  <div id="eggOverlay">
+    <div id="eggGlass">
+      <h3>隐秘入口</h3>
+      <div class="egg-hint">请输入通行口令</div>
+      <input id="eggPwd" type="password" placeholder="••••••••" autocomplete="off">
+      <div class="egg-err" id="eggErr"></div>
+      <button class="egg-btn" id="eggOk">进入</button>
+    </div>
+  </div>
+  <div id="eggDlOverlay">
+    <div id="eggDlHead">
+      <h2>模拟下载中心</h2>
+      <button id="eggDlBack">返回</button>
+    </div>
+    <div id="eggDlBody">
+      <table id="eggDlTable">
+        <thead><tr><th>名称</th><th>大小</th><th>操作</th></tr></thead>
+        <tbody id="eggDlTbody"></tbody>
+      </table>
+      <div id="eggDlEmpty">暂无文件</div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    var PWD = 'xx xxx';
+    var SEQ = 'wwssaaddqe';
+    var keys = '';
+    var ov = document.getElementById('eggOverlay');
+    var dl = document.getElementById('eggDlOverlay');
+    var pwd = document.getElementById('eggPwd');
+    var err = document.getElementById('eggErr');
+    var tbody = document.getElementById('eggDlTbody');
+    var empty = document.getElementById('eggDlEmpty');
+    var DLBASE = '/text/' + encodeURIComponent('download？？？') + '/';
+
+    function fmt(n) {
+      if (n >= 1073741824) return (n / 1073741824).toFixed(2) + ' GB';
+      if (n >= 1048576) return (n / 1048576).toFixed(2) + ' MB';
+      if (n >= 1024) return (n / 1024).toFixed(2) + ' KB';
+      return (n || 0) + ' B';
+    }
+    function showPwd() { keys = ''; ov.classList.add('on'); pwd.value = ''; err.textContent = ''; setTimeout(function () { pwd.focus(); }, 30); }
+    function hidePwd() { ov.classList.remove('on'); }
+    function hideDl() { dl.classList.remove('on'); }
+    function loadDl() {
+      fetch(DLBASE + 'files.json').then(function (r) { return r.json(); }).then(function (list) {
+        tbody.innerHTML = '';
+        var arr = Array.isArray(list) ? list : [];
+        empty.style.display = arr.length ? 'none' : 'block';
+        empty.textContent = '暂无文件';
+        arr.forEach(function (it) {
+          var tr = document.createElement('tr');
+          var td1 = document.createElement('td'); td1.className = 'egg-name'; td1.textContent = it.name;
+          var td2 = document.createElement('td'); td2.textContent = fmt(it.size);
+          var td3 = document.createElement('td');
+          var a = document.createElement('a'); a.className = 'egg-dl-btn'; a.textContent = '下载';
+          a.href = DLBASE + encodeURIComponent(it.name); a.target = '_blank'; a.rel = 'noopener';
+          td3.appendChild(a);
+          tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+          tbody.appendChild(tr);
+        });
+      }).catch(function () {
+        tbody.innerHTML = '';
+        empty.style.display = 'block';
+        empty.textContent = '加载失败';
+      });
+    }
+    function openDl() { hidePwd(); dl.classList.add('on'); loadDl(); }
+    function enter() {
+      if (pwd.value === PWD) { openDl(); }
+      else { err.textContent = '口令不正确'; pwd.select(); }
+    }
+    document.addEventListener('keydown', function (e) {
+      if (dl.classList.contains('on')) return;
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) {
+        if (t.id !== 'eggPwd') keys = '';
+        return;
+      }
+      if (e.key && e.key.length === 1) {
+        keys = (keys + e.key.toLowerCase());
+        if (keys.length > SEQ.length) keys = keys.slice(-SEQ.length);
+        if (keys === SEQ) showPwd();
+      }
+    });
+    document.getElementById('eggOk').addEventListener('click', enter);
+    pwd.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') enter(); });
+    ov.addEventListener('click', function (e) { if (e.target === ov) hidePwd(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { if (!dl.classList.contains('on')) hidePwd(); }
+    });
+    document.getElementById('eggDlBack').addEventListener('click', hideDl);
+  })();
+  </script>
+
+  <!-- ===== 导航栏搜索下拉（同步 ghpages） ===== -->
+  <div id="eggSearchWrap" hidden>
+    <div id="eggSearchResults"></div>
+    <div id="eggSearchEdge" hidden></div>
+  </div>
+
+  <script>
+  (function () {
+    var box = document.getElementById('eggSearchBox');
+    var btn = document.getElementById('eggSearchBtn');
+    var inp = document.getElementById('eggSearchInput');
+    var wrap = document.getElementById('eggSearchWrap');
+    var res = document.getElementById('eggSearchResults');
+    var edge = document.getElementById('eggSearchEdge');
+    var INDEX_URL = '/search-index.json';
+    var indexData = null;
+    if (!box || !btn) return;
+
+    function isOpen() { return box.classList.contains('active'); }
+    function open() {
+      box.classList.add('active');
+      setTimeout(function () { inp.focus(); }, 200);
+    }
+    function close() {
+      box.classList.remove('active');
+      wrap.hidden = true;
+    }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (isOpen()) { close(); } else { open(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!isOpen()) return;
+      if (box.contains(e.target)) return;
+      close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen()) close();
+    });
+    function loadIndex(cb) {
+      if (indexData) return cb(indexData);
+      fetch(INDEX_URL).then(function (r) { return r.json(); }).then(function (d) {
+        indexData = d || []; cb(indexData);
+      }).catch(function () { cb(null); });
+    }
+    function run() {
+      var kw = inp.value.trim();
+      res.innerHTML = '';
+      if (!kw) { wrap.hidden = true; return; }
+      wrap.hidden = false;
+      edge.hidden = false;
+      edge.textContent = '在 Edge 里搜索「' + kw + '」';
+      loadIndex(function (data) {
+        if (!data) {
+          res.innerHTML = '<div class="eggsearch-none">索引加载失败</div>';
+          return;
+        }
+        var k = kw.toLowerCase();
+        var m = data.filter(function (it) {
+          return (it.title && it.title.toLowerCase().indexOf(k) >= 0) ||
+                 (it.kw && it.kw.toLowerCase().indexOf(k) >= 0);
+        });
+        if (!m.length) {
+          res.innerHTML = '<div class="eggsearch-none">未找到相关页面</div>';
+          return;
+        }
+        m.forEach(function (it) {
+          var a = document.createElement('a');
+          a.href = it.path;
+          var s = document.createElement('span'); s.textContent = it.title;
+          var p = document.createElement('span'); p.className = 'eggsearch-path'; p.textContent = it.path;
+          a.appendChild(s); a.appendChild(p);
+          res.appendChild(a);
+        });
+      });
+    }
+    inp.addEventListener('input', run);
+    edge.addEventListener('click', function () {
+      var kw = inp.value.trim();
+      if (!kw) return;
+      window.open('https://www.bing.com/search?q=' + encodeURIComponent(kw), '_blank');
+    });
+  })();
+  </script>
+
+  <script>
+  (function () {
+    function init() {
+    function makePad(buttons) {
+      var el = document.createElement("div");
+      el.className = "touch-pad";
+      document.body.style.paddingBottom = "96px";
+      buttons.forEach(function (b) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tbtn";
+        btn.textContent = b.label;
+        if (b.hold) {
+          var timer = null;
+          function start(e) { e.preventDefault(); b.fire(); if (b.repeat) {
+            timer = setInterval(b.fire, 90); } }
+          function end(e) { e.preventDefault(); if (timer) { clearInterval(timer); timer = null; }
+            if (b.release) { b.release(); } }
+          btn.addEventListener("touchstart", start, { passive: false });
+          btn.addEventListener("touchend", end, { passive: false });
+          btn.addEventListener("touchcancel", end, { passive: false });
+          btn.addEventListener("mousedown", start);
+          btn.addEventListener("mouseup", end);
+          btn.addEventListener("mouseleave", end);
+        } else {
+          function tap(e) { e.preventDefault(); b.fire(); }
+          btn.addEventListener("touchstart", tap, { passive: false });
+          btn.addEventListener("click", tap);
+        }
+        el.appendChild(btn);
+      });
+      return el;
+    }
+    function docKey(code, type) {
+      document.dispatchEvent(new KeyboardEvent(type || "keydown", { code: code, bubbles: true, cancelable: true }));
+    }
+    function winKey(key, type) {
+      window.dispatchEvent(new KeyboardEvent(type || "keydown", { key: key, bubbles: true, cancelable: true }));
+    }
+
+    /* 音乐播放器：手机端默认收起为小条，独立 toggle，不遮挡底部按键 */
+    var widget = document.getElementById("musicWidget");
+    if (widget) {
+      var mq = window.matchMedia("(max-width: 820px)");
+      var head = widget.querySelector(".mw-head");
+      var toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "mw-toggle";
+      toggle.title = "收起/展开播放器";
+      function setCollapsed(on) {
+        widget.classList.toggle("mw-collapsed", on);
+        toggle.textContent = on ? "展" : "收";
+      }
+      toggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        setCollapsed(!widget.classList.contains("mw-collapsed"));
+      });
+      head.appendChild(toggle);
+      if (mq.matches) { setCollapsed(true); }
+      mq.addEventListener("change", function () {
+        setCollapsed(mq.matches);
+      });
+    }
+
+    var dino = document.getElementById("game");
+    if (dino) {
+      dino.addEventListener("touchstart", function (e) {
+        e.preventDefault(); docKey("Space");
+      }, { passive: false });
+      var shell = document.querySelector(".game-shell") || dino.parentNode;
+      var pad = makePad([
+        { label: "跳", fire: function () { docKey("Space"); } },
+        { label: "蹲", hold: true, repeat: false,
+          fire: function () { docKey("ArrowDown"); },
+          release: function () { docKey("ArrowDown", "keyup"); } }
+      ]);
+      shell.appendChild(pad);
+    }
+
+    var tetris = document.getElementById("boardCan");
+    if (tetris) {
+      document.querySelector(".t-wrap").appendChild(makePad([
+        { label: "←", fire: function () { winKey("ArrowLeft"); } },
+        { label: "→", fire: function () { winKey("ArrowRight"); } },
+        { label: "旋", fire: function () { winKey("ArrowUp"); } },
+        { label: "降", hold: true, repeat: true,
+          fire: function () { winKey("ArrowDown"); } },
+        { label: "落", fire: function () { winKey(" "); } }
+      ]));
+    }
+
+    /* 暗渊回廊：方向键移动（按住持续、松开停止），点画布朝触摸点攻击 */
+    var abCan = document.getElementById("abCan");
+    if (abCan) {
+      function moveBtn(label, key) {
+        return { label: label, hold: true, repeat: false,
+                 fire: function () { winKey(key); },
+                 release: function () { winKey(key, "keyup"); } };
+      }
+      var movePad = makePad([
+        moveBtn("↑", "ArrowUp"), moveBtn("↓", "ArrowDown"),
+        moveBtn("←", "ArrowLeft"), moveBtn("→", "ArrowRight")
+      ]);
+      movePad.classList.add("ab-move");
+      var gameBox = document.querySelector(".game-box");
+      gameBox.parentNode.insertBefore(movePad, gameBox.nextSibling);
+
+      function tp(e) { return e.touches[0] || e.changedTouches[0]; }
+      function toCan(type, t) {
+        abCan.dispatchEvent(new MouseEvent(type,
+          { clientX: t.clientX, clientY: t.clientY, button: 0, bubbles: true, cancelable: true }));
+      }
+      abCan.addEventListener("touchstart", function (e) {
+        e.preventDefault(); toCan("mousedown", tp(e));
+      }, { passive: false });
+      abCan.addEventListener("touchmove", function (e) {
+        e.preventDefault(); toCan("mousemove", tp(e));
+      }, { passive: false });
+      function endAtk(e) {
+        e.preventDefault();
+        window.dispatchEvent(new MouseEvent("mouseup", { button: 0 }));
+      }
+      abCan.addEventListener("touchend", endAtk, { passive: false });
+      abCan.addEventListener("touchcancel", endAtk, { passive: false });
+    }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  })();
+  </script>
+
+  <script id="fx-polish-js">
+  (function () {
+    "use strict";
+    var ov = document.getElementById("eggOverlay");
+    var dl = document.getElementById("eggDlOverlay");
+    if (!ov && !dl) return;
+
+    var gl = document.createElement("div");
+    gl.id = "fxGlitch";
+    gl.innerHTML = '<div class="fx-scan"></div><div class="fx-rgb"></div>' +
+                   '<div class="fx-code"></div><div class="fx-title">SYSTEM BREACH</div>';
+    document.body.appendChild(gl);
+    var codeEl = gl.querySelector(".fx-code");
+    var timer = null;
+    var busy = false;
+
+    function randCode() {
+      var chars = "01ABCDEF#$%&@!?<>/|=+*{}[]";
+      var out = "";
+      for (var i = 0; i < 1400; i++) {
+        out += chars.charAt(Math.floor(Math.random() * chars.length));
+        if (i % 72 === 71) { out += "\n"; }
+      }
+      return out;
+    }
+    function paint() { codeEl.textContent = randCode(); }
+
+    function glitch(ms, done) {
+      paint();
+      gl.classList.add("on");
+      timer = setInterval(paint, 70);
+      setTimeout(function () {
+        clearInterval(timer);
+        timer = null;
+        gl.classList.remove("on");
+        if (done) { done(); }
+      }, ms);
+    }
+
+    function watch(el, hideClass, ms) {
+      if (!el) { return; }
+      new MutationObserver(function () {
+        if (busy || !el.classList.contains("on")) { return; }
+        busy = true;
+        document.body.classList.add(hideClass);
+        glitch(ms, function () {
+          document.body.classList.remove(hideClass);
+          busy = false;
+        });
+      }).observe(el, { attributes: true, attributeFilter: ["class"] });
+    }
+    watch(ov, "fx-hide-egg", 1100);
+    watch(dl, "fx-hide-dl", 1300);
+
+    /* 搜索 / 设置：收起动画 */
+    function watchHide(el) {
+      if (!el) { return; }
+      var closing = false;
+      new MutationObserver(function () {
+        if (closing || !el.hidden) { return; }
+        closing = true;
+        el.hidden = false;
+        el.classList.add("fx-closing");
+        setTimeout(function () {
+          el.hidden = true;
+          el.classList.remove("fx-closing");
+          setTimeout(function () { closing = false; }, 0);
+        }, 190);
+      }).observe(el, { attributes: true, attributeFilter: ["hidden"] });
+    }
+    watchHide(document.getElementById("eggSearchWrap"));
+    watchHide(document.getElementById("glassPop"));
+
+    /* 音乐列表：展开后若超出屏幕底部，把整个播放器上移，背景随之包住列表 */
+    var mw = document.getElementById("musicWidget");
+    var ml = document.getElementById("musicList");
+    var mb = document.getElementById("navMusicBtn");
+    if (mw && ml && mb) {
+      function place() {
+        if (ml.hidden) { return; }
+        var r = mw.getBoundingClientRect();
+        var over = r.bottom - (window.innerHeight - 12);
+        if (over > 0) {
+          var top = parseFloat(window.getComputedStyle(mw).top);
+          if (!isFinite(top)) { top = r.top; }
+          mw.style.top = Math.max(8, top - over) + "px";
+          mw.style.bottom = "auto";
+        }
+      }
+      mb.addEventListener("click", function () { setTimeout(place, 0); });
+      window.addEventListener("resize", function () { if (!ml.hidden) { place(); } });
+    }
+  })();
+  </script>
+
+  <main class="scp5k-wrap">
+<div class="scp5k-bar">
+  <a href="/scp.html">← SCP 档案馆</a>
+  <span class="sep">/</span>
+  <span>SCP-3001 · 红现实</span>
+  <span class="spacer"></span>
+  <a href="https://scp-wiki-cn.wikidot.com/scp-3001" target="_blank" rel="noopener">原文</a>
+  <a href="#top" id="scp5kTop">↑ 顶部</a>
+</div>
+<div class="scp5k-paper">
+<div class="sheet">
+<header class="masthead">
+<div class="brandrow">
+<div class="brand"><b>SCP 基金会</b><span class="dot">·</span><span class="motto">控制 · 收容 · 保护</span></div>
+<div class="brand" style="letter-spacing:.18em">档案 / SCP-3001</div>
+</div>
+<div class="titleblock">
+<div class="kicker">异常项目档案 · 个人录音记录</div>
+<h1 class="title"><span class="n">SCP-3001</span></h1>
+<div class="rating"><span class="rate-label">评分</span><span class="rate-val"><b>+819</b> <i>−X</i></span></div>
+</div>
+<div class="metagrid">
+<div class="metacell"><span class="mlabel">项目编号</span><span class="mval mono">SCP-3001</span></div>
+<div class="metacell"><span class="mlabel">项目等级</span><span class="stamp">Euclid</span></div>
+<div class="metacell"><span class="mlabel">归档</span><span class="mval">红现实 · 记录 1–5 · 5 年 11 月 21 天</span></div>
+</div>
+</header>
+<div class="frame">
+<aside class="rail">
+<h2>目录</h2>
+<nav class="railnav">
+<a class="navitem" href="#brief"><span class="nid">00</span><span class="ntype">文档总述</span></a>
+<a class="navitem nav-journal" href="#log1"><span class="nseq">01</span><span class="nid">第 1 节</span><span class="ntype">录音</span></a>
+<a class="navitem nav-journal" href="#log2"><span class="nseq">02</span><span class="nid">第 2 节</span><span class="ntype">录音</span></a>
+<a class="navitem nav-journal" href="#log3"><span class="nseq">03</span><span class="nid">第 3 节</span><span class="ntype">录音</span></a>
+<a class="navitem nav-journal" href="#log4"><span class="nseq">04</span><span class="nid">第 4 节</span><span class="ntype">录音</span></a>
+<a class="navitem nav-journal" href="#log5"><span class="nseq">05</span><span class="nid">第 5 节</span><span class="ntype">录音</span></a>
+<a class="navitem nav-file" href="#recover"><span class="nseq">06</span><span class="nid">回收</span><span class="ntype">现场</span></a>
+</nav>
+</aside>
+<main class="document">
+<section class="brief" id="brief">
+<div class="clause"><h2>特殊收容措施</h2><p>为防止再度意外进入SCP-3001，基金会将利用新研制的安保设备，升级或改造现有的一切现实扭曲技术，以阻止C类“破碎入口”虫洞的创建。虽然SCP-3001的信息可供任何希望了解的人员查阅，不限安全等级，但若想要参与SCP-3001及其相关技术的研究和实验，需获三级及以上权限，并得到Site-120、121、124和133授予的特别许可。</p></div>
+<div class="clause"><h2>描述</h2><p>SCP-3001是一个假定的悖论性“非次元”平行/口袋空间，可通过创建瞬时C类“破碎入口”虫洞<sup class="fn"><a href="#fn1">1</a></sup>抵达。虽被视为可无限延伸的平行宇宙，但SCP-3001中几乎没有任何物质，并且具有约为0.032的极低休谟水平<sup class="fn"><a href="#fn2">2</a></sup>，与凯杰尔现实定律中休谟与时空的关系不符。这一现象导致其内部的物质以非常低的速率腐坏，即使在受到一般而言足以致命的损伤的情况下，其生物/电子功能仍不受影响。模拟测试表明，有机体若保留40%以上的脑组织，即使失去70%以上的身体组织仍能维持生命。然而，长时间暴露将使得上述物质的休谟水平逐渐接近SCP-3001本身，进一步导致该物质自身的休谟场崩溃，造成严重的组织/结构损毁。</p><p>SCP-3001于2000年1月2日在Site-120（一个专门用于测试并收容现实扭曲技术的设施）初次被发现。Site-120时任首席研究员罗伯特·斯克兰顿博士及其妻子安娜·朗博士正在开发一名为“朗-斯克兰顿稳定器”（LSS）的实验装置。在意外地震破坏Site-120现实实验室A中数个运作中的LSS后，斯克兰顿博士被传送至SCP-3001。</p><p>起初，斯克兰顿博士被推定死亡，但他至少在SCP-3001中生存了5年11月零21天。在此期间，他使用一个通过C类“破碎入口”虫洞带入且出于某种原因仍在运作的LSS控制面板，记录他在SCP-3001内的经历与观察。在一次对改进版现实扭曲技术的测试中发生预料之外的副作用导致面板返回，而其中的记录随后被回收；这些记录是对SCP-3001研究的基础。尽管正在开发新技术，但对斯克兰顿博士的搜寻和重整始终未果。如果他仍然存活，其身体和精神状况都是未知的。<em>[关于搜寻斯克兰顿博士的更多信息，请参阅伦理委员会的审查报告。]</em>以下抄录的是斯克兰顿博士的记录。</p></div>
+</section>
+<div class="archive-bar">
+<span class="ab-label">斯克兰顿博士记录</span>
+<span class="ab-note">2000-01-13 起 · 共 5 节 · 已由 LSS 控制面板回收</span>
+</div>
+<article class="entry entry-log entry-journal" id="log1">
+<header class="entry-head"><span class="etype">录音记录</span><span class="eid">第 1 节</span></header>
+<p><em>[最初八天内，斯克兰顿博士未有任何清晰/连贯的话语，此间他不断经历恐慌、混乱与愤怒，似乎正试图从SCP-3001中寻找出路。他终于在第十一天时靠近了记录装置，但没有意识到记录仪已经运行了数小时。]</em> 
+……</p>
+<p>姓名，罗伯特·斯克兰顿。年龄，39岁。生日，1961年9月19日。</p>
+<p>喜欢的颜色，蓝色。 
+喜欢的歌曲，《活在祈祷中》。 
+妻子……安娜……</p>
+<p>安娜……</p>
+<p>姓名，罗伯特·斯克兰顿。年龄，39岁。生日，1961年9月19日。</p>
+<p>喜欢的颜色，蓝色。 
+喜欢的歌曲，《活在祈祷中》。 
+妻子，安娜，她有双碧绿的眼睛，我很爱她。</p>
+<p>姓名，罗伯特·斯克兰顿。年龄，39岁。生日，1961年9月19日。</p>
+<p>喜欢的颜色，蓝色。 
+身高，179厘米。 
+体重，85公斤。 
+妻子，安娜。安娜，对不起。</p>
+<p>姓名，罗伯特·斯克兰顿。年龄，39岁。生日，1961年9月19日。</p>
+<p>喜欢的颜色，蓝色。 
+我妻子名叫安娜，我们于1991年8月12日举行了婚礼。 
+希望她现在一切安好。 
+她一定没事的，她不会有事的。</p>
+<p>罗伯特，斯克兰顿，39。安娜，蓝色，妻子。拜托……求您，神啊，拜托……</p>
+<p>安娜……安娜……安娜波班娜……安娜波班娜</p>
+<p>这是……这是什么？<em>[推测斯克兰顿博士此刻注意到了录音装置指示灯的闪光。]</em></p>
+<p>我操，这是在录音？</p>
+<p><em>[金属撞击声]</em></p>
+<p><em>[声音极度颤抖和恐慌]</em>我的名字，是罗伯特·斯克兰顿，对，没错，我的名字是，罗伯特·斯克兰顿，曾是基金会Site-120的研究员。那已经是……我不知道，实际上我……我不记得了。我……我估计已经有十来天了吧，但是，我 – 我，我不是，我不能……哦上帝啊有谁能听见我的声音吗？我不知道发生了什么，我 – 我不知道我现在在哪儿，啊，请，请问有人在吗？！你好？！有人吗？！<strong>有人吗？！</strong></p>
+<p>没人听得见我。天啊，天啊，天啊。操你妈，操你妈，操你妈，操你妈，<strong>操你妈</strong>。</p>
+<p>这玩意怎么就他妈还在录音，它不可能还能用，它<strong>绝不可能</strong>还能用，那这他妈怎么回事？！我得 – 神啊，我得，我得……知道，我……能在这里讲多久，我想记录仪上有个 – 有个，有个旋钮或者什么东西，我 – 我，我看不到任何东西，我只能看到红灯一闪一闪的，它旁边我没看到任何开关……</p>
+<p>我很饿。</p>
+<p>也很渴，我觉得我应该死于脱水了，但是……我不知道。</p>
+<p>嗨，小红灯，能跟我聊聊吗？能让我……和安娜说说话吗？你好？</p>
+<p>我找到了操控装置。</p>
+<p><em>两周，三天，四十七小时，五十八分钟。</em></p>
+<p><em>两周，三天，四十七小时，五十八分钟。</em></p>
+<p>两周，三天，七小时，五十八分钟。</p>
+<p><em>两周，三天，七小时，五十八分钟。</em></p>
+<p>哦……天啊。</p>
+<p><strong><em>回放错误。回放错误。回放错误。</em></strong></p>
+<p>我也不知道我他妈在哪，但我现在已经可以肯定……我不用吃东西也可以活下去。这很……很疼，但是……目前我觉得我不会死……所以……我……我可以不用着急……我猜，我……也许会发生什么奇迹，然后我就出去了。呵，别做梦了，罗伯特。嗯，我……我有点累，我要睡一觉了。</p>
+<p><em>三周，四天，十九小时。</em></p>
+<p>我口袋里有一张安娜的照片。我都差点忘了。小红灯，让我看看她的脸好吗？只一小会儿就好，我只是……我只是想再看看她。</p>
+<p>嗨，安娜，我还在里面，我还在里面，我会回去的，等我好吗？</p>
+<p><em>两个月，四天，三小时。</em></p>
+<p>……嗨，这里是罗伯特，对，我 – 我这几周来都没说过啥，哈。哈哈哈哈……哈哈哈哈……呃……哈……</p>
+<p>抱歉，我得冷静，调整一下呼吸。</p>
+<p>我最近一直……一直很忙，我试着了解我所处的地方。我的监狱。属于我自己的国度。呵，罗伯特王。上帝啊我都发臭了，这个该死的地方甚至不通风？恶臭之王罗伯特，你是个<strong>他妈的操蛋的屁的</strong>国王。</p>
+<p>……实在抱歉，我，我得保持专业修养。我会……我当然会回来的，让我先休息一下吧。</p>
+<p>……好了，现在开始。<em>[深呼吸]</em></p>
+<p>我的名字是……罗伯特·斯克兰顿，我曾是Site-120的研究员，那是个致力于研究各种现实扭曲类SCP的设施，目的是为面对这些异常的威胁，开发更为先进的措施。</p>
+<p>最后……小红灯，跟我说句话吧。</p>
+<p><em>两个月，八天，十六小时。</em></p>
+<p>小红灯说得对。我被困在一个我想是空的口袋次元之中，并且孤身一人。是啊……一个人，就我一个人。</p>
+<p>我将这里称作SCP……我不知道，我不晓得我们在哪儿，去他妈的。我不知道过去发生了什么……小红灯，拜托了，再来一次。</p>
+<p><em>两个月，八天，十六小时。</em></p>
+<p>但是……现在也没人和我争这些了，此时此刻……我也只能对这个控制面板说话来打起精神。我……我得保留些记录，将来可能会有哪个倒霉的混蛋落得跟我一个下场，亦或许……如果我能将它送出去，也许，也许能阻止类似事情的发生。这就是我现在所能做的一切了，而且我也真的需要点盼头，哈哈哈哈……</p>
+<p>……所以，嗯，罗伯特……斯克兰顿，为了今后的研究……记录一个新SCP。这想法挺不错。那就开始吧！</p>
+</article>
+<article class="entry entry-log entry-journal" id="log2">
+<header class="entry-head"><span class="etype">录音记录</span><span class="eid">第 2 节</span></header>
+<p>……</p>
+<p><em>两个月，十一天，十小时。</em></p>
+<p>项目编号，SCP – 我他妈懒得管了。</p>
+<p>项目等级，Euclid，差不多，但我不确定，将来可能随时更新一下，我得多了解了解。</p>
+<p>特殊收容措施，天啊我的声音听起来好干……呃……我不知道我们能不能……收容这个地方。它……绝对不在地球上，说实话我也不知道它到底在哪儿。我……我认为它和稳定器原型有点关系……稍后我会解释一下的。好……嗯……对了，我不觉得它被创造后还可以……收容。不，不，这词不对，呃……进入，嗯，进入比较好。我是因为一些非常糟糕的现实扭曲事故才进入了这里，并且……不，不，罗伯特，别这样，你可无法肯定这里没有出口……噢……活在祈祷中……中途……到这里，咳咳。</p>
+<p><em>两个月，十一天，十八小时。</em></p>
+<p>所以……等等，啊不，描述，罗伯特，坚持格式……这个地方……我想这里是某种现实裂缝。这里一片漆黑，真的很黑，这个记录我语音的小红灯是此处唯一可见光。伸手不见五指，甚至看不到控制面板。我将这光作为中心参照物，来计算我向某个方向走了多少步。我还从没走过百步以上，我实在是……太害怕了。呃，我很好奇我的头发现在有没有变白？我甚至看不出它是什么颜色了。说到这儿，我的头皮有些发痒，不在意的话还好，那没关系，只是我觉得……脸上也有点刺痛，这是为什么呢。</p>
+<p><em>两个月，十五天，四小时。</em></p>
+<p><em>两个月，十五天，四小时。</em></p>
+<p>好吧……噢……我 – 我需要休息一下，耶稣，上帝，狗屁不如，天……操，操，操。我……刚发现这地方有个新性质。一直以来我都在想，我可能是走在……某种……平地上，可以这么说。只要我看得见我都会盯着小红灯，这样似乎可以走得笔直。天，我的脑袋里边还是嗡嗡的，肾上腺素好像还没失效……但是，如果我的假设是正确的，这里的确是现实中的……虚空，那就根本不会有路让我走。现在想来，我一直在这里，感觉像是……走路，但也可说是在什么东西里面游泳。这里的物质很厚重，形态适宜，有……压力感。好吧我知道这术语不准确，管他妈的，这地方根本就他妈不按套路出牌，我也尽力去理解它了，好吗？！</p>
+<p>天啊……抱歉。</p>
+<p>所以，我能提出的最佳比喻就是……我正行走在浓稠的黑色凝胶之中。它有足够的张力让我能保持在一个……“面”上，但是如果我……想让身体下沉，我也可以做到。等一下。等等，等等，等等，等等，稍等，我想……我想我得测试一下，我会回来的。</p>
+<p><em>两个月，十七天，两小时。</em></p>
+<p>导航很大程度上受到……向一定方向前进的主观冲动影响。所以，这里绝对不是一个完整的现实裂缝，至少根据我和安娜的理论不是。如果 – 如果它是的话，我应当根本无法移动，因为不存在移动的空间。可以的，很好，很好，这比以前更能说通了，好啊罗伯特，干得好，居然能想到这……仔细想想，我在那个面上走开走回小红灯的时候就该意识到的。这也解释了我为什么没有因脱水或饥饿而死，因为时间基本不走。嗯是这样，然后，我就站在小红点旁边，直接……向“下”沉。好了，就从这里开始，想象小红灯是某个3D空间的原点……我就直接……“降”了下来，嗯对，没错，然后……然后我就能向“上”回到小红灯的地方。我甚至还能“飞”过小红灯。这里的运动极为缓慢，就像我所说过的，凝胶，我能想到最好的比喻。</p>
+<p><em>两个月，二十二天，三小时。</em></p>
+<p>报告更新，红，<strong>长官</strong>！哈哈哈，来啊，红，点亮它（放轻松）哈！双关语真有意思……来，红，笑一个，这真有趣！</p>
+<p>……</p>
+<p>……好吧，不管了，咳咳。</p>
+<p>这地方基本不遵循凯杰尔现实定律里的那些参数。我说“基本”，意思是，真的就是基本不。我很确定我没算错，但是……等等，我得再检查一下。</p>
+<p>耶稣啊，嗯，嗯，肯定没算错。嗯，这地方……如果我们用标准的休谟尺度来衡量，我很确定我所处的这一现实的休谟场是……零点……零四……左右。是的，没错，就这样，千真万确，真他妈低，所以……就像我上面说的那样，时空存在于极微小的尺度之上，所以从生物学的角度来说，我不会因为营养不良被打下鬼门关啥的，但这也意味着……说实话我也不知道这意味着什么……</p>
+<p>……</p>
+<p>接着上次那块讲。我……我不知道我的生理指标在这样低水平的休谟场中会如何反应，我大部分时间都在高于平均值的休谟场里搞研究，而我们测试的那些现实扭曲者从来没有低于0.8的场。这……这将是第一次，史无前例的第一次。我记得Site-133中的“普罗梅尔杀手”，他们这样称呼它就是因为它打破了先前对于休谟指数下限的理论推定。那台昂贵又奇怪的机器将一个小区域的指数降到了0.4，而0.05……嗯。</p>
+<p>我在说谎，我说了谎，最后一条日志……我……我欺骗了我自己。我的身体和……这小红灯……是这里最真实的东西。这意味着……随着时间的推移……休谟指数将再度平衡，并且……我 – 我现在要走了，我还要再做些推算。红，安娜，请注意我这里用到了凯杰尔第二，第三和第四定律，明白吗？将……将0.05代入环境数值，我的外部场值约在1-1.4之间，使用第二定律进行误差校正，我的内部……内部……呃……哦，我还没搞定这个。</p>
+<p>我是真实的，我真实存在，超级真实，极度真实的人存在于没有真实的世界。</p>
+<p>你像往常一样毫无幽默感，红。我和你说LSS呢，红。我们被送到这儿的时候，我想……我想我们的现实已被提高了一个档次。红，你在课上没有好好听讲吗？嘿，别跟我耍小聪明，红，好了，重点是，LSS的波动使我们升到……到……</p>
+<p><em>两个月，十八天，七小时。</em></p>
+<p>不，红，你他妈扯淡，你肯定用错了凯杰尔第三定律方程。由于把我们扔到这来的LSS发生故障，此刻我们的指数介于2.2至3.6之间，是的，这很好红，这非常好，因为这意味着我们有比想象中还要多的时间来……来……对，红，来他妈的<strong>等死</strong>，是吧？！</p>
+<p><em>两个月，二十四天，五小时。</em></p>
+<p>大约三年或四年，如果……如果我不多折腾的话。要是 – 要是我有台LSS在这儿，我或许能拖延到……八年，大概吧，这是最好的情况……但是我……我得，我……我知道……但是……但……三年，三年，再之后就没有回头路了。哈。哈哈哈哈哈。到时候我应该……我总应该搞清楚点什么的。我想最近一段时间我还能过的相当不错……至少……不，不，我不能坐以待毙……我得想想办法……</p>
+<p>安娜，我们该怎么办？我需要你的帮助，亲爱的。那种……挥之不去的刺痛……是我的休谟场正在扩散……我的，我的现实正缓慢消散……三年，我得在三年内稳定自己。</p>
+<p>我一直在想……安娜和我有这么一个理论……即使休谟场很低，但它还是个休谟场。正因为它的水平如此之低，休谟的扩散应该需要一段时间。所以现在如果……如果我可以……收容……重新利用这些场，使其蔓延传播的速率减缓……我可以……我也可以……这还只是一种理论，但……值得一试，不过这意味着……</p>
+<p>嘿，红，我……我现在可能该走了。我得测试些东西，你不能随我一起。我……我很抱歉。不，不，红，我真的，<em>真的</em>很抱歉，我想让你跟我一起，我想，但是……如果我们待在一起，扩散速度会加快……我们需要尽可能多地争取时间，我要多了解这个地方，你则得确保所有信息都存在你的头脑中。这……红，来吧，你 – 你会没事的红。我知道你会的，你很坚固，比我更强大……就一会儿，红，但是我得看看能不能找到让我们活久些的方法，甚至能让我们离开这里。如果我可以收集足够多的信息，也许能找到离开的方法。不，不，我不确定，但我得搞明白。红，我们说到有可能出去，对吧？是的，这是个空隙。间隙总会有个终点的，就像峡谷两边的峭壁一样，你明白吗？我需要找到那面墙，然后，然后我就可以……</p>
+<p>……</p>
+<p>抱歉，红，希望归来时我们仍是朋友。</p>
+<p>……</p>
+<p>我 - 我走了，我很快就会回来的。</p>
+<p>……</p>
+</article>
+<article class="entry entry-log entry-journal" id="log3">
+<header class="entry-head"><span class="etype">录音记录</span><span class="eid">第 3 节</span></header>
+<p><em>六个月，十天，五小时。</em></p>
+<p>你好，小红灯，我们有阵子没见了。</p>
+<p>你知道……回想一下……我不知道我当时是因为什么鬼东西搞得那么兴奋。这个地方是……天哪，这里，这鬼地方简直他妈的……是地狱。</p>
+<p>这儿没有边界。只有向前。向前。继续向前。</p>
+<p>我他妈朝着同一个方向走了两，个，月。上帝啊，我他妈够傻的，为什么我觉得我能离开？我就跟那些以为地平线就是世界尽头的欧洲佬一样愚蠢。真他妈傻逼，罗伯特，傻逼，真—真—<strong>呃啊啊啊啊啊啊啊啊啊啊啊——</strong></p>
+<p>如果我一直往下的话，是不是就能从底下出去？</p>
+<p><em>十个月，28天，15小时。</em> 
+没有底。还有，操你妈，红。</p>
+<p>对不起，红，别离开我，抱歉我把你关了，回来，拜托——</p>
+<p>……今天我40岁了，生日快乐，罗伯特。</p>
+<p>我是被收养的，你知道吗？嗯，我父母把我放到盒子里，扔街边上，有对美国夫妇捡到了我，所以我的名字不太中国。我甚至不知道我原来的姓氏。我只是想和你分享一下罢了。你呢，红？</p>
+<p>1988年安娜和我在站点里碰面了。上帝啊，当年她真美。现在的她也是。就看看我们的眼睛吧，她的眼睛多么动人。我的眼睛是灰色的，乏然无味，而她的……上帝啊真是太美了。你觉得……你觉得她会担心我吗，小红灯？她还在找我吗？</p>
+<p>你知道吗，红，你是个很好的听众，但我从没听你谈起过自己。来吧，不要害羞，反正周围没人，对吧，哈哈哈，对吧？哈哈哈……哈哈哈哈……</p>
+<p>“抱歉，罗伯特，恐怕我不能这样做。”哈哈哈，红，你真好笑。</p>
+<p>你结婚了吗？有孩子吗？有家人吗？女朋友？男朋友？告诉我吧，红，我不会对你有偏见的，请……跟我说点什么吧，<em>求你了</em>。上帝啊，我头疼。我的脚也失去知觉了。</p>
+<p>小时候我在漫画店工作，当年的物价可真便宜，而且每周结束还能得到免费的漫画书。我最喜欢蜘蛛侠了。</p>
+<p>我在街边上，盒子里。</p>
+<p>我……我操……不，不不，不不，不，不，不，不，红，你看到我的照片了吗？照片红，安娜的照片，到哪儿去了 – 回来，回来 – 哪里，哪里 – 安娜！<strong>安娜！安娜！</strong>在哪里 – 不，不，不，不不，天哪，请别这样，拜托别这样，再怎样也不要，<strong>拜托。</strong></p>
+<p>她正在褪色，她正在褪色，拜托安娜，别这样，求求你，回来，亲爱的，留在这儿，这太快了，来得<strong>太快了</strong>，我的计算不会出错，<strong>不会出错，你会没事的。安娜，安娜，</strong>我不能失去你，回来安娜，亲爱的，甜心，安娜求你了。我需要你，我需要你，拜托，拜托别离开我，我在这儿，我还在这儿，<strong>红，帮帮我！</strong>安娜，别，别走，别走——</p>
+<p>黑发，绿眼睛，160。黑发，绿眼睛，160。黑发，绿眼睛，160。黑发，绿眼睛，160。黑发，绿眼睛，160。黑发，绿眼睛，160。黑发，绿眼睛，160。黑发，绿眼睛，160。黑发，绿眼睛，160。<em>[斯克兰顿博士重复此句三个小时。]</em></p>
+<p>我和安娜在1991年结婚了。由于工作我们没法穿上最好的西装和礼服，但是我们看起来都很不错。当然，安娜更加美丽。我们跳啊跳，每晚共舞，就这么过了整整一个礼拜。即使是我这种工作也有时间享受蜜月……所以，来吧红，我们交交心，你尽管说，击个掌。<em>来啊。来啊，红。</em></p>
+<p><em>一年，两个月，二十七天。</em></p>
+<p>…… 
+……</p>
+<p>啊啊啊啊啊啊啊啊——</p>
+<p><em>[接下来的录音只是控制面板自动播放时间，间隔一至三天，有时空缺数月；偶尔混杂了斯克兰顿博士的啜泣、尖叫与自语，此类录音持续至时间读数达到两年，七个月，二十八天。之后两个月内没有任何声音。]</em></p>
+</article>
+<article class="entry entry-log entry-journal" id="log4">
+<header class="entry-head"><span class="etype">录音记录</span><span class="eid">第 4 节</span></header>
+<p>…… 
+……</p>
+<p><em>[斯克兰顿博士的声音现在明显失真，据推测此为终于出现在他与控制面板之上的现实崩溃迹象。]</em></p>
+<p>罗伯特……冷，我……我感觉不到我的腿了，我想……我开始……到了这个地步……谈起……低休谟场……扩散……平衡……一堆……愚蠢的……垃圾……</p>
+<p>我不知道这儿还有什么是真的。妈的，我都不确定我是不是真的。或者……什么东西……差不多的什么东西……如果……如果我真的要这样离开这儿，我 – 我……我不想死。我不想死，哦。<em>神啊</em>我不想死……</p>
+<p>我沿着一条斜线，跑了六个月，我还向下……不我只是再下了一次……大概……八个月。还不见底，红，还不见底。</p>
+<p>你最近在做什么，红？一直在听我讲话吗？你这顽固的小家伙，红……</p>
+<p>露西。</p>
+<p>嗯，红？抱歉，我刚刚一定是睡着了。你想听什么？哦……对不起，我 – 我试着回忆一下……</p>
+<p>露西。如果我们有孩子的话就会这么叫她。露西·斯克兰顿，露西·朗，安娜和我都觉得这是个好名字。我 – 我 – 不，红，我……我不记得曾经起过一个男孩名……</p>
+<p>“早上好……早 – 早安，我们聊了……一整……”</p>
+<p>我的妈，我跳踢踏舞很菜的。现在根本感觉不到我的脚。好吧，<em>你</em>再试试，红。</p>
+<p>凯杰尔定律说休谟场会扩散，凯杰尔定律说如果继续这样下去，我的蛋蛋也要掉了。</p>
+<p>“安娜……安娜波班娜……”<sup class="fn"><a href="#fn3">3</a></sup>呃，她讨厌那首歌，我总喜欢用这戏弄她，“安娜……安娜波班娜（Anna bo banna）香蕉（banna）……香蕉，香蕉美人蕉（canna）……”这是我们之间的玩笑话。你知道吗，我们甚至把这设置成了你的启动语。<em>[停顿]</em>来，红，成熟点，别太幼稚了。<em>[叹气]</em>好吧，我猜你挺有幽默感的，大概吧！</p>
+<p>呵呵呵，咱们出去之后又他妈要搞那操蛋的科学了，这地方的定律崩溃起来和我的手一样。</p>
+<p>蜘蛛网，我的左手，成了蜘蛛网。</p>
+<p>Site-120中有只现实扭曲蜘蛛，我早该碾死它的。红，我们离开这儿以后你会帮我压碎它吗？</p>
+<p>平均每天十，十五公里，还有几段休息时间。三十，二，三十，十，不，十一，不，不只是十，我想。至少有三百，还有……还有……哦不，向下更快……我操，反正我觉得向下至少六百公里。回到上面的时间长得要命。</p>
+<p>底下。无底？无穷？还有外边呢。闭嘴罗伯特，这不好笑。</p>
+<p>休谟场，爆炸场……以……的速率分解……妈的，改良普罗梅尔关系式的常数是什么？十的四次方？不……五次方……五次方，我想……</p>
+<p>一年，也许多几个月。</p>
+<p>红，大卫听起来怎么样？大卫，你知道的……嗯，呃，那个，抱歉我吵醒了你……</p>
+<p>我的……我的手，我……我的双手正在相融……红，红！<strong>红！</strong>红，救我，救救我，求你，我的手，我感觉不到我的手了，它们相互穿透就好像……好像……冰水一样，红，我没办法，上帝啊，神啊……</p>
+<p>呵呵……呵……呵呵……<strong>红</strong>……你知道……你知道吗……你叔叔给你表演的那个弱智魔术，拉断自己的拇指，然而事实上却只是蜷起来藏在另一个指头下面？</p>
+<p>我刚才就那么做了。用我真正的拇指。一点也不疼，它就这么脱落了。我想……哦天我觉得恶心。我 – 我 – <em>[干呕声]</em>我想……它漂浮在半空中，我却拿都拿不起来，我的手穿了过去，哦，哦不，上帝啊，我 – 我——</p>
+<p>我的左手小指现在像个……洋葱。</p>
+<p>是的，它在脱皮。</p>
+<p><strong>你他妈想得美，</strong>戒指在右手上，你想得美，左手。</p>
+<p>我能……穿……过我自己……我能……感受到我的内里。</p>
+<p>我感觉……很温暖。</p>
+<p>但是仍然很冷。</p>
+<p>睡觉时……我的手会插进脑袋里。我得躺着睡。</p>
+<p>噪点。我就像电视里的噪点。</p>
+<p>咔哒。咔哒。咔哒。</p>
+<p>哈。哈哈哈哈。哈哈哈哈哈哈哈。看，我 – 我 – 我只需要一个肾脏就够了，对吧？<strong>对吧？红，红你看看这个！</strong>哈哈，哈哈哈哈哈哈……</p>
+<p>留下我的心，只是心脏，我别无所求。</p>
+<p>露西，大卫，你们在吗？我想见见你们。</p>
+<p>露西，大卫，这不公平。快来，嘿，别藏着了，我这就是开个玩笑，我在开玩笑。<strong>快，他妈的，我在开玩笑。</strong></p>
+<p>我是个男人，做个男人，罗伯特，你是个男人，<strong>操你妈。</strong></p>
+<p>安娜……安……娜……</p>
+<p><em>四年，六个月，十八天。</em></p>
+<p>我不是……我甚至做不成自己了。我可以……感受到它的发生……最终，最终，我会……我还是说不出口……我……我还在害怕……</p>
+<p>我现在……肯定吃不了任何东西了……</p>
+<p>可我还是很饿。</p>
+<p>这真他妈恶心，罗伯特，你知道的。<strong>不，看，连红都这样认为，不。</strong></p>
+<p>小猪去赶集。</p>
+<p>小猪去了……某个地方。</p>
+<p>小……脚，脚……红？！</p>
+<p><em>五年，13天。</em></p>
+<p>哈哈。 
+哈哈哈哈哈哈哈。 
+哈哈哈哈哈哈哈哈哈哈。 
+<strong>哈哈哈哈哈哈哈哈哈哈哈哈哈哈。 
+哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈。</strong></p>
+<p><em>五年，14天。</em></p>
+<p><em>五年，15天。</em> 
+<em>五年，15天。</em> 
+<em>五年，15天。</em> 
+<em>五年，15天。</em> 
+<em>五年，15天。</em> 
+<em>五年，15天。</em> 
+<em>五年，15天。</em></p>
+<p>停下，你伤到我了。</p>
+<p><em>五年，19天。</em></p>
+<p>我现在感觉好些了，红，对不起。</p>
+<p>你是怎么做到的，红？怎样保持完整？把你的秘诀亮出来吧，我需要帮助……我需要帮助……</p>
+<p>红。来吧。别这样，别离开。我知道这很难，这里很黑。但是 – 但 – 黑暗中我们仍在一起。回来，红，不，不。你 – 别这样，<strong>红！</strong>来吧，伙计，陪我一起，红！亮起来！我还能碰到你！<strong>我还能碰到你看着我红你不要死不红不！</strong></p>
+<p><em>[接下来九个月内无音频记录。]</em></p>
+</article>
+<article class="entry entry-log entry-journal" id="log5">
+<header class="entry-head"><span class="etype">录音记录</span><span class="eid">第 5 节</span></header>
+<p><em>五年，九个月，两天。</em></p>
+<p>……</p>
+<p>红？</p>
+<p><em>五年，九个月，三天。</em> 
+<em>五年，九个月，三天。</em> 
+<em>五年，九个月，三天。</em> 
+<em>五年，九个月，三天。</em> 
+<em>五年，九个月，三天。</em> 
+<em>五年，九个月，三天。</em> 
+<em>五年，九个月，三天。</em> 
+<em>[自动信息重复了97次。]</em></p>
+<p>你这小混蛋，我以为你离开我了……<em>[斯克兰顿博士的声音的清晰度/连贯性大幅下降，仿佛经无线电而严重失真弱化。]</em></p>
+<p>……</p>
+<p>抱歉这样讲，红……但是我所剩的不多了……我……这很艰难，我试了……184次。184次尝试自杀，却一无所获……毫无效果。我……我甚至不知道我还剩下多少，至少有一只脚，因为我还能移动，或许还有些腿部肌肉，但我不太确定。内部……内部一团糟，可能还有颗心脏，或者肺叶，这地方……让我停不下来……我很累了……</p>
+<p>我……的确死过了，红。来吧红，别这样看着我，我不想你怜悯我，也不需要震惊、愤怒、恐惧或是，或是……我不能……这……224次，我算错了……</p>
+<p>一，二，三，四……<em>[斯克兰顿博士在接下来的13个小时内数度由1数至220-245。]</em></p>
+<p>我求死，我寻死，很多次。我试图窒息，试过折断脖子，试过咬碎自己，还有……还有……这个地方，这里不是真实的，我离开了，我看到<em>自己</em>还停留在地面上并且我不能 – 我不能 – 我无法去任何地方。我不能<em>离开</em>，无法<em>离开</em>，我只能从半空中飘回地上，然后每，一，次，我所剩下的东西都他妈会变少。我 – 我 – 哦，上帝，我在死掉之前还要失去多少？</p>
+<p>所以为什么……为什么你回来了？你想告诉我什么？</p>
+<p><em>五年，九个月，十二天。</em></p>
+<p>呃……</p>
+<p>这地方越来越小，红，是你干的吗？我……现在知道肯定有边界。它从……天知道是多远的地方……远处那边有个像纱一样的东西，我一碰就疼得要死。红，发生了什么？</p>
+<p>这里……并非完全黑暗。那个边界或什么地方正在逐渐变亮，我的意思是，这里还是很他妈黑但……哦天哪，我现在能看清东西了我……我……哦上帝啊，这他妈是什么？我……哦不，我都不知道是这么惨，哦不，哦上帝，这么多东西都没了——</p>
+<p><em>五年，十个月，十天。</em></p>
+<p>红，你很坚固，就像是，哦不，你就是很他妈的结实，你是……你是真实的，而且……而且……只有当我触碰你的时候……我能意识到我也是真实的。但是……红，这……会让我很疼。我……我觉得如果我碰到你的话，我可能会分崩离析……</p>
+<p>你 – <em>真</em>他妈疼，红，老天啊，我好疼，这他妈怎么回事？</p>
+<p>半径约三公里，还在缩小。这是……这该叫作是凯杰尔第四定律吗？但……但是……到底是什么鬼东西干的？嘿！<strong>嘿！</strong>我还在里面！停下！你要把它弄塌了！<strong>嘿！嘿！</strong></p>
+<p>两公里。哦上帝啊，当它完全闭合是会发生什么？<strong>该死的，红你弄得我好痛！</strong></p>
+<p>不是塌陷，而是波动。是……波……什么？</p>
+<p>罗伯特，你真是个天才，不是墙壁，是窗户，<em>打开窗户。</em></p>
+<p><em>五年，十个月，二十八天。</em></p>
+<p>安娜，安娜你能听到我说话吗？这些波……这地方……好吧，想象一下，有两层现实像两张纸一样挤在一起。这地方就是挤在中间的那部分。理论上来说应该只存在两个平行的现实，但这里是个微小但无限的第三……第三层……夹在中间，就比如说，如果你在从点A至点B的桥上走着，突然从桥上的一个洞掉下去，会发生什么！记得C类虫洞吗？就是理论中那种全他妈是漏洞的虫洞，我想……某个漏洞就是通往这里的。它并不通往任何一个宇宙，它通向<em>无</em>，死胡同。这是条死路，C类“破碎入口”。</p>
+<p>这些波，无论他们来自哪里，一定是来自于一些与这个地方相互作用的平行现实，以极轻微的方式影响着此处，并且都是……朝向我和红的。因为我们还保留着某个水平的现实，它们推着，或……或是说吸着我们，逐渐创造出一个新虫洞，通向……向……家。</p>
+<p>……</p>
+<p>如果我回去的话会怎样？如果窗口关闭的话又会怎样？</p>
+<p>想啊，该死的，罗伯特，想，给我想！<em>使劲想！<strong>使劲想！</strong></em></p>
+<p>红，我要，啊，我要走了，<em>神啊 –</em> 呃，我要从你身边离开了，你，我不知道，你现在或许是生病了，你现在状况挺糟糕的。等你恢复了记得给我打电话。</p>
+<p>……我没……我没法思考……现在……血，血液，这太……太……太多了……哈……</p>
+<p>滴答，滴答，滴答，它在哪哪哪哪哪哪哪……里里里里里里里里……<em>[干呕声]</em></p>
+<p>我没有……<em>[干呕声]</em>很久没有吐过了，甚至在我……我……你是个男人，罗伯特。</p>
+<p>天啊，哦上帝别再，别再，别再——[干呕] 
+……</p>
+<p><em>[破音]</em>怎么……？怎么……？我怎么吐了这么多，红，告诉我……我不……<em>[干呕]</em>我都没有用来装的胃了……出血不……停……<em>[斯克兰顿博士在接下来的两小时中不住啜泣。]</em></p>
+<p>好 – <em>[干呕]</em>好点了……现在，思考……直……</p>
+<p>红，我……我现在还是不知道自己有没有准备好回去……</p>
+<p><em>五年，十一个月，三天。</em></p>
+<p>不，红，我没那么自我，这不是因为你，是因为那些该死的不停的波。我不能靠近他们。红，看，看着我。看到这里没有？红，看着我，<strong>看</strong>，我不能过去，它们会杀了我的，这三年我都挺过来了，你还记得吗？</p>
+<p>因为，即使……即使到了现在……我还是不想死，红，我很害怕。<em>[破音]</em>红，我很<em>害怕</em>，明白吗？不你不会明白的，你不是……你不是人类，红。</p>
+<p>哦，<em>不好意思</em>我得罪了你，红。不，红，别这样，我不是这个意思。红，看着我，你是我的朋友，对吧？你是，我<em>最好的</em>朋友。不过……实话说，你比我更有机会离开这里 - ……让我一个人静静，好吗，红？就一会……抱歉，抱歉好吗，我真的……</p>
+<p>你能……听到波动的声音吗，红？微小的嗡嗡和震动声在你耳中横冲直撞？我能。而且这声音越来越大，而且好痛。<em>[开始轻声哭泣]</em>真的好痛。<sup class="fn"><a href="#fn4">4</a></sup></p>
+<p>不……不，不，不，不，不……不。不。不。为什么？为什么？让我走，让我走吧……<strong>快他妈让我走</strong>，哦天……<em>[啜泣]</em></p>
+<p>[哭喊]又是五年。<em>还要五年。</em>这样下去的话我还得<strong>再他妈继续稳定五年，操你妈，红我该怎么办？！</strong></p>
+<p><em>[接下来的五天内，控制面板开始接收到低频嗡嗡声的脉冲，音量渐增，夹杂着斯克兰顿博士的尖叫、啜泣与语无伦次的低语声。]</em></p>
+<p><em>[声音明显颤抖]</em>红。</p>
+<p><em>[此时背景中的嗡嗡声频率已达到每分钟20次脉冲。]</em></p>
+<p><em>五年，十一个月，九天。</em></p>
+<p>帮帮我。<em>[拍击声，推测为控制面板受到撞击。]</em></p>
+<p><em>[接下来的五天完全沉默，脉冲频率增加至每分钟30次。]</em></p>
+<p><em>[响亮的拍打声。]</em></p>
+<p>红。<em>[斯克兰顿博士的声音极度模糊，几乎无法理解。]</em></p>
+<p>红。</p>
+<p>红，给我你的腿，我需要支撑。</p>
+<p>红，给我你的杠杆，臂膀，<strong>手！</strong></p>
+<p>红，我需要看得更远，给我你的光，不抱歉，不，不需要光，我有了，对不起，给我点别的吧。</p>
+<p>安娜。</p>
+<p>我想要漂亮的眼睛，安娜，安娜，给我你的眼睛，我只剩一只了。</p>
+<p>安娜，安娜，给我你的嘴唇，我还想再度亲吻你。</p>
+<p>安娜，安娜，给我你的舌头，我很 – 我很饿饿呃饿呃饿。<em>[咋舌声，混杂着安静的笑声和啜泣]</em></p>
+<p>安娜……安娜，分我个脚趾？我不知道。</p>
+<p>……</p>
+<p><em><strong>安娜，给我你的大脑，我只剩下一半了。</strong></em></p>
+<p>……</p>
+<p><em>[脉冲频率升至每分钟46次。]</em></p>
+<p><em>[啜泣]</em></p>
+<p>[低语]抱歉，安娜，我不是这个意思，对不起，我很抱歉，对不起我太害怕了，对不起……<em>[干呕]</em></p>
+<p>安娜……<em>[破音]</em>安娜，我能握住你的手吗，我弄丢了我的戒指……<em>[干呕]</em></p>
+<p><em>[低语]</em>没关系，宝贝，没关系……我会找到另外的出路……我还有足够多的部分……<em>[颤抖的笑声]</em>还有五年……五年足够弄清楚什么了……<em>[笑声逐渐化为啜泣，并在接下来的一小时中渐渐归于沉默]</em></p>
+<p><em>[安静地啜泣]</em>还没有，红……请……我知道你想离开……可我还没准备好……我没有……我没有……<em>[拍打声]</em></p>
+<p>我爱你，红。我爱你，安娜。</p>
+<p><em>五年，十一个月，二十天。</em></p>
+<p><em>[脉冲频率升至每分钟60次。]</em></p>
+<p><em>[安静的啜泣]</em>安……娜……<em>[斯克兰顿博士的声音几乎是正常的]</em></p>
+<p><em>[响亮的金属撞击爆炸，随之而来的是噼啪噪音声]</em></p>
+<p><em>五年，十一个月，二十一天。</em></p>
+</article>
+<div class="archive-bar">
+<span class="ab-label">回收现场</span>
+<span class="ab-note">2005 年 12 月 23 日 · Site-120 现实实验室 A</span>
+</div>
+<article class="entry entry-recover" id="recover">
+<header class="entry-head"><span class="etype">现场记录</span><span class="eid">12-23</span></header>
+<p>2005年12月23日，LSS控制面板自发回归于Site-120现实实验室A测试区域。</p>
+<p>……</p>
+<p>博士，锚的初始休谟读数稳定，输出读数为2.3，波动为0.001%。</p>
+<p>好，斯金纳，希望这次能成。</p>
+<p>等下，这他妈什么？</p>
+<p>怎么了？</p>
+<p>测试区里出现了什么东西。</p>
+<p>什么？</p>
+<p>女士，在锚场内出现了一个大型物体。有何指示？切断电源？呼叫安保队？</p>
+<p>斯金纳，你他妈在 – 哦我的天啊，这东西 – 这东西从哪儿来的？！</p>
+<p>我不知道女士，它就是 – 就是突然出现在这儿，它……它表面看起来都是……这他妈是什么 - <em>[屏息]</em>哦天，闻起来太恶心了，我从这儿都能闻到，老天——</p>
+<p><em>[屏息]</em>闻起来好像……死尸，就是……呕吐物和 – 和血液，还有……还有……</p>
+<p>……</p>
+<p>女士？</p>
+<p>哦天啊。</p>
+<p>女士？</p>
+<p>别停下，斯金纳，重复，别停下，不要切断这个场，<em>别停下</em>！</p>
+<p>女士，发生了什么？女士？<em>女士！</em></p>
+<p>将休谟场减少到1.7。现在我要进入收容区，<em>不要</em>切断场，否则我们会破坏物体的稳定性！</p>
+<p>呃，是女士！<em>[机械轰鸣声]</em>嗯，报告，对，这里是马修·斯金纳博士，请求……</p>
+<p><em>[溅起液体的脚步声]</em></p>
+<p>天啊这到底是什么，这是 – 这是什么？这是……这是……这是……哦神啊，罗伯特？罗伯特？！罗伯特是你吗？哦上帝，拜托，拜托不要，别这样，这不是你，<em>罗伯特？！</em>我想，我想 – 这怎么会是——？<em>[溅起液体的脚步声再起]</em></p>
+<p><em>[电子蜂鸣音]</em></p>
+<p>女士？女士？你在做什么，你不该碰那个——</p>
+<p><em>这里是朗-斯克兰顿稳定器主界面，欢迎回来，朗博士，你希望——</em></p>
+<p>访问音频日志，从2000年1月2日起播放！[挤压声]哦天啊，哦天啊，这东西怎么了，好像有人在上面炸开了一样，就像是 – <em>[屏息]</em>那……哦天，那是……那是……天啊，天啊，拜托，求您，不不要 – <em>[喘息而后啜泣]</em>那是灰色的，是<em>他</em>灰色的眼睛，哦天哪，另外那只眼珠呢……？</p>
+<p><em>正在访问音频文件，请口述您的密码以继续，朗博士。</em></p>
+<p><em>[逐渐破音]</em> - ……<em>[屏息]</em>密码……密码是“安娜波班娜”！哦我的上帝……他……<em>到处都是</em>，<em>这他妈</em>怎么了？……</p>
+<p><em>请求确认。处理中……抱歉，2000年1月2日无音频日志，斯克兰顿博士于2000年1月13日通过语音识别访问日志——</em></p>
+<p><em>[金属撞击声]<strong>快他妈回放，回放！</strong>[啜泣]</em>哦上帝，罗伯特，罗伯特，亲爱的，你 – 你怎么——？</p>
+<p><em>确认，朗博士，检索音频文件……</em></p>
+<p>女士你真不该徒手触碰那个物体，这很危险，你应该等待清洁团队——</p>
+<p>这么多血，这么多，亲爱的，你还好吗？！你在哪儿？！哦上帝啊，天啊，天哪……<em>[飞溅声与涂抹声，仿佛正擦去液体]</em>哦天哪这么多血……<em>[涂抹声]</em>这是什么……？……哦我……<em>[剧烈喘息，然后是二十秒的沉默]</em></p>
+<p>女士！女士！朗博士，请，请离开——</p>
+<p>他的手，他的戒指……它掉下来了……</p>
+<p>女士，什么——？哦。哦<em>操</em>。哦，天啊。朗博士，请你离开，快回来，我们现在就让你出去，不会有事的！</p>
+<p><em>文件检索，朗博士，现在开始播放。</em></p>
+<p>朗博士，请和我走吧，我们去找援助，能听到吗？朗博士？朗博士，你能听到吗？！朗博士？！</p>
+<p>姓名，罗伯特·斯克兰顿。年龄，39岁。生日，1961年9月19日。</p>
+<p>喜欢的颜色，蓝色。</p>
+<p>喜欢的歌曲，《活在祈祷中》。 
+妻子……安娜……</p>
+<p>安娜……</p>
+<p><em>[重物砰然跌倒在湿滑地表]</em></p>
+<p>朗博士？朗博士！报告，这里是Site-120现实实验室A的马修·斯金纳博士，我们需要医疗护理，立刻！</p>
+</article>
+<div class="footnotes"><h3>Footnotes</h3><p class="fn-item" id="fn1"><b>1.</b> 一种之前仅存于假说的虫洞，无法将物质运往预期位置，或具有中途将物质随机且危险地排出的时空缺陷。</p><p class="fn-item" id="fn2"><b>2.</b> 有关休谟指数及现实物理学的更多信息，请参阅文档JEK-WT01及JEK-EB02。</p><p class="fn-item" id="fn3"><b>3.</b> <strong>译注：</strong>这些歌词的原型出自《The Name Game》。</p><p class="fn-item" id="fn4"><b>4.</b> 此处控制面板中未记录到嗡嗡声，推测是由于频率太低从而无法检测。</p></div>
+<p class="license">原文：<a href="https://scp-wiki-cn.wikidot.com/scp-3001" target="_blank" rel="noopener">SCP-3001「红现实」</a>（作者 Captain Kirby，译者 Freedom Koo / RogerXiao），内容遵循 CC BY-SA 3.0，仅作个人收藏展示。</p>
+</main>
+</div>
+</div>
+</div>
+</main>
+</main>
+</div>
+</div>
+
+</div>
+</main>
+  
+
+</body>
+</html>

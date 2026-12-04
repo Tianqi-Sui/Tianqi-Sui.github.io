@@ -451,7 +451,11 @@
 .scp-hub-hero h1 em { font-style: normal; color: #d9536b; }
 .scp-hub-hero p { margin: 10px 0 0; color: #a9a49c; font-size: 13.5px; line-height: 1.9; }
 .scp-hub-cards { display: grid; gap: 14px; margin-top: 18px;
-  grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+  grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; }
+@media (max-width: 1239px) {
+  .scp-hub-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scp-card:last-child:nth-child(odd) { grid-column: auto; }
+}
 .scp-card { position: relative; display: flex; flex-direction: column; gap: 8px;
   padding: 18px 18px 16px; border-radius: 16px; text-decoration: none; color: inherit;
   background: linear-gradient(160deg, rgba(16, 17, 23, 0.86), rgba(9, 10, 14, 0.78));
@@ -1455,6 +1459,13 @@
       <h2>档案 5000-1 · 为什么？</h2>
       <p>基金会为何要清除人类？完整档案版式：异常文档、附录记录、任务时间线与回收日志，一页读尽。</p>
       <div class="tags"><span>中文全译</span><span>档案版式</span><span>时间线</span></div>
+      <span class="go">打开档案 →</span>
+    </a>
+    <a class="scp-card" href="/scp-3001.html">
+      <span class="code">SCP-3001 / Red Reality</span>
+      <h2>红现实 · 一个人的五年</h2>
+      <p>现实稳定锚的发明者被抛进没有物质、时间近乎停滞的夹缝，只剩一盏红灯可以说话。五节录音日志与回收现场，中文全译。</p>
+      <div class="tags"><span>中文全译</span><span>录音体</span><span>五节</span></div>
       <span class="go">打开档案 →</span>
     </a>
     <a class="scp-card" href="/novel-1.html">
