@@ -71,7 +71,7 @@
   display:flex;
   align-items:center;
   gap:8px;
-  width:clamp(240px, 30vw, 460px);
+  width:clamp(210px, 26vw, 440px);
   height:36px;
   padding:0 12px 0 14px;
   border-radius:10px;
@@ -372,7 +372,7 @@
   line-height:1.6;
 }
 
-@media (max-width:1140px){
+@media (max-width:1000px){
   .nav{
     flex-wrap:wrap;
     row-gap:6px;
@@ -406,3 +406,5 @@
   .nav .nav-setting{width:32px !important; height:32px !important}
   .nav .nav-actions{padding-left:0 !important; margin-left:2px !important}
 }
+
+
