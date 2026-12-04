@@ -241,6 +241,52 @@
     });
   }
 
+  /* 设置面板：绑定到导航栏齿轮按钮下方 */
+  function bindSettings() {
+    var pop = document.getElementById('glassPop');
+    var nav = document.querySelector('nav.nav');
+    if (!pop || !nav) return;
+    var btn = document.getElementById('navSettingBtn') || nav.querySelector('.nav-setting');
+    if (!btn) return;
+
+    pop.classList.add('nav-bound');
+
+    function place() {
+      if (pop.hidden) return;
+      var r = btn.getBoundingClientRect();
+      var navR = nav.getBoundingClientRect();
+      var vw = window.innerWidth;
+      var isWide = pop.classList.contains('nav-wide');
+      if (vw <= 820) {
+        /* 小屏：整条面板挂在导航栏底部，左右留边 */
+        var w = Math.min(vw - 20, 420);
+        if (!isWide) pop.classList.add('nav-wide');
+        pop.style.width = Math.round(w) + 'px';
+        pop.style.left = Math.round((vw - w) / 2) + 'px';
+        pop.style.top = Math.round(navR.bottom + 8) + 'px';
+        pop.style.right = 'auto';
+      } else {
+        if (isWide) pop.classList.remove('nav-wide');
+        pop.style.width = '';
+        var pw = pop.offsetWidth || 320;
+        var left = Math.min(Math.max(10, r.right - pw), vw - pw - 10);
+        var top = r.bottom + 10;
+        var h = pop.offsetHeight || 0;
+        if (h && top + h > window.innerHeight - 8) top = Math.max(8, window.innerHeight - h - 8);
+        pop.style.left = Math.round(left) + 'px';
+        pop.style.top = Math.round(top) + 'px';
+        pop.style.right = 'auto';
+      }
+    }
+
+    new MutationObserver(place).observe(pop, { attributes: true, attributeFilter: ['hidden'] });
+    btn.addEventListener('click', function () { setTimeout(place, 0); });
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', function () { if (!pop.hidden) place(); }, { passive: true });
+    place();
+  }
+
   var form = restructure();
   if (form) bindSearch(form);
+  bindSettings();
 })();

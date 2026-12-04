@@ -169,6 +169,32 @@
 }
 .nav .eggsearch{display:none !important;}
 
+/* 设置面板：绑定导航栏齿轮，固定在按钮下方 */
+.glass-pop.nav-bound{
+  position:fixed !important;
+  right:auto !important;
+  margin:0 !important;
+  width:min(320px, calc(100vw - 20px));
+  max-width:none !important;
+  z-index:9999 !important;
+  transform-origin:top right;
+}
+.glass-pop.nav-bound[hidden]{display:none !important;}
+.glass-pop.nav-bound::after{
+  content:"";
+  position:absolute;
+  top:-5px;
+  right:16px;
+  width:9px;height:9px;
+  transform:rotate(45deg);
+  background:rgba(255,255,255,.86);
+  border-left:1px solid rgba(255,255,255,.42);
+  border-top:1px solid rgba(255,255,255,.42);
+  border-radius:2px 0 0 0;
+  pointer-events:none;
+}
+.glass-pop.nav-bound.nav-wide::after{display:none;}
+
 @media (max-width:1140px){
   .nav{
     flex-wrap:wrap;
@@ -188,7 +214,7 @@
     height:38px;
     margin:5px 0 1px;
   }
-  .nav-links{margin-left:auto;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;justify-content:flex-end}
+  .nav-links{margin-left:auto;overflow-x:auto;scrollbar-width:none;flex:1 1 0%;min-width:0;justify-content:flex-end}
   .nav-links::-webkit-scrollbar{display:none}
   .nav-links a{font-size:12.5px !important;padding:7px 8px !important;white-space:nowrap}
   .nav .nav-actions{margin-left:4px !important}
@@ -196,6 +222,7 @@
 @media (max-width:520px){
   .nav{padding:6px 9px 7px !important}
   .nav .home{font-size:15px}
+  .nav-links{justify-content:flex-start}
   .nav-links a{font-size:12px !important;padding:7px 6px !important}
   .nav .nav-actions{padding-left:0 !important}
 }
