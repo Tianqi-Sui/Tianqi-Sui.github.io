@@ -1,8 +1,8 @@
 [
   {
     "path": "/",
-    "title": "主页",
-    "kw": "主页 home 首页 thome 个人站 b站 功能入口 精选"
+    "title": "T's Blog · 主页",
+    "kw": "主页 home 首页 t's blog blog 个人站 b站 功能入口 精选"
   },
   {
     "path": "/scp.html",
@@ -18,6 +18,11 @@
     "path": "/scp-5000.html",
     "title": "SCP-5000 档案 5000-1",
     "kw": "SCP-5000 5000 为什么 档案 异常 基金会 时间线 回收日志 中文"
+  },
+  {
+    "path": "/scp-3001.html",
+    "title": "SCP-3001 红现实",
+    "kw": "SCP-3001 3001 红现实 Red Reality 录音 日志 现实稳定锚 夹缝 中文全译"
   },
   {
     "path": "/RadKing.html",
@@ -43,11 +48,6 @@
     "path": "/goc.html",
     "title": "GOC 奇术终端 · 考试与 O4",
     "kw": "GOC 奇术终端 全球超自然联盟 考试 O4 小游戏 训练 考核 排行榜 能量校准 符文"
-  },
-  {
-    "path": "/rice.html",
-    "title": "Rice 服教程",
-    "kw": "Rice 服务器 教程 小饭堂 新手 引导 指挥 架构 玩家 文档 FAQ"
   },
   {
     "path": "/map.html",
