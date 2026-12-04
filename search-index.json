@@ -1,8 +1,8 @@
 [
   {
     "path": "/",
-    "title": "T's Blog · 主页",
-    "kw": "主页 home 首页 t's blog blog 个人站 b站 功能入口 精选"
+    "title": "主页",
+    "kw": "主页 home 首页 thome 个人站 b站 功能入口 精选"
   },
   {
     "path": "/scp.html",
@@ -18,11 +18,6 @@
     "path": "/scp-5000.html",
     "title": "SCP-5000 档案 5000-1",
     "kw": "SCP-5000 5000 为什么 档案 异常 基金会 时间线 回收日志 中文"
-  },
-  {
-    "path": "/scp-3001.html",
-    "title": "SCP-3001 红现实",
-    "kw": "SCP-3001 3001 红现实 Red Reality 录音 日志 现实稳定锚 夹缝 中文全译"
   },
   {
     "path": "/RadKing.html",

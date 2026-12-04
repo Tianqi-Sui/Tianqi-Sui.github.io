@@ -22,17 +22,6 @@
     var home = nav.querySelector('a.home') || nav.querySelector('a');
     if (!home) return null;
 
-    /* 兼容历史页面：清掉已下线的 Rice 教程入口，统一品牌名 */
-    Array.prototype.forEach.call(nav.querySelectorAll('a[href="/rice.html"]'), function (a) {
-      if (a.parentNode) a.parentNode.removeChild(a);
-    });
-    if (!home.textContent.trim() || home.textContent.trim() === '主页' || home.textContent.trim() === 'Thome') {
-      home.textContent = "T's Blog";
-    }
-    if (document.title.indexOf('Thome') !== -1) {
-      document.title = document.title.replace(/Thome/g, "T's Blog");
-    }
-
     var actions = nav.querySelector('.nav-actions');
     var oldSearch = nav.querySelectorAll('.eggsearch, .nav-search, .search-box, .search-widget');
     Array.prototype.forEach.call(oldSearch, function (el) { el.style.display = 'none'; });
@@ -47,16 +36,6 @@
     var wrap = document.createElement('div');
     wrap.className = 'nav-links';
     links.forEach(function (a) { wrap.appendChild(a); });
-
-    /* 当前页高亮：与视觉层级一致，让用户知道自己在哪里 */
-    var here = location.pathname.replace(/\/index\.html$/, '/');
-    Array.prototype.forEach.call(wrap.querySelectorAll('a'), function (a) {
-      var p = (a.getAttribute('href') || '').split('#')[0];
-      if (!p) return;
-      if (p === here || (p.length > 1 && p !== '/' && here.indexOf(p) === 0)) {
-        a.setAttribute('aria-current', 'page');
-      }
-    });
 
     var form = buildSearch();
     home.parentNode.insertBefore(form, home.nextSibling);
@@ -306,4 +285,13 @@
   var form = restructure();
   if (form) bindSearch(form);
   bindSettings();
+})();
+/* 兜底：删除已下线的 Rice 教程入口（超大页面不便直接改源文件） */
+(function () {
+  var nav = document.querySelector('nav.nav');
+  if (!nav) return;
+  var links = nav.querySelectorAll('a[href="/rice.html"]');
+  for (var i = 0; i < links.length; i++) {
+    if (links[i].parentNode) links[i].parentNode.removeChild(links[i]);
+  }
 })();
